@@ -21749,6 +21749,7 @@ window.NF.axisVol  = function(v){ return v>=1000?(v/1000).toFixed(0)+'M':v+'K'; 
       <div style="position:relative;width:100%;height:300px;"><canvas id="gma-tend-chart"></canvas></div>
       <div id="gma-tend-insight"></div>
     </div></div>
+  <div id="gma-intoc-pos" style="grid-column:1/-1;margin-bottom:14px;"></div>
     
 <!-- ONE PAGE · SELL OUT POR MARCA · gama -->
 <div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
@@ -53945,6 +53946,21 @@ function _cpt2IntBaseSet(b){ _cpt2IntBase = b; _cpt2IntSet(_cpt2IntDim); }
 function _cpt2IntOrdSet(o){ _cpt2IntOrd = o; _cpt2IntSet(_cpt2IntDim); }
 function _cpt2IntSet(d){ _cpt2IntDim = d; try{ _cpt2RenderIntoc(_cpt2GetIndices()); }catch(e){ console.warn('cpt2 intocáveis', e); } }
 var _CPT2_REDE_NOME = {"GRUPO SAO JOAO": "SÃO JOÃO", "GRUPO NISSEI SA": "NISSEI", "GRUPO PANVEL": "PANVEL", "GRUPO CLAMED": "CLAMED", "GRUPO DROGARIA ARAUJO": "ARAUJO"};
+/* Gama (distribuidora): positivação dos intocáveis por cliente — Ellevti Acomp. SC Johnson */
+var GAMA_INTOC_POS = {"ref": "30/11/2026", "periodo": "Jul–Dez/26", "geral": [6179, 6774], "sku": [["Loção Family 200 OE", "18506 · OFF Family Loção 4H 200ml", 4325, 3268, 100.12], ["Kids 200 (grátis 117)", "7836 · OFF Kids Loção LV200 PG117ml", 4325, 2717, 90.4], ["Spray Family 170 OE", "25998 · OFF Spray Family 4H 170ml", 2440, 1285, 81.52]]};
+function _gamaIntocPosRender(){ var el=document.getElementById('gma-intoc-pos'); if(!el) return; var D=GAMA_INTOC_POS, nf=function(n){ return n.toLocaleString('pt-BR'); };
+  var pc=function(x){ return x.toFixed(1).replace('.',',')+'%'; }, cor=function(p){ return p>=100?'#059669':(p>=85?'#D97706':'#DC2626'); };
+  var th=function(s,al){ return '<th style="padding:5px 9px;text-align:'+(al||'right')+';font-size:9px;font-weight:700;letter-spacing:0.06em;color:#0F766E;text-transform:uppercase;border-bottom:1px solid rgba(15,118,110,0.35);white-space:nowrap;">'+s+'</th>'; };
+  var td=function(s,al,x){ return '<td style="padding:5px 9px;text-align:'+(al||'right')+';white-space:nowrap;border-bottom:0.5px solid rgba(94,153,208,0.18);color:#0D1B2E;'+(x||'')+'">'+s+'</td>'; };
+  var cl=D.geral[1], rows=D.sku.map(function(s){ var at=s[3]/s[2]*100, bs=s[3]/cl*100;
+    return '<tr>'+td('<b>'+s[0]+'</b><div style="font-size:9.5px;color:#64748B;">'+s[1]+'</div>','left')+td(nf(s[2]))+td('<b>'+nf(s[3])+'</b>')+td('<b style="color:#DC2626;">'+nf(s[3]-s[2])+'</b>')
+      +td('<b style="color:'+cor(at)+';">'+pc(at)+'</b>')+td('<b style="color:'+cor(s[4])+';">'+pc(s[4])+'</b>')+td(pc(bs),'right','color:#475569;')+'</tr>'; }).join('');
+  el.innerHTML='<div style="border:1px solid rgba(15,118,110,0.30);border-radius:10px;padding:10px 12px;background:#FFFFFF;">'
+    +'<div style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:#0F766E;">🎯 POSITIVAÇÃO DOS INTOCÁVEIS · GAMA · '+D.periodo.toUpperCase()+'</div>'
+    +'<div style="font-size:10px;color:#475569;margin:3px 0 8px;">A Gama é distribuidora (não tem lojas): aqui conta quantos <b>clientes compraram</b> cada intocável no período, contra a meta de positivação. Fonte: Ellevti › Acomp. SC Johnson › Distribuição Numérica Total Prioritário (lido em '+D.ref+'). Positivação geral SC Johnson: <b>'+nf(cl)+'</b> clientes (meta '+nf(D.geral[0])+').</div>'
+    +'<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:11px;"><thead><tr>'+th('Intocável','left')+th('Meta clientes')+th('Positivados')+th('Falta')+th('% da meta hoje')+th('% projeção (Ellevti)')+th('% dos clientes SCJ')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div style="font-size:9.5px;color:#64748B;margin-top:6px;">O Ellevti mostra cada SKU separado: não dá para saber quantos clientes compraram os 3 juntos nem a quebra por UF.</div></div>'; }
+window.addEventListener('load', function(){ try{ _gamaIntocPosRender(); }catch(e){ console.warn('[dashboard]', e); } });
 /* estoque dos intocáveis por loja no Sell Out de cada cliente (análise detalhada) */
 function _soIntocEstqRender(){ var A={"sj": "GRUPO SAO JOAO", "ns": "GRUPO NISSEI SA", "cl": "GRUPO CLAMED", "pv": "GRUPO PANVEL", "ara": "GRUPO DROGARIA ARAUJO"}; Object.keys(A).forEach(function(p){ var e=document.getElementById(p+'-intoc-estq'); if(e && typeof CPT2_REDE_ESTQ!=='undefined' && CPT2_REDE_ESTQ[A[p]]) e.innerHTML=_cpt2RedeEstqHtml(null, A[p]); }); }
 window.addEventListener('load', function(){ try{ _soIntocEstqRender(); }catch(e){ console.warn('[dashboard]', e); } });
