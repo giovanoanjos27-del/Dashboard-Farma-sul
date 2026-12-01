@@ -5290,12 +5290,12 @@ function renderEstoqueCard() {
       // Se há filtro de marca, recalcula stats apenas para essa marca
       let est_total = d.est_total, so_mes = d.so_mes, doh = d.doh;
       let critico = d.critico, atencao = d.atencao, ok = d.ok;
-      if (marcaFilter && marcaFilter !== 'todos') {
-        const skusFilt = (d.skus || []).filter(s => s.marca === marcaFilter);
-        if (skusFilt.length === 0) return; // cliente sem essa marca: omite
+      if (marcaFilter && marcaFilter !== 'todos' && !(Array.isArray(marcaFilter) && !marcaFilter.length)) {
+        const skusFilt = (d.skus || []).filter(s => _estqMarcaOk(s.marca, marcaFilter));
+        if (skusFilt.length === 0) return; // cliente sem essas marcas: omite
         est_total = skusFilt.reduce((a,s) => a + s.est, 0);
         so_mes    = skusFilt.reduce((a,s) => a + s.so, 0);
-        doh       = skusFilt.length > 0 ? Math.round(skusFilt.reduce((a,s) => a + s.doh, 0) / skusFilt.length * 10)/10 : 0;
+        doh       = so_mes > 0 ? Math.round(est_total / so_mes * 30 * 10)/10 : null;   /* DOH ponderado: estoque ÷ venda/dia */
         critico   = skusFilt.filter(s => s.status.includes('CRÍTICO')).length;
         atencao   = skusFilt.filter(s => s.status.includes('ATENÇÃO')).length;
         ok        = skusFilt.filter(s => s.status.includes('OK')).length;
@@ -5472,8 +5472,14 @@ function renderEstoqueCard() {
     </div>
 
     <!-- Filtro por Cliente -->
-    <div style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:0;">
+    <div style="margin-bottom:6px;display:flex;flex-wrap:wrap;gap:0;">
       ${clientBtns}
+    </div>
+    <!-- Atalhos por comprador (cliente + marcas) · marcas: clique em várias para somar -->
+    <div style="margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:center;gap:0;">
+      <span style="font-size:9px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.06em;margin-right:6px;">Comprador:</span>
+      ${ESTOQUE_COMPRADORES.map((c,i) => `<button class="tgl" data-ef-comp="${i}" onclick="estoqueComprador(${i},this)" style="margin:2px 3px;font-size:10px;" title="${c.marcas.join(' + ')}">${c.nome}</button>`).join('')}
+      <span style="font-size:9px;color:#64748b;margin-left:8px;">Marcas: clique em várias para somar</span>
     </div>
 
     <!-- Summary table -->
@@ -5537,6 +5543,7 @@ function renderEstoqueCard() {
 
 // ── Filtro por CLIENTE ────────────────────────────────────────────────────────
 function estoqueFiltrar(key, btn) {
+  if (window._estoqueComprador && !ESTOQUE_COMPRADORES.some(c => c.nome === window._estoqueComprador && c.cli === key)) { window._estoqueComprador = null; document.querySelectorAll('#estoque-card [data-ef-comp]').forEach(b => b.classList.remove('active')); }
   document.querySelectorAll('#estoque-card [data-ef-client]').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   window._estoqueClienteAtivo = key;
@@ -5553,10 +5560,22 @@ function estoqueFiltrar(key, btn) {
 }
 
 // ── Filtro por MARCA ──────────────────────────────────────────────────────────
-function estoqueFiltrarMarca(marca, btn) {
-  document.querySelectorAll('#estoque-card [data-ef-marca]').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  window._estoqueMarcaAtiva = marca;
+function _estqMarcaOk(m, f) { return !f || f === 'todos' || (Array.isArray(f) ? (!f.length || f.indexOf(m) >= 0) : m === f); }
+function _estqPintaMarcas() {
+  const sel = window._estoqueMarcaAtiva;
+  document.querySelectorAll('#estoque-card [data-ef-marca]').forEach(b => {
+    const k = b.getAttribute('data-ef-marca');
+    b.classList.toggle('active', k === 'todos' ? (!Array.isArray(sel) || !sel.length) : (Array.isArray(sel) && sel.indexOf(k) >= 0));
+  });
+}
+function estoqueFiltrarMarca(marca, btn, manterComprador) {
+  let sel = Array.isArray(window._estoqueMarcaAtiva) ? window._estoqueMarcaAtiva.slice() : [];
+  if (marca === 'todos') sel = [];
+  else { const i = sel.indexOf(marca); if (i >= 0) sel.splice(i, 1); else sel.push(marca); }
+  window._estoqueMarcaAtiva = sel.length ? sel : 'todos';
+  if (!manterComprador) { window._estoqueComprador = null; document.querySelectorAll('#estoque-card [data-ef-comp]').forEach(b => b.classList.remove('active')); }
+  _estqPintaMarcas();
+  marca = window._estoqueMarcaAtiva;
 
   const clienteAtivo = window._estoqueClienteAtivo || 'todos';
   _estoqueAtualizaSummary(clienteAtivo, marca);
@@ -5567,6 +5586,21 @@ function estoqueFiltrarMarca(marca, btn) {
 }
 
 // ── Atualiza summary table ────────────────────────────────────────────────────
+const ESTOQUE_COMPRADORES = [
+  {nome:'São João · Isadora', cli:'São João', marcas:['OFF!','EXPOSIS','RAID']},
+  {nome:'São João · Caroline', cli:'São João', marcas:['LYSOFORM','GLADE','PATO','PATO BLOCK']},
+  {nome:'Nissei · Jhonatam', cli:'Nissei', marcas:['OFF!','EXPOSIS']},
+  {nome:'Nissei · Edmar', cli:'Nissei', marcas:['RAID','LYSOFORM']}
+];
+function estoqueComprador(i, btn) {
+  const c = ESTOQUE_COMPRADORES[i];
+  if (window._estoqueComprador === c.nome) { window._estoqueComprador = null; btn.classList.remove('active'); window._estoqueMarcaAtiva = 'todos'; _estqPintaMarcas(); const bt = document.querySelector('#estoque-card [data-ef-client="'+c.cli+'"]'); if (bt) estoqueFiltrar(c.cli, bt); return; }
+  document.querySelectorAll('#estoque-card [data-ef-comp]').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+  window._estoqueComprador = c.nome;
+  window._estoqueMarcaAtiva = c.marcas.slice(); _estqPintaMarcas();
+  const bc = document.querySelector('#estoque-card [data-ef-client="'+c.cli+'"]');
+  if (bc) estoqueFiltrar(c.cli, bc);
+}
 function _estoqueAtualizaSummary(clienteAtivo, marcaAtiva) {
   if (!window._estoqueBuildSummary) return;
   const tbody = document.getElementById('estoque-summary-tbody');
@@ -5591,12 +5625,14 @@ function _estoqueAbreDetalhe(clienteKey, marcaKey) {
   // Aplica filtro de marca se ativo
   let skus = d.skus;
   if (marcaKey && marcaKey !== 'todos') {
-    skus = skus.filter(s => s.marca === marcaKey);
+    skus = skus.filter(s => _estqMarcaOk(s.marca, marcaKey));
   }
 
   const color   = ESTOQUE_CLIENT_COLORS[clienteKey] || '#94a3b8';
   const maxDoh  = Math.max(...skus.filter(s => s.doh !== null).map(s => s.doh), 1);
-  const marcaLabel = (marcaKey && marcaKey !== 'todos') ? ` · Marca: ${marcaKey}` : '';
+  const _ml = Array.isArray(marcaKey) ? marcaKey : (marcaKey && marcaKey !== 'todos' ? [marcaKey] : []);
+  const _tot = skus.reduce((a,s) => a + s.est, 0), _so = skus.reduce((a,s) => a + s.so, 0);
+  const marcaLabel = (_ml.length ? ` · Marca${_ml.length > 1 ? 's' : ''}: ${_ml.join(' + ')}` : '') + (window._estoqueComprador ? ` · comprador <b>${window._estoqueComprador.split(" · ").pop()}</b>` : '') + ` · ${_tot.toLocaleString('pt-BR')} un · SO ${_so.toLocaleString('pt-BR')}/mês`;
   detailTitle.innerHTML = `<span style="color:${color}">${clienteKey}</span>${marcaLabel} — ${skus.length} SKUs · Ref. ${d.data_ref}`;
 
   if (skus.length === 0) {
