@@ -2924,8 +2924,8 @@ function doLogin(){
     /* SCJ: ocultar barra de filtros (fica vazia e deixa área em branco) */
     var filtersBar = document.querySelector('#panel-sellout > .filters'); /* era o 1º .filters da página; a barra do CPFR (só Giovano) vem antes */
     if(filtersBar) filtersBar.style.display='none';
-    /* SCJ: aba 3D liberada, mas a página abre só no modo Nielsen */
-    var _b3s=document.getElementById('btn-3d'); if(_b3s) _b3s.style.display='';
+    /* SCJ: sem Visão Geral 3D (Giovano 04/12/2026: 3D só no login Giovano) */
+    var _b3s=document.getElementById('btn-3d'); if(_b3s) _b3s.style.display='none';
     /* Botões de atualizar/salvar: visíveis para SCJ */
     /* SCJ: título personalizado e badge oculto */
     var titleEl = document.getElementById('dash-main-title');
@@ -44224,11 +44224,11 @@ function switchClient(id,btn){
   /* Bloqueio de acesso para perfil SCJ */
   if(_loginRole==='scj'){
     /* SCJ vê: apenas Nielsen */
-    var scjAllowed = ['nielsen','cpt','3d'];
+    var scjAllowed = ['nielsen','cpt'];
     if(scjAllowed.indexOf(id)===-1){ showAccessDenied(); return; }
   }
   if(id==='3d'){
-    if(_loginUser!=='Giovano' && _loginRole!=='scj'){ return; }
+    if(_loginUser!=='Giovano'){ return; }   /* Visão Geral 3D só no login Giovano */
     /* perfil vai no endereço: em file:// a página 3D não consegue ler o login do dashboard */
     var _f3d=document.getElementById('frame-3d'); if(_f3d&&!_f3d.srcdoc){ var _e3d=document.getElementById('h3d-embed'); if(_e3d){ _f3d.removeAttribute('src'); _f3d.srcdoc=_e3d.textContent.replace(/<\\\/script/g,'</'+'script'); } } if(_f3d&&!_f3d.srcdoc){ var _s3d=_f3d.getAttribute('data-src')+(_loginRole==='scj'?'?perfil=scj&':'?')+'v='+Date.now(); /* v = sempre a versão mais nova do 3D (sem cache do navegador) */ if(!_f3d.getAttribute('src')||(_f3d.getAttribute('src').indexOf('perfil=scj')>=0)!==(_loginRole==='scj')) _f3d.setAttribute('src', _s3d); }
     initialized['3d']=true;
