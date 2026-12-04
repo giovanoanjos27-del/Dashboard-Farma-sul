@@ -5436,7 +5436,7 @@ function renderEstoqueCard() {
     <div class="card-header" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
       <div>
         <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:#34d399;margin-bottom:4px;">ESTOQUE &amp; DOH</div>
-        <div class="card-title">📦 Estoque &amp; DOH — Por Cliente · Ref. Out/2026 (posição mais recente por cliente)</div>
+        <div class="card-title" id="estq-doh-title">📦 Estoque &amp; DOH — Por Cliente · posição mais recente por cliente${(function(){try{var ds=Object.keys(ESTOQUE_DATA).map(function(k){var p=String(ESTOQUE_DATA[k].data_ref||"").split("/");return p.length===3?new Date(+p[2],+p[1]-1,+p[0]):null;}).filter(Boolean).sort(function(a,b){return a-b;});if(!ds.length)return "";var f=function(x){return ("0"+x.getDate()).slice(-2)+"/"+("0"+(x.getMonth()+1)).slice(-2)+"/"+x.getFullYear();};var a=f(ds[0]),b=f(ds[ds.length-1]);return " ("+(a===b?a:a.slice(0,5)+" a "+b)+")";}catch(e){return "";}})()}</div>
         <div class="card-sub">Estoque em unidades (loja + CD) · venda de referência Set/26 · Days On Hand</div>
       </div>
       <!-- Filtro por Marca -->
@@ -32540,43 +32540,43 @@ const SELLIN_TOTAL_FY26 = {hist:128947, plan:133490.73, meta:87893, real:124028,
 
 /* ─── FY27 (acompanhamento ativo — Jul/26–Jun/27) ─── */
 const SELLIN_DATA_FY27 = [
-  { nome:'São João', label:'São João', cor:'#60a5fa', canal:'Rede', hist:23638, plan:36001.58, meta:29497, real:30427, hist_per:14890, verba:1300000,
+  { nome:'São João', label:'São João', cor:'#60a5fa', canal:'Rede', hist:23638, plan:36001.58, meta:29497, real:33602, hist_per:19461, verba:1300000,
     hist_m:[0,8132,3549,1659,1550,4571,1330,0,519,699,1001,628],
     plan_m:[3231,13671,35,500,7250,7250,1364.58,500,500,500,600,600],
     meta_m:[1848,3186,5886,9863,8714,0,0,0,0,0,0,0],
-    real_m:[3231,13671,1849,4324,7352,0,0,0,0,0,0,0] },
-  { nome:'DD-Gaúcha', label:'DD-Gaúcha', cor:'#f97316', canal:'Indireto', hist:16407, plan:17324.65, meta:12543, real:9579, hist_per:8640, verba:500000,
+    real_m:[3231,13671,1849,4324,7277,3250,0,0,0,0,0,0] },
+  { nome:'DD-Gaúcha', label:'DD-Gaúcha', cor:'#f97316', canal:'Indireto', hist:16407, plan:17324.65, meta:12543, real:12739, hist_per:9742, verba:500000,
     hist_m:[5094,2523,335,436,252,1102,1752,3585,165,484,283,396],
     plan_m:[274,8342,0,449.08,259.56,1135.06,1804.56,3692.55,169.95,498.52,291.49,407.88],
     meta_m:[1524,2171,3949,2540,2359,0,0,0,0,0,0,0],
-    real_m:[274,8494,161,398,252,0,0,0,0,0,0,0] },
-  { nome:'Panvel', label:'Panvel', cor:'#2dd4bf', canal:'Rede', hist:11423, plan:12182.16, meta:3437, real:2436, hist_per:2251, verba:450000,
+    real_m:[274,8494,161,398,637,2775,0,0,0,0,0,0] },
+  { nome:'Panvel', label:'Panvel', cor:'#2dd4bf', canal:'Rede', hist:11423, plan:12182.16, meta:3437, real:5619, hist_per:3995, verba:450000,
     hist_m:[0,0,1573,213,465,1744,3869,2265,698,346,161,89],
     plan_m:[0,157,2099,0,479,1796.32,3985.07,2332.95,718.94,356.38,165.83,91.67],
     meta_m:[261,450,777,958,991,0,0,0,0,0,0,0],
-    real_m:[0,143,1365,14,914,0,0,0,0,0,0,0] },
-  { nome:'DD-GAM', label:'DD-GAM', cor:'#34d399', canal:'Indireto', hist:49820, plan:50779.77, meta:25952, real:26594, hist_per:25942, verba:850000,
+    real_m:[0,143,1365,14,914,3183,0,0,0,0,0,0] },
+  { nome:'DD-GAM', label:'DD-GAM', cor:'#34d399', canal:'Indireto', hist:49820, plan:50779.77, meta:25952, real:33058, hist_per:29038, verba:850000,
     hist_m:[0,5256,7808,7258,5620,3096,11589,5598,2390,0,1208,0],
     plan_m:[17157,0,0,0,8065.54,3922.63,11683.26,4392.67,4028.13,0,1530.54,0],
     meta_m:[2198,3433,6422,6806,7093,0,0,0,0,0,0,0],
-    real_m:[17157,0,0,4998,4439,0,0,0,0,0,0,0] },
-  { nome:'Nissei', label:'Nissei', cor:'#a78bfa', canal:'Rede', hist:10920, plan:11029.52, meta:6928, real:4193, hist_per:8281, verba:550000,
+    real_m:[17157,0,0,4998,4362,6541,0,0,0,0,0,0] },
+  { nome:'Nissei', label:'Nissei', cor:'#a78bfa', canal:'Rede', hist:10920, plan:11029.52, meta:6928, real:4193, hist_per:8371, verba:550000,
     hist_m:[0,3490,2145,1476,1170,90,2242,54,56,0,82,115],
     plan_m:[134,109,1943,2630.5,1943,1642,2311.5,55.67,57.74,0,84.54,118.56],
     meta_m:[863,1251,2761,1050,1003,0,0,0,0,0,0,0],
     real_m:[134,0,81,3978,0,0,0,0,0,0,0,0] },
-  { nome:'DD-Riomed', label:'DD-Riomed', cor:'#fb923c', canal:'Indireto', hist:6442, plan:6690.45, meta:5219, real:3318, hist_per:5689, verba:150000,
+  { nome:'DD-Riomed', label:'DD-Riomed', cor:'#fb923c', canal:'Indireto', hist:6442, plan:6690.45, meta:5219, real:3462, hist_per:5927, verba:150000,
     hist_m:[0,3743,296,0,1650,238,0,0,405,0,0,110],
     plan_m:[0,4160,0,0,2000,0,0,0,417.15,0,0,113.3],
     meta_m:[657,974,1838,875,875,0,0,0,0,0,0,0],
-    real_m:[0,0,3198,75,45,0,0,0,0,0,0,0] },
-  { nome:'Clamed', label:'Clamed', cor:'#f472b6', canal:'Rede', hist:5135, plan:5135, meta:4531, real:4407, hist_per:4811, verba:300000,
+    real_m:[0,0,3198,75,45,144,0,0,0,0,0,0] },
+  { nome:'Clamed', label:'Clamed', cor:'#f472b6', canal:'Rede', hist:5135, plan:5135, meta:4531, real:4407, hist_per:4835, verba:300000,
     hist_m:[0,0,4731,80,0,24,300,0,0,0,0,0],
     plan_m:[0,5135,0,0,0,0,0,0,0,0,0,0],
     meta_m:[850,1274,2379,14,14,0,0,0,0,0,0,0],
     real_m:[0,0,4407,0,0,0,0,0,0,0,0,0] }
 ];
-const SELLIN_TOTAL_FY27 = {hist:123785, plan:139143.13, meta:88107, real:80954, hist_per:70504, cres_hist:14.8, cres_meta:-8.1, cx_falt:-7153};
+const SELLIN_TOTAL_FY27 = {hist:123785, plan:139143.13, meta:88107, real:97080, hist_per:81369, cres_hist:19.3, cres_meta:10.2, cx_falt:8973};
 
 const SELLIN_MONTHS = ['JUL','AGO','SET','OUT','NOV','DEZ','JAN','FEV','MAR','ABR','MAI','JUN'];
 /* ── FY ativo (troca via setSellinFY) ─────────────────────────────────────
@@ -32584,8 +32584,8 @@ const SELLIN_MONTHS = ['JUL','AGO','SET','OUT','NOV','DEZ','JAN','FEV','MAR','AB
 var SELLIN_FY_ATUAL      = 'FY27';
 var SELLIN_DATA          = SELLIN_DATA_FY27;
 var SELLIN_TOTAL         = SELLIN_TOTAL_FY27;
-var SELLIN_MES_ATUAL     = 4;        // NOV/26 (parcial; Meta BI e Real pela planilha META BI X REAL)
-var SELLIN_MES_ATUAL_LBL = 'NOV/26'; // label exibido na coluna
+var SELLIN_MES_ATUAL     = 5;        // DEZ/26 (Real pela planilha META BI X REAL GIOVANO_dez; Meta BI de Dez ainda sem valor)
+var SELLIN_MES_ATUAL_LBL = 'DEZ/26'; // label exibido na coluna
 var VERBAS_TOTAL = 2879340;
 
 var sellinFilter  = 'todos';
@@ -33587,8 +33587,8 @@ function setSellinFY(fy, btn) {
   } else {
     SELLIN_DATA  = SELLIN_DATA_FY27;
     SELLIN_TOTAL = SELLIN_TOTAL_FY27;
-    SELLIN_MES_ATUAL     = 4;
-    SELLIN_MES_ATUAL_LBL = 'NOV/26';
+    SELLIN_MES_ATUAL     = 5;
+    SELLIN_MES_ATUAL_LBL = 'DEZ/26';
   }
   // Atualizar botões FY
   document.querySelectorAll('.sellin-fy-btn').forEach(function(b){
@@ -57088,7 +57088,7 @@ function tdBars(){ var mi=TDS.m, H=tdMeses(), ml=H[mi].lb, fim=H[H.length-1].lb,
     '<div class="k" title="Sem novas compras"><div class="l">Ruptura até '+ml+'</div><div class="n" style="font-size:17px">'+nR+' de '+n+' clientes</div><div class="s '+(first?'down':'up')+'">'+(first?'1ª: '+first.n+' em '+first.lb:'nenhuma até '+fim)+'</div></div>'+
     '<div class="k"><div class="l">Pedido p/ DOH '+TDS.a+' até '+ml+'</div><div class="n" style="font-size:17px">'+fmt(rep,U1)+'</div><div class="s" style="color:#e6f1ff;font-weight:700">≈ '+rsF(repR)+'</div><div class="s" style="color:var(--mut)">'+nsk+' SKUs precisam de reposição</div></div>';
   document.getElementById('nota').textContent=''; }
-var SIP={"SJ":{"h":23638.0,"p":36001.58,"r":30427.0},"GA":{"h":16407.0,"p":17324.65,"r":9579.0},"PV":{"h":11423.0,"p":12182.16,"r":2436.0},"GAM":{"h":49820.0,"p":50779.77,"r":26594.0},"NS":{"h":10920.0,"p":11029.52,"r":4193.0},"RM":{"h":6442.0,"p":6690.45,"r":3318.0},"CL":{"h":5135.0,"p":5135.0,"r":4407.0}}; /* Sell In FY27 por cliente (caixas): h = FY26 real Jul/25–Jun/26 · p = plano FY27 · r = realizado FY27 (SELLIN_DATA_FY27 do dashboard) */
+var SIP={"SJ":{"h":23638.0,"p":36001.58,"r":33602.0},"GA":{"h":16407.0,"p":17324.65,"r":12739.0},"PV":{"h":11423.0,"p":12182.16,"r":5619.0},"GAM":{"h":49820.0,"p":50779.77,"r":33058.0},"NS":{"h":10920.0,"p":11029.52,"r":4193.0},"RM":{"h":6442.0,"p":6690.45,"r":3462.0},"CL":{"h":5135.0,"p":5135.0,"r":4407.0}}; /* Sell In FY27 por cliente (caixas): h = FY26 real Jul/25–Jun/26 · p = plano FY27 · r = realizado FY27 (SELLIN_DATA_FY27 do dashboard) */
 var UNCX=12; /* unidades por caixa (fator caixa da maioria dos SKUs; Pato Block = 24) */
 /* acumulado da temporada (FY = Jul→Jun) em unidades de Sell Out: FY26 inteiro, mesmo período (Jul → dia do parcial) e FY27 realizado + projeção da Tendência */
 function tdAcum(id,M){ var d=CALD.c[id]; if(!d||PARC.mes<6) return null; var dE=parseInt(parcAte(id),10), mP=PARC.mes, dM=new Date(2026,mP+1,0).getDate(), sh=1, i;
