@@ -114,8 +114,11 @@ body.td #kpis .k{min-width:0;flex:1 1 200px}
 body.td #det{max-height:calc(100vh - 250px);overflow-y:auto}
 .lb.sel .v{outline:2px solid var(--gold2);outline-offset:2px;background:rgba(34,211,238,.25)}
 #det .tds{display:block;font:600 10px 'JetBrains Mono',monospace;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#det.sk2{width:min(600px,calc(100vw - 44px));max-height:calc(100vh - 150px);overflow-y:auto}
-#det .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px}
+#det.sk2{width:min(720px,calc(100vw - 44px)) !important;max-height:calc(100vh - 150px);overflow-y:auto}
+#det .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px}
+#det .dg>div:first-child{min-width:0;overflow:hidden}
+#det .dg .mb:not(.sk){grid-template-columns:28px minmax(30px,1fr) auto}
+#det .dg .mb:not(.sk) .r{white-space:nowrap}
 #det .skc{border-left:1px solid rgba(34,211,238,.15);padding-left:14px;min-width:0}
 #det .mb.sk .b{height:5px}
 @media (max-width:1100px){ #det .dg{grid-template-columns:1fr} #det .skc{border-left:0;padding-left:0;border-top:1px solid rgba(34,211,238,.15);padding-top:8px} }
@@ -228,7 +231,7 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
     <div class="seg" id="segY" title="Período de comparação"><button data-y="fy" class="on">Ano fiscal FY27 × FY26</button><button data-y="cal">Ano-calendário 2026 × 2025</button></div>
     <div class="seg" id="segP"></div>
     <div class="seg" id="segB" title="Marca (Sell Out) · clique em várias para somar"></div>
-    <div id="segTX" style="display:none;gap:6px;flex-wrap:wrap;justify-content:flex-end"><div class="seg" id="segTM" title="Mês da análise (também dá para clicar no gráfico)"></div><div class="seg" id="segTK" title="Base da venda projetada"><button data-tk="r" class="on" title="Mesmo mês da temporada passada × ritmo Out–Nov/26">Ritmo atual</button><button data-tk="i" title="Mesmo mês da temporada passada, sem ajuste">= Temporada passada</button></div><div class="seg" id="segTA" title="Cobertura alvo do pedido sugerido"><button data-ta="30" class="on">DOH 30</button><button data-ta="45">45</button><button data-ta="60">60</button></div></div>
+    <div id="segTX" style="display:none;gap:6px;flex-wrap:wrap;justify-content:flex-end"><div class="seg" id="segTM" title="Mês da análise (também dá para clicar no gráfico)"></div><div class="seg" id="segTK" title="Base da venda projetada"><button data-tk="r" class="on" title="Mesmo mês da temporada passada × ritmo dos 3 últimos meses fechados (vs mesmos meses do ano anterior)">Ritmo atual</button><button data-tk="i" title="Mesmo mês da temporada passada, sem ajuste">= Temporada passada</button></div><div class="seg" id="segTA" title="Cobertura alvo do pedido sugerido"><button data-ta="30" class="on">DOH 30</button><button data-ta="45">45</button><button data-ta="60">60</button></div></div>
     <div class="seg" id="segNQ" style="display:none" title="Market Nielsen"><select id="mkt"></select></div>
     <div class="seg" id="segNB" style="display:none" title="Marcas no gráfico"></div>
   </div>
@@ -370,7 +373,7 @@ var BRM={"meses":["Out","Nov"],"B":{"OFF!":{"SJ":[258.4,455.8,339.0,649.0],"NS":
 var MARCAS=[['all','Todas'],['OFF!','OFF'],['EXPOSIS','Exposis'],['RAID','Raid'],['GLADE','Glade'],['LYSOFORM','Lysoform'],['PATO','Pato'],['PATO BLOCK','Pato Block']];
 /* várias marcas marcadas = soma das marcas por cliente */
 /* venda mensal por marca × cliente, Jan–Nov 2026 e 2025 (marca_mensal.py, 13/11/2026). Jan–Set real em SJ, Panvel e Clamed; estimado (acumulado da marca distribuído pela venda mensal do cliente) em Nissei, GAM, Gaúcha e Riomed; Out/Nov como na base BRM. R$ (Clamed un) */
-var BRMM={"meses":["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov"],"B":{"GLADE":{"GA":{"r26":[73186.58,39236.59,53870.39,75237.02,18892.26,8939.89,9551.8,17382.99,74002.47,43074.5,37113.11],"r25":[42134.26,43622.55,30471.57,22399.94,11352.26,5598.64,3907.86,3116.25,38496.68,41200.0,28900.0]},"RM":{"r26":[768.63,620.5,902.98,494.09,102.11,38.68,47.22,245.64,580.15,900.0,500.0],"r25":[1295.49,860.14,737.58,662.47,309.19,65.25,11.17,14.36,544.36,400.0,800.0]},"SJ":{"r26":[38583.03,38863.79,43073.23,77664.47,64212.03,72035.9,90443.94,172839.09,71153.82,80862.55,63800.49],"r25":[70045.03,58333.13,63107.64,49544.17,49278.48,35721.62,31526.43,34079.69,27079.76,22923.2,32213.45]}},"PATO BLOCK":{"CL":{"r26":[0.0,0.0,0.0,0.0,0.0,0.0,298.0,0.0,77.0,124.0,28.0],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"GAM":{"r26":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,244.73],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"RM":{"r26":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,900.0,200.0],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"SJ":{"r26":[5689.67,8055.58,6126.39,6059.83,6488.95,8928.19,10832.09,21857.22,8594.15,10415.78,7775.75],"r25":[0,0,0,0,0,0,0,0,0,0,19.9]}},"EXPOSIS":{"GA":{"r26":[33144.45,17769.31,24396.61,34073.04,8555.85,4048.66,4325.78,7872.34,33513.94,5474.72,16191.19],"r25":[40269.54,41691.97,29123.0,21408.6,10849.84,5350.86,3734.91,2978.34,36792.95,81300.0,57000.0]},"PV":{"r26":[378765.91,319390.28,255329.5,215573.17,63093.88,37891.19,75848.82,123205.97,90490.39,141200.0,343200.0],"r25":[365947.19,419688.21,371465.76,410994.38,262613.5,52123.4,56360.46,57060.75,105232.11,160200.0,291200.0]},"RM":{"r26":[21986.91,17749.51,25830.0,14133.69,2920.94,1106.33,1350.66,7026.74,16595.23,15200.0,10400.0],"r25":[33337.24,22134.16,18980.31,17047.51,7956.46,1679.04,287.53,369.49,14008.27,31900.0,62000.0]},"GAM":{"r26":[350232.34,259666.51,165872.99,128371.88,45489.44,26712.24,30508.31,250935.91,120110.38,193600.0,247203.54],"r25":[265062.59,327465.65,157103.7,148372.75,92155.72,18171.09,26706.77,32271.66,240190.07,301000.0,320900.0]},"NS":{"r26":[165649.5,123184.56,105546.74,101790.11,29405.83,14896.92,29237.19,81147.35,85529.01,94430.0,161590.4],"r25":[202128.6,224940.82,170911.87,83631.48,51052.5,17521.65,21640.44,25488.36,52773.01,74759.19,130130.24]},"CL":{"r26":[1420.0,1392.0,1217.0,979.0,256.0,172.0,235.0,0.0,350.0,545.0,428.0],"r25":[2791.0,3004.0,1806.0,1170.0,770.0,223.0,186.0,211.0,420.0,727.8,1131.2]},"SJ":{"r26":[291029.44,236056.1,208993.56,164995.66,35889.89,15931.71,30059.54,65816.81,90251.52,112246.22,241024.96],"r25":[217697.11,225091.04,207140.81,167518.7,92989.95,15327.61,19753.94,36793.58,80334.67,145568.55,223277.74]}},"RAID":{"GA":{"r26":[22886.86,12270.04,16846.32,23528.08,5907.98,2795.68,2987.03,5436.0,23142.01,12704.76,27860.04],"r25":[18584.33,19240.78,13440.22,9880.03,5007.19,2469.41,1723.66,1374.5,16979.89,28100.0,19700.0]},"PV":{"r26":[52534.42,43797.73,41724.71,38974.51,7834.63,2914.06,4690.66,6868.65,6392.4,11300.0,23200.0],"r25":[42936.89,45213.66,34670.59,35952.19,25480.66,4503.55,2545.18,3085.35,8435.57,13300.0,25300.0]},"RM":{"r26":[9971.98,8050.14,11714.99,6410.22,1324.77,501.77,612.58,3186.92,7526.63,9000.0,18400.0],"r25":[6304.71,4185.99,3589.54,3224.01,1504.72,317.54,54.38,69.88,2649.23,7400.0,14400.0]},"GAM":{"r26":[32611.08,24178.25,15444.88,11953.05,4235.65,2487.25,2840.71,23365.32,11183.8,16200.0,18458.42],"r25":[12487.84,15427.83,7401.6,6990.26,4341.71,856.09,1258.23,1520.41,11316.03,8600.0,9200.0]},"NS":{"r26":[54437.11,42935.43,44469.11,42157.8,8253.03,5102.4,7015.75,27736.18,18987.23,18715.65,19493.34],"r25":[26401.6,31316.37,12581.99,5759.06,3105.55,1056.97,1104.55,1464.65,4451.02,9428.15,26348.11]},"SJ":{"r26":[99478.28,49051.59,30063.39,19025.76,3696.07,2072.48,2124.36,6368.99,19948.77,31845.01,66702.72],"r25":[118402.72,87110.76,87934.59,61258.01,41746.99,6214.79,2962.34,4984.27,12445.02,43578.53,81761.72]}},"OFF!":{"GA":{"r26":[273397.22,146572.99,201239.31,281056.9,70574.31,33396.05,35681.91,64936.24,276445.08,106156.85,546616.53],"r25":[237007.81,245379.56,171404.46,126001.06,63857.14,31492.69,21981.97,17529.11,216546.2,352400.0,247200.0]},"PV":{"r26":[430735.15,374419.99,273741.94,245080.87,52560.48,21770.34,46939.81,84074.11,77659.07,119800.0,348100.0],"r25":[400898.86,456633.08,331706.62,258678.95,154989.68,29344.15,30421.61,41744.23,96123.71,162100.0,426500.0]},"RM":{"r26":[92316.7,74525.07,108452.74,59343.29,12264.18,4645.18,5671.03,29503.24,69678.58,62000.0,44800.0],"r25":[165275.54,109734.2,94098.39,84516.2,39445.62,8324.14,1425.5,1831.82,69448.58,86000.0,167100.0]},"GAM":{"r26":[1066456.08,790683.47,505082.59,390891.85,138515.17,81338.66,92897.68,764098.85,365735.64,530800.0,816189.38],"r25":[509082.35,628934.42,301735.23,284966.47,176995.37,34899.6,51293.33,61981.33,461311.9,734100.0,782400.0]},"NS":{"r26":[240420.16,243110.26,313023.18,171505.83,34845.5,15844.8,27593.75,56204.56,41144.17,43222.55,99514.89],"r25":[156987.26,207113.31,160426.49,133424.44,89348.94,40097.44,56809.53,74124.44,123440.69,156527,318646.07]},"CL":{"r26":[12482.0,14629.0,9946.0,8875.0,2092.0,1234.0,1819.0,0.0,2033.0,3952.0,2923.0],"r25":[13239.0,12848.0,11088.0,6884.0,4093.0,926.0,879.0,1101.0,2905.0,4183.2,6432.8]},"SJ":{"r26":[629184.33,460723.03,318910.7,184553.52,22897.63,9804.09,16693.1,71826.1,208313.17,250957.56,1062366.02],"r25":[902386.59,650019.2,429555.05,183544.43,70155.36,9414.19,10310.25,15580.23,75964.09,340150.38,654598.82]}},"MR MUSCULO":{"GA":{"r26":[968.44,519.2,712.84,995.57,249.99,118.3,126.39,230.02,979.24,0,0],"r25":[1257.11,1301.52,909.15,668.32,338.7,167.04,116.59,92.98,1148.58,3300.0,2300.0]}},"PATO":{"GA":{"r26":[237.17,127.15,174.57,243.81,61.22,28.97,30.95,56.33,239.81,0,0],"r25":[2493.28,2581.34,1803.14,1325.51,671.76,331.3,231.25,184.4,2278.02,3600.0,2500.0]},"RM":{"r26":[586.59,473.54,689.12,377.07,77.93,29.52,36.03,187.47,442.74,0.0,0.0],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"GAM":{"r26":[2973.89,2204.88,1408.46,1090.03,386.26,226.82,259.05,2130.74,1019.88,1900.0,0],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"SJ":{"r26":[26700.35,24669.55,48211.95,48576.02,45269.77,46574.41,53446.21,95774.69,45228.23,56395.31,47665.62],"r25":[27849.65,26649.01,28847.08,25984.02,26640.69,24079.86,18892.8,14702.63,9616.47,27873.17,37193.14]}},"LYSOFORM":{"GA":{"r26":[1699.72,911.25,1251.11,1747.34,438.76,207.62,221.84,403.71,1718.66,0,1182.85],"r25":[1990.43,2060.74,1439.48,1058.18,536.28,264.48,184.61,147.21,1818.59,4900.0,3400.0]},"RM":{"r26":[1031.58,832.77,1211.9,663.13,137.05,51.91,63.37,329.68,778.62,1600.0,0.0],"r25":[546.98,363.17,311.42,279.71,130.55,27.55,4.72,6.06,229.84,600.0,1100.0]},"GAM":{"r26":[4778.55,3542.88,2263.16,1751.5,620.66,364.46,416.25,3423.76,1638.78,0.0,4044.28],"r25":[2108.34,2604.7,1249.62,1180.17,733.02,144.53,212.43,256.69,1910.5,0.0,0.0]},"NS":{"r26":[0,0,0,0,0,0,1294.05,1219.67,1078.75,925.3,375.06],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"SJ":{"r26":[59138.6,54276.3,76194.73,87984.84,106559.49,92257.1,111828.81,120028.2,73923.63,75551.67,76001.98],"r25":[52032.62,46657.34,51714.69,50474.68,60006.87,54825.26,55408.16,41337.51,32978.65,50528.18,58912.55]}}},"fonte":{"GA":"real nas notas (10/2026, 11/2026); demais meses estimado","SJ":"real","PV":"real","RM":"estimado","GAM":"real (Nov: un x preço fábrica, Central Relatórios 23/11)","NS":"real","CL":"real"}};
+var BRMM={"meses":["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],"B":{"GLADE":{"GA":{"r26":[73186.58,39236.59,53870.39,75237.02,18892.26,8939.89,9551.8,17382.99,74002.47,43074.5,37113.11,null],"r25":[42134.26,43622.55,30471.57,22399.94,11352.26,5598.64,3907.86,3116.25,38496.68,41200.0,28900.0,32063.07]},"RM":{"r26":[768.63,620.5,902.98,494.09,102.11,38.68,47.22,245.64,580.15,900.0,500.0,null],"r25":[1295.49,860.14,737.58,662.47,309.19,65.25,11.17,14.36,544.36,400.0,800.0,1113.99]},"SJ":{"r26":[38583.03,38863.79,43073.23,77664.47,64212.03,72035.9,90443.94,172839.09,71153.82,80862.55,63800.49,5543.45],"r25":[70045.03,58333.13,63107.64,49544.17,49278.48,35721.62,31526.43,34079.69,27079.76,22923.2,32213.45,30743.02]}},"PATO BLOCK":{"CL":{"r26":[0.0,0.0,0.0,0.0,0.0,0.0,298.0,0.0,77.0,124.0,28.0,null],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"GAM":{"r26":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,244.73,50.13],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"RM":{"r26":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,900.0,200.0,null],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"SJ":{"r26":[5689.67,8055.58,6126.39,6059.83,6488.95,8928.19,10832.09,21857.22,8594.15,10415.78,7775.75,636.8],"r25":[0,0,0,0,0,0,0,0,0,0,19.9,5271.94]}},"EXPOSIS":{"GA":{"r26":[33144.45,17769.31,24396.61,34073.04,8555.85,4048.66,4325.78,7872.34,33513.94,5474.72,16191.19,null],"r25":[40269.54,41691.97,29123.0,21408.6,10849.84,5350.86,3734.91,2978.34,36792.95,81300.0,57000.0,63238.58]},"PV":{"r26":[378765.91,319390.28,255329.5,215573.17,63093.88,37891.19,75848.82,123205.97,90490.39,141200.0,343200.0,32180.69],"r25":[365947.19,419688.21,371465.76,410994.38,262613.5,52123.4,56360.46,57060.75,105232.11,160200.0,291200.0,374727.37]},"RM":{"r26":[21986.91,17749.51,25830.0,14133.69,2920.94,1106.33,1350.66,7026.74,16595.23,15200.0,10400.0,null],"r25":[33337.24,22134.16,18980.31,17047.51,7956.46,1679.04,287.53,369.49,14008.27,31900.0,62000.0,86334.12]},"GAM":{"r26":[350232.34,259666.51,165872.99,128371.88,45489.44,26712.24,30508.31,250935.91,120110.38,193600.0,247203.54,50641.22],"r25":[265062.59,327465.65,157103.7,148372.75,92155.72,18171.09,26706.77,32271.66,240190.07,301000.0,320900.0,511140.19]},"NS":{"r26":[165649.5,123184.56,105546.74,101790.11,29405.83,14896.92,29237.19,81147.35,85529.01,94430.0,161590.4,7021.25],"r25":[202128.6,224940.82,170911.87,83631.48,51052.5,17521.65,21640.44,25488.36,52773.01,74759.19,130130.24,225039.63]},"CL":{"r26":[1420.0,1392.0,1217.0,979.0,256.0,172.0,235.0,0.0,350.0,545.0,428.0,null],"r25":[2791.0,3004.0,1806.0,1170.0,770.0,223.0,186.0,211.0,420.0,727.8,1131.2,2778.05]},"SJ":{"r26":[291029.44,236056.1,208993.56,164995.66,35889.89,15931.71,30059.54,65816.81,90251.52,112246.22,241024.96,26128.08],"r25":[217697.11,225091.04,207140.81,167518.7,92989.95,15327.61,19753.94,36793.58,80334.67,145568.55,223277.74,354188.03]}},"RAID":{"GA":{"r26":[22886.86,12270.04,16846.32,23528.08,5907.98,2795.68,2987.03,5436.0,23142.01,12704.76,27860.04,null],"r25":[18584.33,19240.78,13440.22,9880.03,5007.19,2469.41,1723.66,1374.5,16979.89,28100.0,19700.0,21856.14]},"PV":{"r26":[52534.42,43797.73,41724.71,38974.51,7834.63,2914.06,4690.66,6868.65,6392.4,11300.0,23200.0,2175.38],"r25":[42936.89,45213.66,34670.59,35952.19,25480.66,4503.55,2545.18,3085.35,8435.57,13300.0,25300.0,32557.01]},"RM":{"r26":[9971.98,8050.14,11714.99,6410.22,1324.77,501.77,612.58,3186.92,7526.63,9000.0,18400.0,null],"r25":[6304.71,4185.99,3589.54,3224.01,1504.72,317.54,54.38,69.88,2649.23,7400.0,14400.0,20051.79]},"GAM":{"r26":[32611.08,24178.25,15444.88,11953.05,4235.65,2487.25,2840.71,23365.32,11183.8,16200.0,18458.42,3781.32],"r25":[12487.84,15427.83,7401.6,6990.26,4341.71,856.09,1258.23,1520.41,11316.03,8600.0,9200.0,14654.07]},"NS":{"r26":[54437.11,42935.43,44469.11,42157.8,8253.03,5102.4,7015.75,27736.18,18987.23,18715.65,19493.34,2337.63],"r25":[26401.6,31316.37,12581.99,5759.06,3105.55,1056.97,1104.55,1464.65,4451.02,9428.15,26348.11,73148.37]},"SJ":{"r26":[99478.28,49051.59,30063.39,19025.76,3696.07,2072.48,2124.36,6368.99,19948.77,31845.01,66702.72,11279.37],"r25":[118402.72,87110.76,87934.59,61258.01,41746.99,6214.79,2962.34,4984.27,12445.02,43578.53,81761.72,158105.37]}},"OFF!":{"GA":{"r26":[273397.22,146572.99,201239.31,281056.9,70574.31,33396.05,35681.91,64936.24,276445.08,106156.85,546616.53,null],"r25":[237007.81,245379.56,171404.46,126001.06,63857.14,31492.69,21981.97,17529.11,216546.2,352400.0,247200.0,274255.73]},"PV":{"r26":[430735.15,374419.99,273741.94,245080.87,52560.48,21770.34,46939.81,84074.11,77659.07,119800.0,348100.0,32640.15],"r25":[400898.86,456633.08,331706.62,258678.95,154989.68,29344.15,30421.61,41744.23,96123.71,162100.0,426500.0,548836.62]},"RM":{"r26":[92316.7,74525.07,108452.74,59343.29,12264.18,4645.18,5671.03,29503.24,69678.58,62000.0,44800.0,null],"r25":[165275.54,109734.2,94098.39,84516.2,39445.62,8324.14,1425.5,1831.82,69448.58,86000.0,167100.0,232684.37]},"GAM":{"r26":[1066456.08,790683.47,505082.59,390891.85,138515.17,81338.66,92897.68,764098.85,365735.64,530800.0,816189.38,167201.59],"r25":[509082.35,628934.42,301735.23,284966.47,176995.37,34899.6,51293.33,61981.33,461311.9,734100.0,782400.0,1246232.74]},"NS":{"r26":[240420.16,243110.26,313023.18,171505.83,34845.5,15844.8,27593.75,56204.56,41144.17,43222.55,99514.89,18013.05],"r25":[156987.26,207113.31,160426.49,133424.44,89348.94,40097.44,56809.53,74124.44,123440.69,156527,318646.07,515930.61]},"CL":{"r26":[12482.0,14629.0,9946.0,8875.0,2092.0,1234.0,1819.0,0.0,2033.0,3952.0,2923.0,null],"r25":[13239.0,12848.0,11088.0,6884.0,4093.0,926.0,879.0,1101.0,2905.0,4183.2,6432.8,15797.95]},"SJ":{"r26":[629184.33,460723.03,318910.7,184553.52,22897.63,9804.09,16693.1,71826.1,208313.17,250957.56,1062366.02,93983.52],"r25":[902386.59,650019.2,429555.05,183544.43,70155.36,9414.19,10310.25,15580.23,75964.09,340150.38,654598.82,857324.75]}},"MR MUSCULO":{"GA":{"r26":[968.44,519.2,712.84,995.57,249.99,118.3,126.39,230.02,979.24,0,0,null],"r25":[1257.11,1301.52,909.15,668.32,338.7,167.04,116.59,92.98,1148.58,3300.0,2300.0,2551.73]}},"PATO":{"GA":{"r26":[237.17,127.15,174.57,243.81,61.22,28.97,30.95,56.33,239.81,0,0,null],"r25":[2493.28,2581.34,1803.14,1325.51,671.76,331.3,231.25,184.4,2278.02,3600.0,2500.0,2773.62]},"RM":{"r26":[586.59,473.54,689.12,377.07,77.93,29.52,36.03,187.47,442.74,0.0,0.0,null],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"GAM":{"r26":[2973.89,2204.88,1408.46,1090.03,386.26,226.82,259.05,2130.74,1019.88,1900.0,0,0.0],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"SJ":{"r26":[26700.35,24669.55,48211.95,48576.02,45269.77,46574.41,53446.21,95774.69,45228.23,56395.31,47665.62,2883.37],"r25":[27849.65,26649.01,28847.08,25984.02,26640.69,24079.86,18892.8,14702.63,9616.47,27873.17,37193.14,25872.97]}},"LYSOFORM":{"GA":{"r26":[1699.72,911.25,1251.11,1747.34,438.76,207.62,221.84,403.71,1718.66,0,1182.85,null],"r25":[1990.43,2060.74,1439.48,1058.18,536.28,264.48,184.61,147.21,1818.59,4900.0,3400.0,3772.13]},"RM":{"r26":[1031.58,832.77,1211.9,663.13,137.05,51.91,63.37,329.68,778.62,1600.0,0.0,null],"r25":[546.98,363.17,311.42,279.71,130.55,27.55,4.72,6.06,229.84,600.0,1100.0,1531.73]},"GAM":{"r26":[4778.55,3542.88,2263.16,1751.5,620.66,364.46,416.25,3423.76,1638.78,0.0,4044.28,828.5],"r25":[2108.34,2604.7,1249.62,1180.17,733.02,144.53,212.43,256.69,1910.5,0.0,0.0,0.0]},"NS":{"r26":[0,0,0,0,0,0,1294.05,1219.67,1078.75,925.3,375.06,111.6],"r25":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2355.65]},"SJ":{"r26":[59138.6,54276.3,76194.73,87984.84,106559.49,92257.1,111828.81,120028.2,73923.63,75551.67,76001.98,6404.86],"r25":[52032.62,46657.34,51714.69,50474.68,60006.87,54825.26,55408.16,41337.51,32978.65,50528.18,58912.55,48719.96]}}},"fonte":{"GA":"real nas notas (10/2026, 11/2026); demais meses estimado","SJ":"real","PV":"real","RM":"estimado","GAM":"real (Nov: un x preço fábrica, Central Relatórios 23/11)","NS":"real","CL":"real","Dez":"SJ real (Qlik), Nissei real (PIN), demais = total do cliente em Dez × mix de marcas de Nov"}};
 function brandDS(bs){
   var mes=BRMM.meses, n=mes.length, t={};
   bs.forEach(function(b){ var x=BRMM.B[b]||{}; Object.keys(x).forEach(function(id){ var r=t[id]=t[id]||{r26:mes.map(function(){return 0;}),r25:mes.map(function(){return 0;}),nul:mes.map(function(){return false;})};
@@ -378,7 +381,10 @@ function brandDS(bs){
   return {MES:mes, PLAB:'Jan–'+mes[n-1], C:C.map(function(c){ var r=t[c.id], un=!!BR.U[c.id];
     if(!r) return {id:c.id,nome:c.nome,none:true,un:un,r26:mes.map(function(){return 0;}),r25:mes.map(function(){return 0;}),u26:mes.map(function(){return 0;}),u25:mes.map(function(){return 0;})};
     var a26=r.r26.map(function(v,i){ return r.nul[i]?null:v; });
-    return {id:c.id,nome:c.nome,un:un,r26:a26,r25:r.r25,u26:a26,u25:r.r25}; })};
+    if(un) return {id:c.id,nome:c.nome,un:un,r26:a26,r25:r.r25,u26:a26,u25:r.r25};
+    var cd=(CALD.c||{})[c.id]||{}, pu=function(ano,i){ var rr=(cd['r'+ano]||[])[i], uu=(cd['u'+ano]||[])[i]; return rr&&uu?uu/rr:null; }; /* un por R$ do cliente no mês */
+    var est=function(arr,ano){ return arr.map(function(v,i){ if(v==null) return null; var k=pu(ano,i); if(k==null) k=pu(ano==='26'?'25':'26',i); return k==null?0:Math.round(v*k); }); };
+    return {id:c.id,nome:c.nome,un:un,uEst:1,r26:a26,r25:r.r25,u26:est(a26,'26'),u25:est(r.r25,'25')}; })};
 }
 /* ── Estoque (un) por cliente: card "Estoque" do dashboard (ESTOQUE_DATA), posição de cada cliente na data indicada (d).
    s = [marca, SKU, estoque un, venda un do mês de referência]. Snapshot (atualizar_snapshot_3d.py); dentro do dashboard lê ESTOQUE_DATA ao vivo. ── */
@@ -386,6 +392,9 @@ var ESD={"GAM":{"d":"04/12/2026","s":[["OFF!","REPELENTE OFF FAMILY OFERTA ESPEC
 (function(){ try{ var P=window.parent; if(!P||P===window) return;
   var E=P.eval('ESTOQUE_DATA'), map={'DD-GAM':'GAM','São João':'SJ','Nissei':'NS','Clamed':'CL','Panvel':'PV','DD-Gaúcha':'GA','DD-Riomed':'RM'}, o={};
   Object.keys(E).forEach(function(k){ var id=map[k]; if(!id) return; o[id]={d:E[k].data_ref, s:(E[k].skus||[]).map(function(x){ return [x.marca,x.sku,+x.est||0,+x.so||0]; })}; });
+  /* pendência de compra da DD-GAM (GAM_ESTOQUE.pend) = 5º campo, como no snapshot — sem isso a GAM zerava em Dez no dashboard */
+  try{ var G=P.eval('typeof GAM_ESTOQUE!=="undefined"?GAM_ESTOQUE:null'), pd={}, nk=function(t){ return String(t).split(/\s+/).join(' ').trim().toUpperCase(); };
+    if(G&&o.GAM){ G.forEach(function(r){ pd[nk(r.sku)]=+r.pend||0; }); o.GAM.s.forEach(function(s){ var p=pd[nk(s[1])]; if(p) s.push(p); }); } }catch(e){}
   if(Object.keys(o).length) ESD=o; }catch(e){} })();
 function esDoh(e,v){ return v?Math.round(e/(v/30)):null; }
 function esSkD(s){ return s[3]?esDoh(s[2],s[3]):(s[2]?null:0); } /* SKU sem venda: sem cobertura; sem estoque e sem venda: 0 */
@@ -438,7 +447,7 @@ function esDet(o){ var c=o.c;
   det.innerHTML=h+'<div class="leg"><span><i style="background:var(--gold2)"></i>estoque</span><span><i style="background:rgba(34,211,238,.3);border:1px solid rgba(34,211,238,.5)"></i>venda/mês</span></div>'; det.classList.add('on'); }
 /* ══ TENDÊNCIA · plano estoque × venda projetada (unidades), DOH, ruptura e SKUs a repor ══
    Venda projetada do mês = mesmo mês da temporada passada (Nov/25, Dez/25, Jan–Jul/26) × ritmo do cliente.
-   Ritmo = (Out + Nov/26 até PARC.ate) ÷ (Out/25 + Nov/25 proporcional aos dias); "igual temporada passada" = ×1.
+   Ritmo = 3 últimos meses fechados ÷ mesmos meses do ano anterior (+ mês em andamento se já tiver 10+ dias); "igual temporada passada" = ×1.
    Estoque parte da última posição (ESD) e desce pela venda projetada, SEM novas compras: ruptura = dia em que zera.
    Pedido sugerido = o que entra no início do mês para fechar o mês com DOH alvo (dias da venda do mês seguinte).
    Marca e SKU: a venda projetada do cliente é rateada pelo mix de venda dos SKUs na posição de estoque. */
@@ -456,8 +465,13 @@ function tdHoriz(){ var mi=PARC.mes, a=mi>=6?2026:2027, endA=mi>=6?a+1:a, r=[];
 function tdBase(id,mi,a){ var d=CALD.c[id], b=a-1; if(!d) return null;
   if(b===2025) return d.u25[mi]!=null?d.u25[mi]:(mi===11?DEZ25U[id]:null);
   if(b===2026) return d.u26[mi]!=null?d.u26[mi]:null; return null; }
-function tdK(id){ var d=CALD.c[id], m=PARC.mes, dE=parseInt(parcAte(id),10), dM=tdDim(m,2026), x=0, y=0;
-  [m-1,m].forEach(function(i,j){ if(i<0||d.u26[i]==null||d.u25[i]==null) return; x+=d.u26[i]; y+=j?d.u25[i]*dE/dM:d.u25[i]; });
+/* Ritmo (Giovano 04/12/2026): 3 últimos meses FECHADOS do cliente ÷ mesmos meses do ano anterior; o mês em andamento só entra
+   (proporcional aos dias) quando já tem 10+ dias de venda. Antes: só Nov + 3 dias de Dez → um mês de pico (Nov/26) virava a temporada inteira. */
+function tdCut(id){ var p=String(parcAte(id)).split('/'), dE=+p[0], mc=p[1]?+p[1]-1:PARC.mes; return {dE:dE,mc:mc,dM:tdDim(mc,2026)}; }
+function tdK(id){ var d=CALD.c[id], c=tdCut(id), x=0, y=0, ms=[], i;
+  var last=c.dE>=c.dM?c.mc:c.mc-1; for(i=last-2;i<=last;i++) ms.push([i,1]);
+  if(c.dE<c.dM&&c.dE>=10) ms.push([c.mc,c.dE/c.dM]);
+  ms.forEach(function(q){ var i=q[0]; if(i<0||d.u26[i]==null||d.u25[i]==null) return; x+=d.u26[i]; y+=d.u25[i]*q[1]; });
   return y?x/y:1; }
 /* roda o estoque mês a mês para uma fatia (sh) da venda do cliente */
 function tdRun(ms,sh,e0,alvo){ var e=e0, P=e0, rup=null, out=[];
@@ -478,7 +492,9 @@ function tdModel(id){ var x=ESD[id], d=CALD.c[id]; if(!x||!d) return {none:1,mot
     var v=b==null?0:b*k;
     /* mês em andamento (ritmo atual): venda real até o dia de corte do cliente projetada p/ o mês inteiro no mesmo ritmo
        (mesma conta do “↗ Nov” do Sell Out; antes = mês da temporada passada × ritmo Out+Nov, que subestimava Nov) */
-    if(TDS.k==='r'&&h.a===2026&&h.mi===PARC.mes&&d.u26[h.mi]){ var dEc=parseInt(parcAte(id),10); if(dEc>0&&dEc<h.dM) v=d.u26[h.mi]/dEc*h.dM; else if(dEc>=h.dM) v=d.u26[h.mi]; }
+    if(TDS.k==='r'&&h.a===2026&&h.mi===PARC.mes&&d.u26[h.mi]){ var dEc=parseInt(parcAte(id),10);
+      /* 10+ dias: ritmo do próprio mês; menos que isso (ex.: 3 dias de Dez) = venda real até o corte + dias restantes × mês da temporada passada × ritmo */
+      if(dEc>=h.dM) v=d.u26[h.mi]; else if(dEc>=10) v=d.u26[h.mi]/dEc*h.dM; else if(dEc>0) v=d.u26[h.mi]+(b==null?0:b*k)*(h.dM-dEc)/h.dM; }
     return {lb:h.lb,mi:h.mi,a:h.a,dM:h.dM,ext:h.ext,base:b,v:v,f:f,st:st}; });
   var shc=all?sv/all:0, R=tdRun(ms,shc,e0+pe,TDS.a),
     SK=sk.map(function(s){ return {br:s[0],nm:s[1],est:s[2]+(s[4]||0),vm:s[3],r:tdRun(ms,all?s[3]/all:0,s[2]+(s[4]||0),TDS.a)}; });
@@ -617,22 +633,25 @@ function skMix(d,mi){ if(d.mix&&(d.esd||mi>=9)) return {v:d.mix,f:d.esd?'mix da 
   var b=null; for(var k=0;k<12;k++) if(d.u[k]&&(b==null||Math.abs(k-mi)<Math.abs(b-mi))) b=k;
   return b!=null?{v:d.u[b],f:'mix de '+NMF[b]}:{v:d.mix||[],f:'mix recente'}; }
 function skTop(cid,ms,bs){ var d=skData(cid); if(!d) return null;
-  var n=d.s.length, z=function(){ var a=[]; for(var i=0;i<n;i++) a.push(0); return a; }, u=z(), r=z(), p=z(), est=[], fx={}, rOk=true, pOk=true, T=CALD.c[cid]?CALD.c[cid].u26:[];
+  var n=d.s.length, z=function(){ var a=[]; for(var i=0;i<n;i++) a.push(0); return a; }, u=z(), r=z(), p=z(), est=[], fx={}, aj={}, rOk=true, pOk=true, T=CALD.c[cid]?CALD.c[cid].u26:[];
   ms.forEach(function(mi){
-    if(d.u[mi]){ d.u[mi].forEach(function(v,i){ u[i]+=v; }); if(d.r[mi]) d.r[mi].forEach(function(v,i){ r[i]+=v; }); else rOk=false; }
+    if(d.u[mi]){ var Su=0, Sr=0, TR=CALD.c[cid]?CALD.c[cid].r26:[]; d.u[mi].forEach(function(v){ Su+=v; }); if(d.r[mi]) d.r[mi].forEach(function(v){ Sr+=v; });
+      var ku=(Su&&T[mi]&&Math.abs(T[mi]/Su-1)>.02)?T[mi]/Su:1, kr=(Sr&&TR[mi]&&Math.abs(TR[mi]/Sr-1)>.02)?TR[mi]/Sr:1; /* fecha no total do mês */
+      if(ku!==1||kr!==1){ aj[NMF[mi]]=1; }
+      d.u[mi].forEach(function(v,i){ u[i]+=v*ku; }); if(d.r[mi]) d.r[mi].forEach(function(v,i){ r[i]+=v*kr; }); else rOk=false; }
     else { rOk=false; var m=skMix(d,mi), S=0; m.v.forEach(function(v){ S+=v; }); if(S&&T[mi]){ m.v.forEach(function(v,i){ u[i]+=v/S*T[mi]; }); est.push(NMF[mi]); fx[m.f]=1; } }
     var kp=1; if(!PARC_CHEIO&&PARC&&PARC.ate&&mi===PARC.mes){ var dE=parseInt(parcAte(cid),10), dM=new Date(2026,mi+1,0).getDate(); if(dE>0&&dE<dM) kp=dE/dM; } /* mês parcial: 2025 proporcional aos dias */
     if(d.u25&&d.u25[mi]) d.u25[mi].forEach(function(v,i){ p[i]+=v*kp; }); else pOk=false; });
   var rows=d.s.map(function(x,i){ return {b:x[0],nm:x[1],u:u[i],r:rOk?r[i]:null,p:pOk?p[i]:null}; })
     .filter(function(x){ return (!bs.length||bs.indexOf(x.b)>=0)&&x.u>=.5; }).sort(function(a,b){ return b.u-a.u; });
-  return {rows:rows,est:est,fx:Object.keys(fx),rOk:rOk,pOk:pOk}; }
+  return {rows:rows,est:est,fx:Object.keys(fx),aj:Object.keys(aj),rOk:rOk,pOk:pOk}; }
 function skHtml(c){ if(ST.f!=='so'||c.sh||c.none) return '';
   var ms=selMs().map(function(i){ return NMF.indexOf(MES[i]); }).filter(function(i){ return i>=0; }), K=skTop(c.id,ms,ST.bs);
   if(!K||!K.rows.length) return '<h3>Top SKUs</h3><div class="sub">Sem venda por SKU '+(ST.bs.length?'de '+bNome()+' ':'')+'neste período.</div>';
   var R=ST.m==='r'&&K.rOk, tot=0, N=8; K.rows.forEach(function(x){ tot+=R?x.r:x.u; });
   var mx=R?K.rows[0].r:K.rows[0].u; K.rows.forEach(function(x){ mx=Math.max(mx,R?x.r:x.u); });
   var h='<h3>Top SKUs</h3><div class="sub">'+perLbl('/26')+' · '+(ST.bs.length?bNome():'todas as marcas')+' · '+(R?'receita':'unidades')+
-    (K.est.length?'<br><span class="warn">≈ '+K.est.join(', ')+' estimado'+(K.est.length>1?'s':'')+' ('+K.fx.join(', ')+')</span>':'')+(ST.m==='r'&&!R?'<br>sem R$ por SKU no período: ranking em unidades':'')+'</div>';
+    (K.est.length?'<br><span class="warn">≈ '+K.est.join(', ')+' estimado'+(K.est.length>1?'s':'')+' ('+K.fx.join(', ')+')</span>':'')+(K.aj.length?'<br><span class="warn">'+K.aj.join(', ')+': mix por SKU do portal, ajustado ao total do mês do cliente</span>':'')+(ST.m==='r'&&!R?'<br>sem R$ por SKU no período: ranking em unidades':'')+'</div>';
   K.rows.slice(0,N).forEach(function(x){ var v=R?x.r:x.u, q=K.pOk&&x.p?pct(x.u,x.p):null;
     h+='<div class="mb es sk"><div><span class="nmk" title="'+x.nm.replace(/"/g,'')+'">'+esNm(x.nm)+'</span><div class="bars"><div class="b c" style="width:'+(v/mx*100)+'%"></div></div></div><span class="r">'+
       (R?fmt(v,{}):Math.round(v).toLocaleString('pt-BR')+' un')+'<br><span style="color:var(--mut)">'+(tot?(v/tot*100).toFixed(0)+'%':'')+'</span>'+(q!=null?' <span class="'+(q>=0?'up':'down')+'">'+pctTxt(q)+'</span>':'')+'</span></div>'; });
@@ -643,6 +662,7 @@ var ST={m:'r',p:'T',ps:[],f:'so',mSO:'r',b:'all',bs:[],y:'fy',t:true};
 /* Tendência do mês parcial: vale no Sell Out total / HB (não por marca, cuja base mensal tem outro corte) quando o mês parcial está no período escolhido.
    k = dias do mês ÷ dias decorridos (corridos: farmácia vende todo dia). */
 var NMF=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+function PMN(){ return NMF[(PARC&&PARC.mes!=null)?+PARC.mes:10]; } /* mês parcial do Sell Out (Nov, Dez…) para as notas */
 function tendInfo(){
   if(ST.f!=='so'||!ST.t||mbMode()||!PARC||!PARC.ate) return null;
   var L=MES.length-1; if(MES[L]!==NMF[PARC.mes]||selMs().indexOf(L)<0) return null;
@@ -696,13 +716,13 @@ function fmt(v,c){
   if(c&&c.sh) return v.toFixed(2).replace('.',',')+'%';
   if(c&&c.un) return Math.round(v).toLocaleString('pt-BR')+' un';
   if(ST.f==='si') return Math.round(v).toLocaleString('pt-BR')+' cx';
-  if(ST.m==='u') return Math.round(v).toLocaleString('pt-BR')+' un';
+  if(ST.m==='u') return (c&&c.uEst?'≈':'')+Math.round(v).toLocaleString('pt-BR')+' un';
   return 'R$ '+Math.round(v).toLocaleString('pt-BR'); /* valor cheio (pedido do Giovano: abreviado confundia a leitura) */
 }
 function unTxt(c){ /* unidades do mesmo período/marca, ao lado do R$ no rótulo da barra */
-  if(!c||ST.m==='u'||ST.f!=='so'||c.sh||c.un||mbMode()) return ''; /* por marca o 3D só tem R$: sem unidades */
+  if(!c||ST.m==='u'||ST.f!=='so'||c.sh||c.un) return ''; /* por marca: un estimadas (R$ ÷ preço médio do cliente) */
   var m=ST.m; ST.m='u'; var u; try{ u=val(c,'26').v; } finally{ ST.m=m; }
-  return u?' <span class="vu">('+Math.round(u).toLocaleString('pt-BR')+' un)</span>':'';
+  return u?' <span class="vu">('+(c.uEst?'≈':'')+Math.round(u).toLocaleString('pt-BR')+' un)</span>':'';
 }
 function pct(a,b){ if(a==null||!b) return null; return (a/b-1)*100; }
 function ppTxt(d){ return d==null?'':(d>=0?'▲ +':'▼ ')+d.toFixed(2).replace('.',',')+' pp'; }
@@ -796,7 +816,7 @@ function update(){
   if(ST.f==='es'){ lgT.hidden=true; esBars(); return; }
   if(ST.f==='td'){ lgT.hidden=true; tdBars(); tdChart(); camView(); return; }
   var vs=bars.map(function(o){ return {a:val(o.c,'26'),p:val(o.c,'25')}; });
-  var MB=mbMode(), HBm=hbMode()||fullMode(), fora=function(o){ return MB&&o.c.un; }; // Clamed em unidades fica fora do total por marca
+  var MB=mbMode(), HBm=hbMode()||fullMode(), fora=function(o){ return MB&&o.c.un&&ST.m!=='u'; }; // Clamed em unidades fica fora do total por marca
   bars.forEach(function(o){ o.td=fora(o)?null:tendBar(o.c,TD); });
   lgT.hidden=!bars.some(function(o){ return o.td; });
   var mx=0; vs.forEach(function(v,i){ if(fora(bars[i])) return; mx=Math.max(mx,(v.a.v||0)+(bars[i].td?bars[i].td.extra:0),v.p.v||0); });
@@ -837,10 +857,10 @@ function update(){
         '<div class="s '+(q!=null&&q<0?'down':'up')+'">'+(q!=null?pctTxt(q)+' vs '+TD.mes+'/25 cheio':'')+'</div>'+
         '<div class="s" style="color:var(--mut)">até '+parcTxt()+': '+fmtK(cu)+(rit?' · '+rit:'')+ac+'</div></div>'; })();
   document.getElementById('nota').textContent=ST.f==='si'?'Sell In em caixas (real) · '+(calMode()?'ano-calendário '+PLAB+'/26 × '+PLAB+'/25 · ':'')+SI.parcial+' parcial, comparado com o mês cheio do '+(calMode()?'ano anterior':'FY26')+(SI.extNomes?' · total inclui '+SI.extNomes+' (sem barra)':'')+' · Sell In não tem quebra por marca. '
-    :fullMode()?'Todas as marcas marcadas = Sell Out total do cliente por mês (igual a Todas), FY27 × FY26 até '+MES[MES.length-1]+'/26 (Nov/26 parcial × Nov/25 inteiro). '
-    :HBm?'OFF + Exposis + Raid = linha HB do dashboard por mês, '+(calMode()?PLAB+'/26 × '+PLAB+'/25':'FY27 × FY26')+' (até '+MES[MES.length-1]+'/26; Nov/26 parcial × Nov/25 inteiro) · São João só Isadora · DD-Gaúcha inclui Glade e GAM/Riomed incluem Lysoform/Pato residuais (o mensal não tem quebra por marca) · Clamed: receita Ago–Nov/26 estimada (unidades × R$ 31,45/un, preço da planilha). '
-    :MB?'Por marca, mês a mês: '+perLbl('/26')+' × mesmo período de 2025 · Nov/26 parcial até '+parcTxt()+' (× Nov/25 inteiro) · Jan–Set real por SKU em São João, Panvel e Clamed; estimado em Nissei, GAM, Gaúcha e Riomed (acumulado da marca no card Sell-out por Marca distribuído pela venda mensal do cliente) · Out/Nov = total do cliente quebrado por marca · São João = Isadora + Caroline · Clamed só em unidades (fora do total). '
-    :(ST.m==='r'&&pendAny)?(calMode()?'Ano-calendário: '+PLAB+'/26 × '+PLAB+'/25 · Nov/26 parcial (até '+parcTxt()+') × Nov/25 inteiro · ':'')+'Clamed: receita de Mai–Nov/26 estimada na planilha (unidades × R$ 31,45/un); o portal só manda unidades. ':(ST.m==='u'?'Panvel FY26 em unidades é estimado (receita ÷ ticket médio). ':'');
+    :fullMode()?'Todas as marcas marcadas = Sell Out total do cliente por mês (igual a Todas), FY27 × FY26 até '+MES[MES.length-1]+'/26 ('+PMN()+'/26 parcial × '+PMN()+'/25 inteiro). '
+    :HBm?'OFF + Exposis + Raid = linha HB do dashboard por mês, '+(calMode()?PLAB+'/26 × '+PLAB+'/25':'FY27 × FY26')+' (até '+MES[MES.length-1]+'/26; '+PMN()+'/26 parcial × '+PMN()+'/25 inteiro) · São João só Isadora · DD-Gaúcha inclui Glade e GAM/Riomed incluem Lysoform/Pato residuais (o mensal não tem quebra por marca) · Clamed: receita Ago–Nov/26 estimada (unidades × R$ 31,45/un, preço da planilha). '
+    :MB?'Por marca, mês a mês: '+perLbl('/26')+' × mesmo período de 2025 · '+PMN()+'/26 parcial até '+parcTxt()+' (× '+PMN()+'/25 inteiro) · Jan–Set real por SKU em São João, Panvel e Clamed; estimado em Nissei, GAM, Gaúcha e Riomed (acumulado da marca no card Sell-out por Marca distribuído pela venda mensal do cliente) · Out/Nov = total do cliente quebrado por marca · São João = Isadora + Caroline · Clamed só em unidades (fora do total). '
+    :(ST.m==='r'&&pendAny)?(calMode()?'Ano-calendário: '+PLAB+'/26 × '+PLAB+'/25 · '+PMN()+'/26 parcial (até '+parcTxt()+') × '+PMN()+'/25 inteiro · ':'')+'Clamed: receita de Mai–Nov/26 estimada na planilha (unidades × R$ 31,45/un); o portal só manda unidades. ':(ST.m==='u'?'Panvel FY26 em unidades é estimado (receita ÷ ticket médio). ':'');
   if(TD&&bars.some(function(o){ return o.td; })) document.getElementById('nota').textContent+='Tendência '+TD.mes+' (bloco tracejado no topo) = unidades vendidas até '+parcTxt()+' ÷ '+TD.dE+' dias × '+TD.dM+' dias × preço médio do mês (R$ ÷ un) de cada cliente; é o ritmo atual mantido nos '+TD.falta+' dias que faltam, comparado com '+TD.mes+'/25 cheio. ';
 }
 
@@ -862,7 +882,7 @@ function showDet(o){
   var c=o.c, a=c[ST.m+'26'].slice(), p=c[ST.m+'25'].slice(), lb=MES.slice(), MB=c.y26!==undefined;
   if(MB){ a.unshift(c.y26); p.unshift(c.y25); lb.unshift(PLAB); }
   var mx=0; for(var i=0;i<lb.length;i++) mx=Math.max(mx,a[i]||0,p[i]||0);
-  var h='<h3>'+c.nome+'</h3><div class="sub">'+(c.sh?'$ share Nielsen · '+NQS.mk+' · FY27 × FY26':ST.f==='si'?'Sell In (caixas) por mês · FY27 × FY26':MB?(ST.bs.length>1?'Marcas ':'Marca ')+bNome()+' · 2026 × 2025':(ST.m==='r'?'Receita':'Unidades')+' por mês · FY27 × FY26')+'</div>';
+  var h='<h3>'+c.nome+'</h3><div class="sub">'+(c.sh?'$ share Nielsen · '+NQS.mk+' · FY27 × FY26':ST.f==='si'?'Sell In (caixas) por mês · FY27 × FY26':MB?(ST.bs.length>1?'Marcas ':'Marca ')+bNome()+' · 2026 × 2025'+(ST.m==='u'&&c.uEst?' · unidades ≈ R$ da marca ÷ preço médio do cliente no mês':''):(ST.m==='r'?'Receita':'Unidades')+' por mês · FY27 × FY26')+'</div>';
   if(c.none) h+='<div class="sub">Sem venda desta marca no cliente.</div>';
   else for(var i=0;i<lb.length;i++){ var q=c.sh?(a[i]==null||p[i]==null?null:a[i]-p[i]):pct(a[i],p[i]);
     h+='<div class="mb"><span style="color:var(--mut)">'+lb[i]+'</span><div class="bars"><div class="b c" style="width:'+((a[i]||0)/(mx||1)*100)+'%"></div><div class="b a" style="width:'+((p[i]||0)/(mx||1)*100)+'%"></div></div><span class="r">'+fmt(a[i],c)+(q!=null?'<br><span class="'+(q>=0?'up':'down')+'">'+(c.sh?ppTxt(q):pctTxt(q))+'</span>':'')+'</span></div>'; }
@@ -893,21 +913,22 @@ function showDet(o){
 /* controles */
 function seg(id,key){ document.getElementById(id).addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
   [].forEach.call(this.children,function(x){x.classList.remove('on');}); b.classList.add('on');
-  var v=b.dataset[key]; ST[key]=v==='T'||v==='r'||v==='u'?v:+v; bars.forEach(function(o){o.h*=.0001;o.gh*=.0001;}); update(); if(hov) showDet(hov); }); }
+  var v=b.dataset[key]; ST[key]=v==='T'||v==='r'||v==='u'?v:+v; if(key==='m'&&ST.f==='so') ST.mSO=v; bars.forEach(function(o){o.h*=.0001;o.gh*=.0001;}); update(); if(hov) showDet(hov); }); }
 function buildPer(){ document.getElementById('segP').innerHTML=MES.map(function(m,i){return '<button data-p="'+i+'">'+m+'</button>';}).join('')+'<button data-p="T" class="on">'+PLAB+'</button>'; document.getElementById('segP').title='Clique em vários meses para somar; '+PLAB+' = acumulado'; }
 buildPer();
 /* troca de base: Sell Out (todas as marcas) · Sell Out por marca · Sell In */
 function applyDS(){
   var NQm=ST.f==='nq'; nqShow(NQm); if(hov){ hov=null; showDet(null); }
   var ESm=ST.f==='es', TDm=ST.f==='td', MB=mbMode(), DS=NQm?nqDS():TDm?tdDS():ESm?esDS():ST.f==='si'?(calMode()?SICAL:SI):fullMode()?(calMode()?CAL:SO):hbMode()?(calMode()?HBCAL:HB):MB?brandDS(ST.bs):calMode()?CAL:SO;
-  MES=DS.MES; PLAB=DS.PLAB||('Jul–'+MES[MES.length-1]); ST.p='T'; ST.ps=[]; ST.m=(ST.f==='si'||ESm||TDm)?'u':MB?'r':ST.mSO;
+  MES=DS.MES; PLAB=DS.PLAB||('Jul–'+MES[MES.length-1]); ST.p='T'; ST.ps=[]; ST.m=(ST.f==='si'||ESm||TDm)?'u':ST.mSO;
   bars.forEach(function(o,k){ o.c=DS.C.filter(function(c){return c.id===o.cid;})[0]; o.h*=.0001; o.gh*=.0001; o.nm.textContent=o.c.nome;
     var col=NQm?new THREE.Color(NQS.vw==='mes'?nqBrCor(NQS.br):NQ_BR[k][2]):null; /* Nielsen: cor de cada marca; demais visões: dourado */
     var hid=!!o.c.hide; [o.b,o.g,o.cp,o.gc,o.gl].forEach(function(m){ m.visible=!hid; }); o.lb.style.display=o.nm.style.display=hid?'none':'';
     o.b.material.color.set(NQm?col:0x0891b2); o.b.material.emissive.set(NQm?col:GOLD);
     o.g.material.color.set(NQm?col:PREV); o.g.material.emissive.set(NQm?col:PREV); o.g.children[0].material.color.set(NQm?col:PREV_EDGE); });
   if(NQm) ST.m='r';
-  document.getElementById('segM').style.display=(ST.f==='si'||MB||NQm||ESm||TDm)?'none':'';
+  document.getElementById('segM').style.display=(ST.f==='si'||NQm||ESm||TDm)?'none':'';
+  [].forEach.call(document.getElementById('segM').children,function(x){ x.classList.toggle('on', x.dataset.m===ST.m); });
   if(ESm||TDm) document.getElementById('segP').style.display='none';
   var FTX=document.getElementById('ftx'); FTX._o=FTX._o||FTX.textContent; FTX.textContent=ESm?'Arraste para girar · role para aproximar · passe o mouse numa barra (ou use Tab) para ver os SKUs do cliente. ':FTX._o;
   document.getElementById('lgA').textContent=ESm?'Estoque (un)':'Ano atual'; document.getElementById('lgP').textContent=ESm?'Venda do mês de referência':'Ano anterior (mesmo período)';
@@ -928,7 +949,7 @@ function applyDS(){
 }
 document.getElementById('segF').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||b.dataset.f===ST.f) return;
   [].forEach.call(this.children,function(x){x.classList.remove('on');}); b.classList.add('on');
-  if(ST.f==='so'&&ST.b==='all') ST.mSO=ST.m;
+  if(ST.f==='so') ST.mSO=ST.m;
   ST.f=b.dataset.f; applyDS(); });
 document.getElementById('segB').innerHTML=MARCAS.map(function(m){ return '<button data-b="'+m[0]+'"'+(m[0]==='all'?' class="on"':'')+'>'+m[1]+'</button>'; }).join('');
 /* marca: clique marca/desmarca (dá para somar OFF + Exposis + Raid); 'Todas' limpa a seleção */
@@ -937,7 +958,7 @@ document.getElementById('segB').addEventListener('click',function(e){ var b=e.ta
   if(v==='all'){ if(!bs.length) return; bs=[]; }
   else { var i=bs.indexOf(v); if(i>=0) bs.splice(i,1); else bs.push(v); }
   bs=MARCAS.map(function(m){return m[0];}).filter(function(m){ return bs.indexOf(m)>=0; });
-  if(ST.b==='all'&&ST.f==='so') ST.mSO=ST.m;
+  if(ST.f==='so') ST.mSO=ST.m;
   ST.bs=bs; ST.b=bs.length?bs.join('|'):'all';
   [].forEach.call(this.children,function(x){ x.classList.toggle('on', x.dataset.b==='all'?!bs.length:bs.indexOf(x.dataset.b)>=0); });
   applyDS(); });

@@ -52,8 +52,57 @@ for k, v in full.items():
     h, n = re.subn(r"(\{id:'%s',[^\n]*?r25:)\[[^\]]*\](, r26:)\[[^\]]*\](, u25:)\[[^\]]*\](, u26:)\[[^\]]*\]" % k,
                    lambda m: m.group(1) + fmt(c["r25"]) + m.group(2) + fmt(c["r26"]) + m.group(3) + fmt(c["u25"]) + m.group(4) + fmt(c["u26"]), h, count=1)
     assert n == 1, k
+# ── Gaúcha pelas notas da distribuidora (Venda SCJ - *.xlsx; uma planilha por mês, a que vai mais longe): (01/12/2026)
+#    · GAHB: filtro OFF+Exposis+Raid da 3D com só essas 3 marcas nos meses com nota (ano anterior com a mesma proporção);
+#    · BRMM GA: valor real por marca nesses meses.
+import glob as _g, os as _o, datetime as _dt, openpyxl as _ox
+_GCH = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "..", "..", "Giovano SCJ", "GAUCHA")
+_lin, _pm = {}, {}
+for _f in _g.glob(_o.path.join(_GCH, "Venda SCJ - *.xlsx")):
+    _L = []
+    for _w in _ox.load_workbook(_f, read_only=True, data_only=True).worksheets:
+        _rr = list(_w.iter_rows(values_only=True)); _hs = [i for i, x in enumerate(_rr[:30]) if x and "PERIODO" in [str(c).strip() for c in x]]
+        if not _hs: continue
+        _HH = [str(c).strip() for c in _rr[_hs[0]]]; _ip, _iq, _im = _HH.index("PERIODO"), _HH.index("QTVENDIDA"), _HH.index("MARCA")
+        _iv = next(_HH.index(c) for c in ("VENDA R$", "VLVENDA", "VENDA") if c in _HH)
+        _L += [(x[_ip], str(x[_im]).strip().upper(), float(x[_iv] or 0), float(x[_iq] or 0)) for x in _rr[_hs[0] + 1:] if x and isinstance(x[_ip], _dt.datetime)]
+    _lin[_f] = _L
+    for _ym in {(d.year, d.month) for d, *_ in _L}:
+        _mx = max(d for d, *_ in _L if (d.year, d.month) == _ym); _c = _pm.get(_ym)
+        if not _c or (_mx, _o.path.getmtime(_f)) > (_c[1], _o.path.getmtime(_c[0])): _pm[_ym] = (_f, _mx)
+_MB = {"OFF": "OFF!", "OFF!": "OFF!", "EXPOSIS": "EXPOSIS", "RAID": "RAID", "GLADE": "GLADE", "LYSOFORM": "LYSOFORM", "PATO": "PATO", "MR MUSCULO": "MR MUSCULO"}
+GAN = {}   # (ano, mês) → {marca: [R$, un]}
+for (_y, _m), (_f, _) in _pm.items():
+    _d = GAN.setdefault((_y, _m), {})
+    for d, mc, v, q in _lin[_f]:
+        if (d.year, d.month) != (_y, _m): continue
+        k = _MB.get(mc, mc); _d.setdefault(k, [0.0, 0.0]); _d[k][0] += v; _d[k][1] += q
+_ga = full.get("GA")
+if _ga and GAN:
+    hb = {kk: list(_ga[kk]) for kk in _ga}
+    for (_y, _m), _d in GAN.items():
+        if _y != 2026: continue
+        i = _m - 1; tr = sum(x[0] for x in _d.values()); tu = sum(x[1] for x in _d.values())
+        hr = sum(_d.get(b, [0, 0])[0] for b in ("OFF!", "EXPOSIS", "RAID")); hu = sum(_d.get(b, [0, 0])[1] for b in ("OFF!", "EXPOSIS", "RAID"))
+        if not tr or not tu: continue
+        hb["r26"][i], hb["u26"][i] = round(hr, 2), round(hu)
+        if hb["r25"][i] is not None: hb["r25"][i] = round(hb["r25"][i] * hr / tr, 2)
+        if hb["u25"][i] is not None: hb["u25"][i] = round(hb["u25"][i] * hu / tu)
+    _gahb = {"fy": cut(hb, 6, N), "cal": cut(hb, 0, N), "meses": sorted("%d-%02d" % k for k in GAN)}
+    _js = "var GAHB=" + json.dumps(_gahb, separators=(",", ":")) + ";" + chr(10)
+    if "var GAHB=" in h: h = re.sub(r"var GAHB=\{.*?\};" + chr(10), lambda m_: _js, h, count=1, flags=re.S)
+    else: h = h.replace("var HBCAL=", _js + "var HBCAL=", 1)
+    print("GAHB (Gaúcha só OFF+Exposis+Raid nos meses com nota):", _gahb["meses"])
 if MM:
     M = json.load(open(MM, encoding="utf-8"))
+    for (_y, _m), _d in GAN.items():   # Gaúcha por marca real nos meses com nota
+        if _y != 2026 or _m > 11: continue
+        for b in M["B"]:
+            if "GA" in M["B"][b]: M["B"][b]["GA"]["r26"][_m - 1] = round(_d.get(b, [0, 0])[0], 2)
+        for b, x in _d.items():
+            if b not in M["B"]: M["B"][b] = {}
+            M["B"][b].setdefault("GA", {"r26": [0.0] * 11, "r25": [0.0] * 11})["r26"][_m - 1] = round(x[0], 2)
+    if GAN: M["fonte"]["GA"] = "real nas notas (" + ", ".join("%02d/%d" % (m, y) for y, m in sorted(GAN)) + "); demais meses estimado"
     if NJ:
         X = json.load(open(NJ, encoding="utf-8")); n26 = len(X["r26"]["OFF"])
         for b, key in (("OFF!", "OFF"), ("EXPOSIS", "EXPOSIS"), ("RAID", "RAID")):
@@ -76,6 +125,17 @@ if MM:
 MAPE = {"DD-GAM": "GAM", "São João": "SJ", "Nissei": "NS", "Clamed": "CL", "Panvel": "PV", "DD-Gaúcha": "GA", "DD-Riomed": "RM"}
 ea = D.index("const ESTOQUE_DATA = ") + 21; EST, _ = json.JSONDecoder().raw_decode(D[ea:])
 esd = {MAPE[k]: {"d": v["data_ref"], "s": [[x["marca"], x["sku"], int(x["est"] or 0), int(x["so"] or 0)] for x in v["skus"]]} for k, v in EST.items() if k in MAPE}
+# Giovano 24/11/2026: pendência de compra (já pedida, ainda não recebida) por SKU → 5º campo do ESD; a Tendência soma como entrada de estoque
+for _arr, _cid in (("GAM_ESTOQUE", "GAM"),):
+    try:
+        _a = D.index("const " + _arr + " = ") + len("const " + _arr + " = "); _rows, _ = json.JSONDecoder().raw_decode(D[_a:])
+    except ValueError:
+        continue
+    _pd = {" ".join(str(r["sku"]).split()).upper(): int(r.get("pend") or 0) for r in _rows}
+    if _cid in esd:
+        for s in esd[_cid]["s"]:
+            p = _pd.get(" ".join(s[1].split()).upper(), 0)
+            if p: s.append(p)
 h, n = re.subn(r"var ESD=\{.*?\};(\r?\n)", lambda m: "var ESD=" + json.dumps(esd, ensure_ascii=False, separators=(",", ":")) + ";" + m.group(1), h, count=1, flags=re.S)
 assert n == 1, "ESD"
 # mês parcial do Sell Out (SO_PARCIAL) → PARC, base da tendência do mês na aba 3D
@@ -139,3 +199,7 @@ if SKJ:
     h, n = re.subn(r"var SKM=\{.*?\};(\r?\n)", lambda m: "var SKM=" + sk + ";" + m.group(1), h, count=1, flags=re.S); assert n == 1, "SKM"
 open(P, "w", encoding="utf-8", newline="").write(h)
 print("ok · meses", N, "· NS Jul→ r26", cut(full["NS"], 6, N)["r26"])
+
+# Dez por marca (SJ/Nissei reais, demais pelo mix de Nov) — 04/12/2026
+import subprocess as _sp
+_sp.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "brmm_dez.py"), H, P], check=False)
