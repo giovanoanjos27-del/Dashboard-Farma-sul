@@ -32,7 +32,21 @@ def exportar(src=MAIN, saida=SAIDA, index=True):
     aplicar_tema_nielsen.aplicar(saida, saida)
     if index and saida == SAIDA:
         shutil.copyfile(saida, INDEX)   # site = o mesmo arquivo do Giovano
+    atualizar_jbp_araujo(src)   # gráficos do JBP Araujo Total seguem as vendas do dashboard
     return saida
+
+
+def atualizar_jbp_araujo(src=MAIN):
+    """JBP 2027 Araujo Total (modelo final do Giovano): regrava os gráficos de venda com os dados do dashboard."""
+    if os.path.abspath(src) != os.path.abspath(MAIN): return
+    try:
+        d = os.path.join(PASTA, "_Recursos", "JBP2027")
+        if d not in sys.path: sys.path.insert(0, d)
+        import atualizar_jbp_araujo_total as aj
+        out, resumo = aj.atualizar()
+        print("JBP Araujo Total atualizado ·", resumo)
+    except Exception as e:
+        print("aviso: JBP Araujo Total não atualizado:", e)
 
 
 if __name__ == "__main__":
