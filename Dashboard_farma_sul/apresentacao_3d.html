@@ -1250,5 +1250,28 @@ function declutter(){
 <script>(function(){var f=document.querySelector('footer');if(!f)return;f.setAttribute('role','button');f.tabIndex=0;f.title='Mostrar/ocultar explicação';
 var t=function(){f.classList.toggle('open');f.setAttribute('aria-expanded',f.classList.contains('open'))};f.setAttribute('aria-expanded','false');
 f.addEventListener('click',t);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});})();</script>
+<!-- DET-MIN-INI -->
+<style>/* botão de minimizar o cartão lateral de detalhe (pedido 14/12/2026) */
+#det .dmin{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:7px;border:1px solid var(--gold-dim);background:rgba(8,20,40,.85);color:var(--gold);
+  font:800 14px/1 system-ui,sans-serif;cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;z-index:2}
+#det .dmin:hover{background:rgba(34,211,238,.18)}
+#det h3{padding-right:30px}
+#det.on{pointer-events:auto}
+#det.min{width:auto !important;min-width:170px;max-height:none !important;overflow:hidden !important;padding-bottom:10px}
+#det.min>*:not(h3):not(.dmin){display:none !important}
+#det.min h3{margin:0}
+</style>
+<script>
+(function(){
+  var d=document.getElementById('det'); if(!d) return;
+  var min=false; try{ min=localStorage.getItem('det3dMin')==='1'; }catch(e){}
+  function poe(){ var b=d.querySelector(':scope>.dmin'); if(!b){ b=document.createElement('button'); b.className='dmin'; b.type='button'; d.insertBefore(b,d.firstChild); }
+    b.textContent=min?'+':'–'; b.title=min?'Mostrar o cartão':'Minimizar o cartão'; b.setAttribute('aria-label',b.title); d.classList.toggle('min',min); }
+  d.addEventListener('click',function(ev){ if(!ev.target.closest||!ev.target.closest('.dmin')) return; ev.stopPropagation(); min=!min; try{ localStorage.setItem('det3dMin',min?'1':'0'); }catch(e){} poe(); });
+  new MutationObserver(function(){ if(!d.querySelector(':scope>.dmin')) poe(); }).observe(d,{childList:true});
+  poe();
+})();
+</script>
+<!-- DET-MIN-FIM -->
 </body>
 </html>

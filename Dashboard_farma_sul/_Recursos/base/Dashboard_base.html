@@ -55516,6 +55516,7 @@ function op1Render(){
   var _semShare = (X.cli==='araujo' && X.sub==='conveniencia');   /* share IQVIA é de Repelentes: fora da visão Conveniência */
   if(typeof NQ_MERC!=='undefined' && NQ_MERC[X.cli] && !_semShare) h += op1MercHtml(X.cli);
   if(typeof SHARE_IQ!=='undefined' && SHARE_IQ[X.cli] && !_semShare) h += op1Sec('Share no cliente – IQVIA · Nielsen') + iqShareHtml(X.cli);
+  if(typeof INTOC_OP!=='undefined' && INTOC_OP[X.cli]) h += op1IntocHtml(X.cli);   /* DDs/atacados: positivação e distribuição dos Intocáveis (14/12) */
 
   /* 3 · Ações — retirado a pedido do Giovano (22/10/2026); para voltar, trocar if(false) por if(true) */
   if(false){
@@ -55582,6 +55583,7 @@ function op1Render(){
 
   if(X.cli==='araujo' && X.sub==='conveniencia' && typeof araConvHtml==='function'){ try{ h += araConvHtml(); }catch(e){ console.warn('[araConv]', e); } }
   host.innerHTML = h;
+  if(typeof INTOC_OP!=='undefined' && INTOC_OP[X.cli]) try{ op1IntocDraw(X.cli); }catch(e){ console.warn('[intoc-op]', e); }
   if(typeof SHARE_IQ!=='undefined' && SHARE_IQ[X.cli] && !(X.cli==='araujo' && X.sub==='conveniencia')) setTimeout(function(){ try{ iqShareRender(X.cli); }catch(e){ console.warn('[iqshare]', e); } }, 50);
 
   /* salvar edição das ações */
@@ -55878,6 +55880,54 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 </script>
 <!-- </ACUM_FY27> -->
 <style>/* sem fresta entre cabeçalho e abas (altura fracionada do cabeçalho): faixa de 2 px da cor das abas logo abaixo */ :root:root:root:root body div.header{box-shadow:0 2px 0 0 #153B63 !important;}</style>
+<!-- INTOC-OP-INI -->
+<script>
+/* One Page · Positivação e Distribuição dos Intocáveis OFF! nos distribuidores/atacados (pedido 14/12/2026).
+   Gerado por _Recursos/sellout_diario/intoc_onepage.py — não editar os números à mão. */
+var INTOC_OP = {"ddgam": {"mes": {"lbl": "PDVs positivados por mês <span>(CNPJ · 2025 × 2026)</span>", "l25": "2025", "l26": "2026", "v25": [3628, 4221, 3161, 2788, 2329, 817, 800, 867, 2661, 3107, 3508, 5254], "v26": [5453, 4962, 4025, 3414, 1757, 1210, 837, null, null, 3384, 5285, null]}, "kpis": [{"l": "PDVs Nov/26", "v": "5.285", "s": "+51% vs 3.508 em Nov/25", "p": 0.5065564424173319}, {"l": "PDVs Out/26", "v": "3.384", "s": "+9% vs 3.107 em Out/25", "p": 0.08915352429996792}, {"l": "Trio OFF! Out→Nov", "v": "773", "s": "20% dos 3.901 PDVs com ≥1 Intocável (IQVIA)", "p": null}, {"l": "Positivação geral 2026", "v": "9.806", "s": "PDVs distintos Jan–Nov com SCJ (IQVIA)", "p": null}], "sku": {"lbl": "PDVs por Intocável <span>(Nov/25 × Nov/26 · independentes + associações)</span>", "a": "Nov/25", "b": "Nov/26", "base": 5285, "baseLbl": "dos PDVs de Nov/26", "itens": [{"n": "Family Loção 200 ml", "a": 1105, "b": 1837}, {"n": "Kids Loção 200 ml", "a": 1128, "b": 1414}, {"n": "Family Spray 170 ml", "a": 844, "b": 1426}]}, "txt": "Em Nov/26 a <b>GAM</b> positivou <b>5.285 PDVs</b> (<b style=\"color:#059669\">+51%</b> vs Nov/25). Nos Intocáveis, <b>Spray Family +69%</b>, Loção Family +66% e <b>Kids +25%</b>, o que menos cresceu e é o foco de Dezembro. O trio completo está em <b>773 PDVs</b> no acumulado Out→Nov (20% de quem comprou algum Intocável): a oportunidade é completar o trio nos PDVs que já compram 1 ou 2 SKUs.", "fonte": "Fonte: Cobertura_GAM (Jan–Jul), fechamentos GAM Out/26 e Nov/26 (PDVs e AA; PDVs por SKU = Top 30 Produtos, independentes + associações). Trio e positivação geral: IQVIA WRS MDTR (consulta 30/11, Nov até 15/11). Ago–Set/26 sem base de PDVs."}, "ddgaucha": {"mes": {"lbl": "PDVs positivados por mês <span>(CNPJ · 2025 × 2026)</span>", "l25": "2025", "l26": "2026", "v25": [1383, 1471, 1470, 1286, null, null, 272, null, null, null, null, null], "v26": [1514, 1440, 1523, 1941, 866, 508, 507, null, null, 947, 2096, null]}, "kpis": [{"l": "PDVs Nov/26", "v": "2.096", "s": "52% da carteira de 4.029", "p": null}, {"l": "PDVs distintos Out–Nov", "v": "2.534", "s": "+15% vs 2.200 em Out–Nov/25", "p": 0.15181818181818185}, {"l": "PDVs c/ Intocável Nov", "v": "1.356", "s": "+76% vs 772 em Nov/25", "p": 0.7564766839378239}, {"l": "Trio OFF! Nov", "v": "199 / 952", "s": "21% da meta · Dez 1.241", "p": -0.7909663865546218}], "sku": {"lbl": "PDVs por Intocável <span>(Nov/25 × Nov/26)</span>", "a": "Nov/25", "b": "Nov/26", "base": 2096, "baseLbl": "dos PDVs de Nov/26", "itens": [{"n": "Family Spray 170 ml", "a": 469, "b": 712}, {"n": "Family Loção 200 ml", "a": 520, "b": 789}, {"n": "Kids Loção 200 ml", "a": 283, "b": 790}]}, "txt": "Em Out–Nov/26 a <b>Gaúcha Farma</b> positivou <b>2.534 PDVs distintos</b> (<b style=\"color:#059669\">+15%</b>). Novembro virou o jogo nos Intocáveis: <b>1.356 PDVs</b> vs 772 em Nov/25, com Kids +179%, Loção +52% e Spray +52%. O trio completo ainda está em <b style=\"color:#DC2626\">199 de 952 PDVs</b> da meta, e <b>~2.028 lojas da carteira</b> seguem sem OFF! no Out–Nov.", "fonte": "Fonte: Cobertura_Gaucha (Jan–Jul; Mai–Jun sem base 25), notas da Gaúcha Out/Nov 26 (Nov fechado), Mtrix/IQVIA Nov/25 por SKU (Positivacao_OFF_Gauchafarma), carteira Mtrix POA, metas da campanha Intocáveis. Ago–Set/26 sem base de PDVs."}, "ddriomed": {"mes": {"lbl": "PDVs com qualquer produto SCJ por mês <span>(IQVIA · 2026 · Nov = 3 semanas)</span>", "l25": "2025", "l26": "2026", "v25": [null, null, null, null, null, null, null, null, null, null, null, null], "v26": [661, 465, 760, 573, 180, 93, 131, 288, 385, 412, 655, null], "parc": 10}, "kpis": [{"l": "PDVs c/ Intocável Out/26", "v": "202", "s": "+21% vs 167 em Out/25", "p": 0.20958083832335328}, {"l": "Trio OFF! Out/26", "v": "32", "s": "+78% vs 18 em Out/25", "p": 0.7777777777777777}, {"l": "Trio Out→Nov / meta Dez", "v": "77 / 534", "s": "14% da meta · faltam 457 PDVs", "p": -0.8558052434456929}, {"l": "Positivação geral 2026", "v": "1.968", "s": "PDVs distintos Jan–Nov com SCJ (IQVIA)", "p": null}], "sku": {"lbl": "PDVs por Intocável <span>(Out/25 × Out/26 · IQVIA)</span>", "a": "Out/25", "b": "Out/26", "base": 202, "baseLbl": "dos PDVs com Intocável em Out/26", "itens": [{"n": "Family Spray 170 ml", "a": 99, "b": 97}, {"n": "Family Loção 200 ml", "a": 92, "b": 116}, {"n": "Kids Loção 200 ml", "a": 75, "b": 107}]}, "txt": "Pelo IQVIA, Out/26 positivou <b>202 PDVs</b> com algum Intocável (<b style=\"color:#059669\">+21%</b> vs Out/25) e <b>32</b> com o trio completo (Out/25: 18). Kids +43% e Loção +26%; <b>Spray Family −2%</b> é o gap. No acumulado Out→Nov o trio soma <b>77 PDVs</b>: faltam <b style=\"color:#DC2626\">457</b> para a meta de 534 em Dezembro.", "fonte": "Fonte: IQVIA WRS MDTR (Provedor Riomed × CNPJ × EAN, consulta 30/11/2026; Nov/26 = semanas 01, 08 e 15/11). Metas da campanha Intocáveis Riomed. A Riomed não envia venda por CNPJ: positivação só pelo IQVIA."}, "gama": {"mes": {"lbl": "Clientes positivados por mês <span>(2025 × 2026)</span>", "l25": "2025", "l26": "2026", "v25": [1756, 1662, 1375, 942, 1179, 1088, 1102, 797, 1707, 1262, 1243, null], "v26": [1540, 1469, 1249, 1296, 1154, 741, 842, 548, 1224, 1412, 1934, null]}, "kpis": [{"l": "Clientes Nov/26", "v": "1.934", "s": "+56% vs Nov/25 · +37% vs Out", "p": 0.5559131134352373}, {"l": "Clientes Jan–Nov/26", "v": "6.311", "s": "clientes distintos com compra SCJ no ano", "p": null}, {"l": "Loção Family no ano", "v": "3.351", "s": "53% da positivação · Kids 2.945", "p": null}, {"l": "Spray Family no ano", "v": "1.503", "s": "24% da positivação · o gap", "p": -1}], "sku": {"lbl": "Clientes por Intocável <span>(Out/26 × Nov/26)</span>", "a": "Out/26", "b": "Nov/26", "base": 1934, "baseLbl": "dos clientes de Nov/26", "itens": [{"n": "Family Loção 200 ml", "a": 751, "b": 943}, {"n": "Kids Loção 200 ml", "a": 720, "b": 909}, {"n": "Family Spray 170 ml", "a": 534, "b": 261}]}, "txt": "A <b>Gama</b> positivou <b>1.934 clientes</b> em Nov/26 (<b style=\"color:#059669\">+56%</b> vs Nov/25) e <b>6.311</b> no ano. <b>Loção Family chegou a 3.351 clientes</b> (53% da positivação) e Kids a 2.945. <b style=\"color:#DC2626\">Spray Family é o gap</b>: 1.503 clientes no ano e caiu de 534 em Out para 261 em Nov. Campanha SC Johnson Jul/25–Jun/26: Loção 3.268 / meta 4.325 · Kids 2.717 / 4.325 · Spray 1.285 / 2.440 clientes.", "fonte": "Fonte: Ellevti GAMA · Fornecedor SC Johnson (Análise Rede, Produto e Categoria), lido em 03/12/2026. Positivação = clientes distintos com compra SC Johnson. O Ellevti mostra cada SKU separado: não dá para contar quem levou os 3 juntos (trio)."}};
+function op1IntocHtml(cli){
+  var D = INTOC_OP[cli]; if(!D) return '';
+  var h = op1Sec('Positivação e Distribuição – Intocáveis OFF!');
+  var kp = D.kpis.map(function(k){ return '<div class="op1-mb"><div class="op1-ml">'+k.l+'</div><div class="op1-mv" style="color:'+(k.p==null?OP1_C.navyD:op1Cor(k.p))+'">'+k.v+'</div><div class="op1-ms">'+k.s+'</div></div>'; }).join('');
+  var S = D.sku, dn = S.itens.map(function(it){ var v = S.base ? it.b/S.base : null, g = it.a ? it.b/it.a-1 : null;
+    return '<div class="op1-mb"><div class="op1-ml">'+it.n+'</div><div class="op1-mv" style="color:'+OP1_C.navyD+'">'+(v==null?'—':op1Num(v*100,0)+'%')+'</div>'
+      + '<div class="op1-ms">'+S.baseLbl+' · <b style="color:'+op1Cor(g)+'">'+op1Pct(g,0)+'</b> vs '+S.a+'</div></div>'; }).join('');
+  var hs = 70 + S.itens.length*52;
+  h += '<div class="op1-row" style="grid-template-columns:1.75fr 1fr;">'
+     + '<div class="card op1-card"><div class="op1-ct">'+D.mes.lbl+'</div><div style="position:relative;height:230px;"><canvas id="op1-int-mes"></canvas></div></div>'
+     + '<div class="card op1-card"><div class="op1-mini" style="margin-top:0;">'+kp+'</div></div></div>';
+  h += '<div class="op1-row" style="grid-template-columns:1.75fr 1fr;">'
+     + '<div class="card op1-card"><div class="op1-ct">'+S.lbl+'</div><div style="position:relative;height:'+hs+'px;"><canvas id="op1-int-sku"></canvas></div></div>'
+     + '<div class="card op1-card"><div class="op1-ct">Distribuição numérica <span>(% '+S.baseLbl+')</span></div><div class="op1-tiles" style="height:auto;">'+dn+'</div></div></div>';
+  h += op1Box(D.txt) + '<div class="op1-fonte">'+D.fonte+'</div>';
+  return h;
+}
+function op1IntocDraw(cli){
+  var D = INTOC_OP[cli]; if(!D || !document.getElementById('op1-int-mes')) return;
+  var M = D.mes, tem25 = M.v25.some(function(v){ return v!=null; }), ds = [];
+  if(tem25) ds.push({label:M.l25, data:M.v25, backgroundColor:OP1_C.y25, borderRadius:3, barPercentage:0.85, categoryPercentage:0.75});
+  ds.push({label:M.l26, data:M.v26, backgroundColor:M.v26.map(function(v,i){ return i===M.parc ? '#F59E0B' : OP1_C.y26; }), borderRadius:3, barPercentage:0.85, categoryPercentage:0.75});
+  var topo = {id:'op1intTopo', afterDatasetsDraw:function(ch){ var c = ch.ctx; c.save(); c.font = '700 9px Inter, Arial'; c.textAlign = 'center'; c.textBaseline = 'bottom';
+    ch.data.datasets.forEach(function(d,di){ if(!ch.isDatasetVisible(di)) return; ch.getDatasetMeta(di).data.forEach(function(b,i){ var v = d.data[i]; if(v==null) return;
+      c.fillStyle = di===ch.data.datasets.length-1 ? '#1E3A8A' : '#0F766E'; c.fillText(op1Num(v), b.x, b.y-2); }); }); c.restore(); }};
+  op1Chart('op1-int-mes', {type:'bar', plugins:[topo], data:{labels:OP1_MES, datasets:ds},
+    options:{responsive:true, maintainAspectRatio:false, animation:false, plugins:{legend:{display:tem25, position:'bottom', labels:{boxWidth:14, font:{size:10}, color:'#475569'}},
+      tooltip:{callbacks:{label:function(c){ return c.dataset.label+': '+op1Num(c.raw); }}}},
+      scales:{x:{grid:{display:false}, ticks:{color:'#475569', font:{size:10}}}, y:{beginAtZero:true, grace:'12%', grid:{color:OP1_C.grid}, ticks:{color:'#64748B', font:{size:9}, callback:function(v){ return op1Num(v); }}}}}});
+  var S = D.sku, fim = {id:'op1intFim', afterDatasetsDraw:function(ch){ var c = ch.ctx; c.save(); c.font = '700 9.5px Inter, Arial'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    ch.data.datasets.forEach(function(d,di){ ch.getDatasetMeta(di).data.forEach(function(b,i){ var v = d.data[i]; if(v==null) return; c.fillStyle = di ? '#1E3A8A' : '#0F766E';
+      var t = op1Num(v); if(di===1 && S.itens[i].a){ var g = v/S.itens[i].a-1; t += '  ('+op1Pct(g,0)+')'; }
+      c.fillText(t, b.x+4, b.y); }); }); c.restore(); }};
+  op1Chart('op1-int-sku', {type:'bar', plugins:[fim], data:{labels:S.itens.map(function(x){ return x.n; }), datasets:[
+      {label:S.a, data:S.itens.map(function(x){ return x.a; }), backgroundColor:OP1_C.y25, borderRadius:3, barPercentage:0.8, categoryPercentage:0.75},
+      {label:S.b, data:S.itens.map(function(x){ return x.b; }), backgroundColor:OP1_C.y26, borderRadius:3, barPercentage:0.8, categoryPercentage:0.75}]},
+    options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, animation:false, layout:{padding:{right:8}},
+      plugins:{legend:{position:'bottom', labels:{boxWidth:14, font:{size:10}, color:'#475569'}}, tooltip:{callbacks:{label:function(c){ return c.dataset.label+': '+op1Num(c.raw); }}}},
+      scales:{x:{beginAtZero:true, grace:'28%', grid:{color:OP1_C.grid}, ticks:{font:{size:9}, color:'#64748B', callback:function(v){ return op1Num(v); }}},
+        y:{grid:{display:false}, ticks:{font:{size:10, weight:'600'}, color:'#1E293B'}}}}});
+}
+</script>
+<!-- INTOC-OP-FIM -->
 <!-- REVISAO-PPT-INI -->
 <script>
 /* Revisão de Negócios DD — PPT pronto para download (gerado por _Recursos/Revisao_Negocios/embutir_revisao_ppt.py) */
