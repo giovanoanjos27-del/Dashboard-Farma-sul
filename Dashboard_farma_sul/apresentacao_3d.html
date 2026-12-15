@@ -395,6 +395,10 @@ var ESD={"GAM":{"d":"15/12/2026","s":[["OFF!","REPELENTE OFF FAMILY OFERTA ESPEC
   /* pendência de compra da DD-GAM (GAM_ESTOQUE.pend) = 5º campo, como no snapshot — sem isso a GAM zerava em Dez no dashboard */
   try{ var G=P.eval('typeof GAM_ESTOQUE!=="undefined"?GAM_ESTOQUE:null'), pd={}, nk=function(t){ return String(t).split(/\s+/).join(' ').trim().toUpperCase(); };
     if(G&&o.GAM){ G.forEach(function(r){ pd[nk(r.sku)]=+r.pend||0; }); o.GAM.s.forEach(function(s){ var p=pd[nk(s[1])]; if(p) s.push(p); }); } }catch(e){}
+  /* Giovano 15/12/2026: pedidos SCJ a caminho (E2E/RITA: em trânsito + a faturar) entram como pendência a receber na Tendência de SJ, Panvel, Gaúcha e Riomed
+     (CPFR_DATA.ped_3d, gerado pelo cpfr_dados.py; a GAM segue com a pendência do portal para não contar duas vezes) */
+  try{ var PE=P.eval('typeof CPFR_DATA!=="undefined"&&CPFR_DATA.ped_3d?CPFR_DATA.ped_3d:null'); if(PE) Object.keys(PE).forEach(function(id){ if(!o[id]||id==='GAM') return; var m=PE[id].s||{};
+      o[id].s.forEach(function(s){ var u=+m[s[1]]||0; if(u){ while(s.length<4) s.push(0); s[4]=(+s[4]||0)+u; } }); o[id].pedD=PE[id].d; }); }catch(e){}
   if(Object.keys(o).length) ESD=o; }catch(e){} })();
 function esDoh(e,v){ return v?Math.round(e/(v/30)):null; }
 function esSkD(s){ return s[3]?esDoh(s[2],s[3]):(s[2]?null:0); } /* SKU sem venda: sem cobertura; sem estoque e sem venda: 0 */
@@ -484,7 +488,7 @@ function tdRun(ms,sh,e0,alvo){ var e=e0, P=e0, rup=null, out=[];
 function tdModel(id){ var x=ESD[id], d=CALD.c[id]; if(!x||!d) return {none:1,motivo:'Sem posição de estoque'};
   var bs=ST.bs, all=0; x.s.forEach(function(s){ all+=s[3]; });
   var sk=x.s.filter(function(s){ return !bs.length||bs.indexOf(s[0])>=0; }); if(!sk.length) return {none:1,motivo:'Sem estoque desta marca no cliente'};
-  /* Giovano 24/11/2026: pendência de compra (s[4], só DD-GAM por enquanto) entra como estoque disponível na Tendência */
+  /* Giovano 24/11/2026: pendência de compra (s[4]) entra como estoque disponível na Tendência · DD-GAM = pendência do portal; SJ, Panvel, Gaúcha e Riomed = pedidos SCJ a caminho (E2E, desde 15/12/2026) */
   var sv=0, e0=0, pe=0; sk.forEach(function(s){ sv+=s[3]; e0+=s[2]; pe+=s[4]||0; });
   var k=TDS.k==='r'?tdK(id):1, p=String(x.d).split('/'), pd=+p[0], pm=+p[1]-1, py=+p[2];
   var ms=tdHoriz().map(function(h){ var b=tdBase(id,h.mi,h.a), f=1, st=0;
@@ -528,7 +532,7 @@ function tdBars(){ var mi=TDS.m, H=tdMeses(), ml=H[mi].lb, fim=H[H.length-1].lb,
     '<div class="k" title="Sem novas compras"><div class="l">Ruptura até '+ml+'</div><div class="n" style="font-size:17px">'+nR+' de '+n+' clientes</div><div class="s '+(first?'down':'up')+'">'+(first?'1ª: '+first.n+' em '+first.lb:'nenhuma até '+fim)+'</div></div>'+
     '<div class="k"><div class="l">Pedido p/ DOH '+TDS.a+' até '+ml+'</div><div class="n" style="font-size:17px">'+fmt(rep,U1)+'</div><div class="s" style="color:#e6f1ff;font-weight:700">≈ '+rsF(repR)+'</div><div class="s" style="color:var(--mut)">'+nsk+' SKUs precisam de reposição</div></div>';
   document.getElementById('nota').textContent=''; }
-var SIP={"SJ":{"h":23638.0,"p":36001.58,"r":33602.0},"GA":{"h":16407.0,"p":17324.65,"r":12739.0},"PV":{"h":11423.0,"p":12182.16,"r":5619.0},"GAM":{"h":49820.0,"p":50779.77,"r":33058.0},"NS":{"h":10920.0,"p":11029.52,"r":4193.0},"RM":{"h":6442.0,"p":6690.45,"r":3462.0},"CL":{"h":5135.0,"p":5135.0,"r":4407.0}}; /* Sell In FY27 por cliente (caixas): h = FY26 real Jul/25–Jun/26 · p = plano FY27 · r = realizado FY27 (SELLIN_DATA_FY27 do dashboard) */
+var SIP={"SJ":{"h":23638.0,"p":36001.58,"r":33602.0},"GA":{"h":16407.0,"p":17324.65,"r":12789.0},"PV":{"h":11423.0,"p":12182.16,"r":5619.0},"GAM":{"h":49820.0,"p":50779.77,"r":33058.0},"NS":{"h":10920.0,"p":11029.52,"r":4193.0},"RM":{"h":6442.0,"p":6690.45,"r":3494.0},"CL":{"h":5135.0,"p":5135.0,"r":4407.0}}; /* Sell In FY27 por cliente (caixas): h = FY26 real Jul/25–Jun/26 · p = plano FY27 · r = realizado FY27 (SELLIN_DATA_FY27 do dashboard) */
 var UNCX=12; /* unidades por caixa (fator caixa da maioria dos SKUs; Pato Block = 24) */
 /* acumulado da temporada (FY = Jul→Jun) em unidades de Sell Out: FY26 inteiro, mesmo período (Jul → dia do parcial) e FY27 realizado + projeção da Tendência */
 function tdAcum(id,M){ var d=CALD.c[id]; if(!d||PARC.mes<6) return null; var dE=parseInt(parcAte(id),10), mP=PARC.mes, dM=new Date(2026,mP+1,0).getDate(), sh=1, i;
