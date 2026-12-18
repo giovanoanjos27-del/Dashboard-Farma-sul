@@ -19493,7 +19493,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   /* ── Cumulativo ─────────────────────────────────────────────────── */
 
   /* ── Gradiente ──────────────────────────────────────────────────── */
-  function _grad(ctx,ca,col){ if(!ca) return col+'44'; try{ var g=ctx.createLinearGradient(0,ca.top,0,ca.bottom); g.addColorStop(0,col+'66'); g.addColorStop(1,col+'08'); return g; }catch(e){ return col+'44'; } }
+  /* [T1 18/12/2026] função _grad() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
   /* ── Criar chart ────────────────────────────────────────────────── */
   function _mkChart(id,c25,c26,c26P,old,isR){
@@ -19636,17 +19636,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   };
 
   /* ── Init por cliente: polling até visível + dados prontos ────── */
+  /* T5 18/12/2026: uma só espera por cliente. Antes cada chamada abria sua própria espera (até 9 em paralelo por
+     cliente no carregamento, cada passo lendo offsetParent = recálculo de layout). Agora: se já há espera ativa,
+     a nova chamada renova o prazo dela (mesmas 81 checagens) e, se o canvas já está visível, desenha na hora (como antes). */
+  var _acumEsp = {};
   window._acumTryRender = function(cl, attempts){
-    if(!attempts) attempts=0;
-    if(attempts>80) return;
+    if(!attempts && _acumEsp[cl]){
+      _acumEsp[cl].n = 0;
+      if(typeof Chart!=='undefined'){ var c0=document.getElementById('acum-r-'+cl); if(c0 && c0.offsetParent!==null) window.renderAcumuladoFYClient(cl); }
+      return;
+    }
+    var E = _acumEsp[cl] || (_acumEsp[cl] = {n:0});
+    if(attempts) E.n++;
+    if(E.n>80){ delete _acumEsp[cl]; return; }
     if(typeof Chart==='undefined'){
-      setTimeout(function(){ window._acumTryRender(cl,attempts+1); },100); return;
+      setTimeout(function(){ window._acumTryRender(cl,1); },100); return;
     }
     var cv=document.getElementById('acum-r-'+cl);
     /* offsetParent===null → algum ancestral tem display:none → canvas invisível */
     if(!cv||cv.offsetParent===null){
-      setTimeout(function(){ window._acumTryRender(cl,attempts+1); },120); return;
+      setTimeout(function(){ window._acumTryRender(cl,1); },120); return;
     }
+    delete _acumEsp[cl];
     window.renderAcumuladoFYClient(cl);
   };
 
@@ -21696,170 +21707,7 @@ var GAM_UFSKU = {"anos":[2024,2025,2026],"ult":12,"fech":11,"per":[["ytd","Jan�
 </div>
 <!-- ═══════════ ARAUJO ═══════════ -->
 </div>
-<!-- Conteúdo Araujo -->
-<div id="sellout-content-araujo" class="sellout-client-content" style="display:none;">
-<div id="panel-araujo-inner">
-  <div class="kpi-grid" id="ara-kpis"><div class="kpi-cell" style="--accent:#3b82f6;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg59130246_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,22.8 8.4,2.0 16.9,16.8 25.3,27.1 33.8,28.0 42.2,27.5 50.7,15.2 59.1,14.9 67.6,21.8 76.0,21.7 76,30" fill="url(#sg59130246_13)" opacity="0.7"></polygon><polyline points="0.0,22.8 8.4,2.0 16.9,16.8 25.3,27.1 33.8,28.0 42.2,27.5 50.7,15.2 59.1,14.9 67.6,21.8 76.0,21.7" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="21.7" r="2.5" fill="#3b82f6" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2024</div><div class="kpi-val animating" data-val="92.290" data-prefix="" data-suffix="">80.731</div><div class="kpi-sub">Mar–Dez (parcial)</div></div><div class="kpi-cell" style="--accent:#2dd4bf;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg45212191_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,5.2 6.9,12.5 13.8,14.9 20.7,16.7 27.6,23.2 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.9 62.2,18.1 69.1,7.9 76.0,2.0 76,30" fill="url(#sg45212191_13)" opacity="0.7"></polygon><polyline points="0.0,5.2 6.9,12.5 13.8,14.9 20.7,16.7 27.6,23.2 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.9 62.2,18.1 69.1,7.9 76.0,2.0" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="2.0" r="2.5" fill="#2dd4bf" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2025</div><div class="kpi-val animating" data-val="63.489" data-prefix="" data-suffix="">55.537</div><div class="kpi-sub">Total anual · ▼ 31,2% vs 2024</div><div class="kpi-delta delta-down" style="background:rgba(239,68,68,0.12);color:#ef4444;font-weight:700;">▼ 31,2% vs 2024</div></div><div class="kpi-cell" style="--accent:#34d399;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg52211153_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#34d399" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,16.6 25.3,20.9 50.7,2.0 76.0,28.0 76,30" fill="url(#sg52211153_13)" opacity="0.7"></polygon><polyline points="0.0,16.6 25.3,20.9 50.7,2.0 76.0,28.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="28.0" r="2.5" fill="#34d399" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2026</div><div class="kpi-val animating" data-val="22.480" data-prefix="" data-suffix="">19.664</div><div class="kpi-sub">Jan–Abr parcial</div></div><div class="kpi-cell" style="--accent:#3b82f6;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg59130246_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,23.4 8.4,2.0 16.9,14.9 25.3,27.0 33.8,28.0 42.2,27.2 50.7,16.7 59.1,16.6 67.6,23.2 76.0,23.3 76,30" fill="url(#sg59130246_14)" opacity="0.7"></polygon><polyline points="0.0,23.4 8.4,2.0 16.9,14.9 25.3,27.0 33.8,28.0 42.2,27.2 50.7,16.7 59.1,16.6 67.6,23.2 76.0,23.3" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="23.3" r="2.5" fill="#3b82f6" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2024</div><div class="kpi-val animating" data-val="R$ 3,11M" data-prefix="" data-suffix="">R$ 2,72M</div><div class="kpi-sub">Mar–Dez (parcial)</div></div><div class="kpi-cell" style="--accent:#2dd4bf;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg45212191_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,5.5 6.9,13.1 13.8,15.3 20.7,16.6 27.6,22.8 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.7 62.2,18.5 69.1,9.4 76.0,2.0 76,30" fill="url(#sg45212191_14)" opacity="0.7"></polygon><polyline points="0.0,5.5 6.9,13.1 13.8,15.3 20.7,16.6 27.6,22.8 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.7 62.2,18.5 69.1,9.4 76.0,2.0" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="2.0" r="2.5" fill="#2dd4bf" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2025</div><div class="kpi-val animating" data-val="R$ 1,74M" data-prefix="" data-suffix="">R$ 1,52M</div><div class="kpi-sub">Total anual · ▼ 44,0% vs 2024</div><div class="kpi-delta delta-down" style="background:rgba(239,68,68,0.12);color:#ef4444;font-weight:700;">▼ 44,0% vs 2024</div></div><div class="kpi-cell" style="--accent:#34d399;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg52211153_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#34d399" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,7.5 25.3,13.6 50.7,2.0 76.0,28.0 76,30" fill="url(#sg52211153_14)" opacity="0.7"></polygon><polyline points="0.0,7.5 25.3,13.6 50.7,2.0 76.0,28.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="28.0" r="2.5" fill="#34d399" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2026</div><div class="kpi-val animating" data-val="R$ 487K" data-prefix="" data-suffix="">R$ 426K</div><div class="kpi-sub">Jan–Abr parcial</div></div></div>
 
-  <div class="card full" style="margin-bottom:14px;">
-    <div class="card-header">
-      <div><div class="card-title">Evolução Mensal — Araujo</div><div class="card-sub">Mar/2024–Mar/2026 · Volume e Receita</div></div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setARALineMode('vol',this)">Un.</button>
-          <button class="tgl" onclick="setARALineMode('rec',this)">R$</button>
-        </div>
-        <button class="tgl" id="ara-cmp-btn" onclick="toggleCmp('ara',this)" title="Comparar Vol × R$">⊞</button>
-        <div id="ara-line-legend" style="display:flex;gap:12px;"><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:#D1D5DB;"><span style="width:14px;height:2px;background:#3b82f6;display:inline-block;border-radius:2px;"></span>2024</span><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:#D1D5DB;"><span style="width:14px;height:2px;background:#2dd4bf;display:inline-block;border-radius:2px;"></span>2025</span><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#34d399;"><span style="width:20px;height:3px;background:#34d399;display:inline-block;border-radius:2px;background:repeating-linear-gradient(90deg,#34d399 0px,#34d399 4px,transparent 4px,transparent 8px);"></span>2026</span></div>
-      </div>
-    </div>
-    <div class="line-wrap"><canvas id="ara-line"></canvas></div>
-      <div id="ara-compare-wrap" class="cmp-row" style="display:none;">
-        <div class="cmp-col">
-          <div class="u-kpi-lbl" style="margin-bottom:4px;">📦 VOLUME</div>
-          <div class="line-wrap"><canvas id="ara-cmp-vol"></canvas></div>
-          <div id="ara-cmp-vol-legend" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
-        </div>
-        <div class="cmp-col">
-          <div class="u-kpi-lbl" style="margin-bottom:4px;">💰 RECEITA</div>
-          <div class="line-wrap"><canvas id="ara-cmp-rec"></canvas></div>
-          <div id="ara-cmp-rec-legend" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
-        </div>
-      </div>
-  </div>
-  
-  <div id="acum-slot-araujo" class="acum-slot" style="margin-bottom:0;">
-  <!-- ═══ CARD EVOLUÇÃO ACUMULADA FY25 vs FY26 · ARAUJO ═══ -->
-  <div id="card-acum-araujo" class="card full" style="margin-bottom:16px;">
-    <div class="card-header">
-      <div>
-        <div class="card-title">📈 EVOLUÇÃO ACUMULADA FY25 vs FY26</div>
-        <div class="card-sub" id="acum-sub-araujo">Evolução Mensal FY25 vs FY26 · Araujo</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        
-        <div style="display:flex;gap:14px;align-items:center;">
-          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#60a5fa;"><span style="width:18px;height:2.5px;background:#3b82f6;display:inline-block;border-radius:2px;"></span>FY25</span>
-          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#34d399;"><span style="width:18px;height:2.5px;background:#34d399;display:inline-block;border-radius:2px;"></span>FY26</span>
-          <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:#64748B;"><span style="width:20px;height:2.5px;display:inline-block;border-radius:2px;background:repeating-linear-gradient(90deg,#64748B 0,#64748B 4px,transparent 4px,transparent 8px);"></span>Projetado</span>
-        </div>
-      </div>
-    </div>
-    <div id="acum-kpi-araujo" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0 16px;"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d6b63;text-transform:uppercase;margin-bottom:8px;">💰 Faturamento Mensal (R$)</div>
-        <div style="position:relative;height:240px;"><canvas id="acum-r-araujo"></canvas></div>
-      </div>
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d6b63;text-transform:uppercase;margin-bottom:8px;">📦 Unidades Mensais</div>
-        <div style="position:relative;height:240px;"><canvas id="acum-v-araujo"></canvas></div>
-      </div>
-    </div>
-    <div id="acum-diag-araujo" style="margin-top:14px;padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:3px solid rgba(59,130,246,0.4);"></div>
-  </div>
-  <script>/* desenha o card "Evolução acumulada" de cada cliente assim que o renderizador e o canvas estiverem prontos */
-["saojoao","nissei","clamed","panvel","ddgam","ddgaucha","araujo"].forEach(function(cl){ setTimeout(function(){if(typeof window._acumTryRender==="function") window._acumTryRender(cl,0);else{ var _t=0,_iv=setInterval(function(){if(typeof window._acumTryRender==="function"){clearInterval(_iv);window._acumTryRender(cl,0);}else if(++_t>40)clearInterval(_iv);},100); }},600); });</script>
-</div>
-  <div class="cards-row">
-    <div class="card">
-      <div class="card-header">
-        <div><div class="card-title">Receita por Ano — Araujo</div><div class="card-sub">2024 × 2025 × 2026</div></div>
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setARABarMode('vol',this)">Un.</button>
-          <button class="tgl" onclick="setARABarMode('rec',this)">R$</button>
-        </div>
-      </div>
-      <div style="position:relative;height:260px;"><canvas id="ara-ano-chart"></canvas></div>
-    </div><!-- fecha card Receita por Ano (estava fechando depois do estoque) -->
-  <!-- GESTÃO DE ESTOQUE ARAUJO -->
-  
-
-<div class="card full op-est-old" style="margin-bottom:14px;">
-    <div class="card-header">
-      <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:#34d399;margin-bottom:4px;">GESTÃO DE ESTOQUE · POSIÇÃO NOV/2026</div>
-        <div class="card-title">Estoque por SKU — Araujo</div>
-        <div class="card-sub">Estoque lojas + CD em Nov/26 (fechamento) × venda Nov/26 · cobertura por SKU</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <div style="display:flex;gap:6px;font-size:10px;">
-          <span style="background:rgba(251,113,113,0.15);color:#06b6d4;border:0.5px solid rgba(251,113,113,0.3);border-radius:4px;padding:2px 8px;font-weight:700;">⚠ ATENÇÃO</span>
-          <span style="background:rgba(251,191,36,0.1);color:#fbbf24;border:0.5px solid rgba(251,191,36,0.25);border-radius:4px;padding:2px 8px;font-weight:700;">⚡ CRÍTICO</span>
-          <span style="background:rgba(52,211,153,0.08);color:#34d399;border:0.5px solid rgba(52,211,153,0.2);border-radius:4px;padding:2px 8px;font-weight:700;">✓ OK</span>
-        </div>
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setAraEstoqueView('barras',this)">Barras</button>
-          <button class="tgl" onclick="setEstoqueTend('ara',this)">📈 Ruptura</button>
-        </div>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden;margin-bottom:18px;">
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">ESTOQUE TOTAL</div><div id="ara-kpi-est" style="font-size:22px;font-weight:800;color:#e2e8f0;line-height:1;">—</div><div id="ara-kpi-est-s" style="font-size:10px;color:#94A3B8;margin-top:4px;">—</div></div>
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">SKUs CRÍTICOS</div><div id="ara-kpi-crit" style="font-size:22px;font-weight:800;color:#fbbf24;line-height:1;">—</div><div id="ara-kpi-crit-s" style="font-size:10px;color:#94A3B8;margin-top:4px;">—</div></div>
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">VENDA MAI/2026</div><div id="ara-kpi-vnd" style="font-size:22px;font-weight:800;color:#34d399;line-height:1;">—</div><div style="font-size:10px;color:#94A3B8;margin-top:4px;">referência da cobertura</div></div>
-      <div id="ara-kpi-dias" style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">DIAS DE ESTOQUE</div><div style="font-size: 22px; font-weight: 800; color: rgb(52, 211, 153); line-height: 1;">252 dias</div><div style="font-size:10px;color:#94A3B8;margin-top:4px;">Cobertura média (dias)</div></div>
-    </div>
-    <div id="ara-estoque-barras" style="display:block;"><div id="ara-estoque-bars" class="bar-list"></div></div>
-    <div id="ara-estoque-linha" style="display:none;">
-      <div style="position:relative;width:100%;height:280px;"><canvas id="ara-estoque-chart"></canvas></div>
-    </div>
-  
-    <div id="ara-estoque-tend" style="display:none;">
-      <div style="font-size:10px;color:#94A3B8;margin-bottom:8px;padding:6px 0;">
-        📈 <strong style="color:#fbbf24;">Projeção de Ruptura</strong> — Estoque atual projetado vs vendas previstas (sazonalidade de inverno)
-      </div>
-      <div style="position:relative;width:100%;height:300px;"><canvas id="ara-tend-chart"></canvas></div>
-      <div id="ara-tend-insight"></div>
-    </div></div>
-    
-<!-- ONE PAGE · SELL OUT POR MARCA · araujo -->
-<div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
-  <div class="card-header" style="align-items:flex-start;">
-    <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#1D6FA8;margin-bottom:4px;">ONE PAGE · SELL OUT POR MARCA E SKU</div>
-      <div class="card-title" id="op-araujo-btitle">Sell-out por Marca</div>
-      <div class="card-sub"><span id="op-araujo-cli">Araujo</span> · YTD e mês de referência vs ano anterior · fonte: planilha de sell out clientes</div>
-    </div>
-    <div id="op-araujo-tabs" class="tgl-group" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;"></div>
-  </div>
-  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;padding:4px 0;">
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c1"></canvas></div>
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c2"></canvas></div>
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c3"></canvas></div>
-  </div>
-  <div id="op-araujo-read" style="margin-top:12px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;color:#334155;"></div>
-</div>
-<!-- ONE PAGE · ESTOQUE E DOH · araujo -->
-<div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
-  <div class="card-header">
-    <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#06b6d4;margin-bottom:4px;">ONE PAGE · ESTOQUE, DOH E RUPTURA</div>
-      <div class="card-title">DOH e Ruptura — Araujo</div>
-      <div class="card-sub">Estoque por SKU (unidades) · DOH = estoque ÷ venda média diária do mês de referência · ruptura = estoque zero com venda nos últimos 3 meses</div>
-    </div>
-  </div>
-  <div id="op-araujo-ekpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;"></div>
-  <div style="padding:4px 0;"><div style="position:relative;height:300px;"><canvas id="op-araujo-ec"></canvas></div></div>
-  <div id="op-araujo-eread" style="margin-top:12px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;color:#334155;"></div>
-  <details style="margin-top:10px;"><summary style="cursor:pointer;font-size:11px;font-weight:700;color:#1D6FA8;">Ver todos os SKUs (estoque, venda, DOH e status)</summary>
-    <div id="op-araujo-etab" style="margin-top:8px;max-height:360px;overflow:auto;"></div></details>
-</div>
-<div data-op-old="1" style="display:none" class="card">
-      <div class="card-header">
-        <div><div class="card-title">Top Produtos</div><div class="card-sub">Acumulado Set/25–Fev/26</div></div>
-      </div>
-      <div class="donut-wrap"><div class="donut-svg-wrap"><svg id="ara-donut" width="200" height="200" viewBox="0 0 200 200" style="display:block;"><path d="M100,9 A91,91,0,0,1,190.4823764051068,109.69224226299418 L158.66439788902528,106.28398124743579 A59,59,0,0,0,100,41 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M100,12 A88,88,0,0,1,187.49944091922416,109.37271779278558 L161.64733337490793,106.60350571764438 A62,62,0,0,0,100,38 Z" fill="#3b82f6" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M190.2118213179951,111.95103738133753 A91,91,0,0,1,96.38006336600986,190.9279718170701 L97.65300811642398,158.95330040886964 A59,59,0,0,0,158.4889830523265,107.74847478570234 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M187.23780523058866,111.55704713799672 A88,88,0,0,1,96.4994019363612,187.9303463725513 L97.53366954607266,161.9509258533884 A62,62,0,0,0,161.46299913973291,108.14246502904315 Z" fill="#60a5fa" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M94.10823202605788,190.80906931656787 A91,91,0,0,1,12.503942452222617,125.00879672427342 L43.271786864627856,116.21449457947398 A59,59,0,0,0,96.18006252238918,158.87620977667586 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M94.30246613508893,187.815363734703 A88,88,0,0,1,15.388427865885618,124.18433089819848 L40.38730145096486,117.03896040554892 A62,62,0,0,0,95.98582841335812,161.86991535854077 Z" fill="#818cf8" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M14.810322310670074,122.06170472080709 A88,88,0,0,1,34.633984007545905,41.082396915062496 L53.94667055077098,58.489870553794034 A62,62,0,0,0,39.97999980979028,115.54347378056862 Z" fill="#2dd4bf" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M36.12719647432578,39.466827525970366 A88,88,0,0,1,65.80054027028228,18.9173449238654 L75.90492609951706,42.873583923632445 A62,62,0,0,0,54.99870660691135,57.351628484206394 Z" fill="#34d399" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M67.8380822755818,18.0877844989665 A88,88,0,0,1,97.80022915950526,12.027498567738164 L98.4501614532878,38.01937399090644 A62,62,0,0,0,77.34046705779627,42.28912089699912 Z" fill="#2dd4bf" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path></svg><div class="donut-center"><div class="donut-center-val" id="ara-donut-cv">395.184</div><div class="donut-center-sub" id="ara-donut-cs">total</div></div><div class="donut-tip" id="ara-donut-tip"><div class="donut-tip-name" id="ara-donut-tn"></div><div class="donut-tip-row">Vol: <span class="donut-tip-val" id="ara-donut-tv"></span></div><div class="donut-tip-row">Rec: <span class="donut-tip-val" id="ara-donut-tr"></span></div><div class="donut-tip-row">Share: <span class="donut-tip-val" id="ara-donut-ts"></span></div></div></div><div class="donut-legend-new" id="ara-donut-legend"><div class="dl-item2"><div class="dl-color" style="background:#3b82f6"></div><div class="dl-right"><div class="dl-name">OFF Locao 200ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">107.080 un</span><span class="dl-pct" style="color:#3b82f6">27.1%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(59, 130, 246); width: 27.1%;" id="dlb-rio-donut-0"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#60a5fa"></div><div class="dl-right"><div class="dl-name">OFF Spray 170ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">94.587 un</span><span class="dl-pct" style="color:#60a5fa">23.9%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(96, 165, 250); width: 23.9%;" id="dlb-rio-donut-1"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#818cf8"></div><div class="dl-right"><div class="dl-name">OFF Kids 200ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">78.783 un</span><span class="dl-pct" style="color:#818cf8">19.9%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(129, 140, 248); width: 19.9%;" id="dlb-rio-donut-2"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#2dd4bf"></div><div class="dl-right"><div class="dl-name">OFF Baby 117G</div><div class="dl-detail"><span class="dl-vol">63.648 un</span><span class="dl-pct" style="color:#2dd4bf">16.1%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(45, 212, 191); width: 16.1%;" id="dlb-rio-donut-3"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#34d399"></div><div class="dl-right"><div class="dl-name">EXPOSIS Extreme Spray</div><div class="dl-detail"><span class="dl-vol">27.554 un</span><span class="dl-pct" style="color:#34d399">7.0%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(52, 211, 153); width: 7%;" id="dlb-rio-donut-4"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#2dd4bf"></div><div class="dl-right"><div class="dl-name">RAID Elet Apar+Refil</div><div class="dl-detail"><span class="dl-vol">23.532 un</span><span class="dl-pct" style="color:#2dd4bf">6.0%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(45, 212, 191); width: 6%;" id="dlb-rio-donut-5"></div></div></div></div></div></div>
-    </div>
-  </div>
-  <div data-op-old="1" style="display:none" class="card full">
-    <div class="card-header"><div><div class="card-title">Ranking Produtos</div><div class="card-sub">Por receita acumulada</div></div></div>
-    <div id="ara-rank-bars" class="bar-list"><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#3b82f622;color:#3b82f6;">🥇</span><span class="bar-name">OFF Locao 200ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#3b82f6">107.080 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 100%; background: rgb(59, 130, 246); box-shadow: rgba(59, 130, 246, 0.333) 0px 0px 6px;" data-pct="100"></div></div></div><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#60a5fa22;color:#60a5fa;">🥈</span><span class="bar-name">OFF Spray 170ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#60a5fa">94.587 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 88%; background: rgb(96, 165, 250); box-shadow: rgba(96, 165, 250, 0.333) 0px 0px 6px;" data-pct="88"></div></div></div><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#818cf822;color:#818cf8;">🥉</span><span class="bar-name">OFF Kids 200ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#818cf8">78.783 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 74%; background: rgb(129, 140, 248); box-shadow: rgba(129, 140, 248, 0.333) 0px 0px 6px;" data-pct="74"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#2dd4bf22;color:#2dd4bf;">4</span><span class="bar-name">OFF Baby 117G</span><span class="bar-val" style="color:#2dd4bf">63.648 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 59%; background: rgb(45, 212, 191); box-shadow: rgba(45, 212, 191, 0.333) 0px 0px 6px;" data-pct="59"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#34d39922;color:#34d399;">5</span><span class="bar-name">EXPOSIS Extreme Spray</span><span class="bar-val" style="color:#34d399">27.554 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 26%; background: rgb(52, 211, 153); box-shadow: rgba(52, 211, 153, 0.333) 0px 0px 6px;" data-pct="26"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#2dd4bf22;color:#2dd4bf;">6</span><span class="bar-name">RAID Elet Apar+Refil</span><span class="bar-val" style="color:#2dd4bf">23.532 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 22%; background: rgb(45, 212, 191); box-shadow: rgba(45, 212, 191, 0.333) 0px 0px 6px;" data-pct="22"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#fb923c22;color:#fb923c;">7</span><span class="bar-name">OFF Active Longa Dur.</span><span class="bar-val" style="color:#fb923c">17.276 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%; background: rgb(251, 146, 60); box-shadow: rgba(251, 146, 60, 0.333) 0px 0px 6px;" data-pct="16"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#f472b622;color:#f472b6;">8</span><span class="bar-name">EXPOSIS Extreme Gel</span><span class="bar-val" style="color:#f472b6">16.734 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%; background: rgb(244, 114, 182); box-shadow: rgba(244, 114, 182, 0.333) 0px 0px 6px;" data-pct="16"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#facc1522;color:#facc15;">9</span><span class="bar-name">EXPOSIS Infantil Spray</span><span class="bar-val" style="color:#facc15">13.094 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 12%; background: rgb(250, 204, 21); box-shadow: rgba(250, 204, 21, 0.333) 0px 0px 6px;" data-pct="12"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#818cf822;color:#818cf8;">10</span><span class="bar-name">EXPOSIS Icaridina Spray</span><span class="bar-val" style="color:#818cf8">3.800 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 4%; background: rgb(129, 140, 248); box-shadow: rgba(129, 140, 248, 0.333) 0px 0px 6px;" data-pct="4"></div></div></div></div>
-  </div>
-  <div class="dash-footer"><p>Fonte: Sellout_indiana_procv_.xlsx (Jan/24–Out/26) · JBP 'base one page Indiana.xlsx'</p><p>Novembro 2026</p></div>
-</div>
-<!-- ═══════════ GAMA ═══════════ -->
-</div>
 <!-- Conteúdo Gama -->
 <div id="sellout-content-gama" class="sellout-client-content" style="display:none;">
 <div id="panel-gama-inner">
@@ -22190,497 +22038,6 @@ var GAM_UFSKU = {"anos":[2024,2025,2026],"ult":12,"fech":11,"per":[["ytd","Jan�
 </div>
 <!-- DISTRIMED-PAINEL-FIM -->
 <!-- ═══════════ ARAUJO ═══════════ -->
-</div>
-<!-- Conteúdo Araujo -->
-<div id="sellout-content-araujo" class="sellout-client-content" style="display:none;">
-<div id="panel-araujo-inner">
-  <div class="kpi-grid" id="ara-kpis"><div class="kpi-cell" style="--accent:#3b82f6;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg59130246_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,22.8 8.4,2.0 16.9,16.8 25.3,27.1 33.8,28.0 42.2,27.5 50.7,15.2 59.1,14.9 67.6,21.8 76.0,21.7 76,30" fill="url(#sg59130246_13)" opacity="0.7"></polygon><polyline points="0.0,22.8 8.4,2.0 16.9,16.8 25.3,27.1 33.8,28.0 42.2,27.5 50.7,15.2 59.1,14.9 67.6,21.8 76.0,21.7" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="21.7" r="2.5" fill="#3b82f6" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2024</div><div class="kpi-val animating" data-val="92.290" data-prefix="" data-suffix="">80.731</div><div class="kpi-sub">Mar–Dez (parcial)</div></div><div class="kpi-cell" style="--accent:#2dd4bf;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg45212191_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,5.2 6.9,12.5 13.8,14.9 20.7,16.7 27.6,23.2 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.9 62.2,18.1 69.1,7.9 76.0,2.0 76,30" fill="url(#sg45212191_13)" opacity="0.7"></polygon><polyline points="0.0,5.2 6.9,12.5 13.8,14.9 20.7,16.7 27.6,23.2 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.9 62.2,18.1 69.1,7.9 76.0,2.0" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="2.0" r="2.5" fill="#2dd4bf" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2025</div><div class="kpi-val animating" data-val="63.489" data-prefix="" data-suffix="">55.537</div><div class="kpi-sub">Total anual · ▼ 31,2% vs 2024</div><div class="kpi-delta delta-down" style="background:rgba(239,68,68,0.12);color:#ef4444;font-weight:700;">▼ 31,2% vs 2024</div></div><div class="kpi-cell" style="--accent:#34d399;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg52211153_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#34d399" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,16.6 25.3,20.9 50.7,2.0 76.0,28.0 76,30" fill="url(#sg52211153_13)" opacity="0.7"></polygon><polyline points="0.0,16.6 25.3,20.9 50.7,2.0 76.0,28.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="28.0" r="2.5" fill="#34d399" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2026</div><div class="kpi-val animating" data-val="22.480" data-prefix="" data-suffix="">19.664</div><div class="kpi-sub">Jan–Abr parcial</div></div><div class="kpi-cell" style="--accent:#3b82f6;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg59130246_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,23.4 8.4,2.0 16.9,14.9 25.3,27.0 33.8,28.0 42.2,27.2 50.7,16.7 59.1,16.6 67.6,23.2 76.0,23.3 76,30" fill="url(#sg59130246_14)" opacity="0.7"></polygon><polyline points="0.0,23.4 8.4,2.0 16.9,14.9 25.3,27.0 33.8,28.0 42.2,27.2 50.7,16.7 59.1,16.6 67.6,23.2 76.0,23.3" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="23.3" r="2.5" fill="#3b82f6" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2024</div><div class="kpi-val animating" data-val="R$ 3,11M" data-prefix="" data-suffix="">R$ 2,72M</div><div class="kpi-sub">Mar–Dez (parcial)</div></div><div class="kpi-cell" style="--accent:#2dd4bf;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg45212191_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,5.5 6.9,13.1 13.8,15.3 20.7,16.6 27.6,22.8 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.7 62.2,18.5 69.1,9.4 76.0,2.0 76,30" fill="url(#sg45212191_14)" opacity="0.7"></polygon><polyline points="0.0,5.5 6.9,13.1 13.8,15.3 20.7,16.6 27.6,22.8 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.7 62.2,18.5 69.1,9.4 76.0,2.0" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="2.0" r="2.5" fill="#2dd4bf" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2025</div><div class="kpi-val animating" data-val="R$ 1,74M" data-prefix="" data-suffix="">R$ 1,52M</div><div class="kpi-sub">Total anual · ▼ 44,0% vs 2024</div><div class="kpi-delta delta-down" style="background:rgba(239,68,68,0.12);color:#ef4444;font-weight:700;">▼ 44,0% vs 2024</div></div><div class="kpi-cell" style="--accent:#34d399;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg52211153_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#34d399" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,7.5 25.3,13.6 50.7,2.0 76.0,28.0 76,30" fill="url(#sg52211153_14)" opacity="0.7"></polygon><polyline points="0.0,7.5 25.3,13.6 50.7,2.0 76.0,28.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="28.0" r="2.5" fill="#34d399" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2026</div><div class="kpi-val animating" data-val="R$ 487K" data-prefix="" data-suffix="">R$ 426K</div><div class="kpi-sub">Jan–Abr parcial</div></div></div>
-
-  <div class="card full" style="margin-bottom:14px;">
-    <div class="card-header">
-      <div><div class="card-title">Evolução Mensal — Araujo</div><div class="card-sub">Mar/2024–Mar/2026 · Volume e Receita</div></div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setARALineMode('vol',this)">Un.</button>
-          <button class="tgl" onclick="setARALineMode('rec',this)">R$</button>
-        </div>
-        <button class="tgl" id="ara-cmp-btn" onclick="toggleCmp('ara',this)" title="Comparar Vol × R$">⊞</button>
-        <div id="ara-line-legend" style="display:flex;gap:12px;"><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:#D1D5DB;"><span style="width:14px;height:2px;background:#3b82f6;display:inline-block;border-radius:2px;"></span>2024</span><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:#D1D5DB;"><span style="width:14px;height:2px;background:#2dd4bf;display:inline-block;border-radius:2px;"></span>2025</span><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#34d399;"><span style="width:20px;height:3px;background:#34d399;display:inline-block;border-radius:2px;background:repeating-linear-gradient(90deg,#34d399 0px,#34d399 4px,transparent 4px,transparent 8px);"></span>2026</span></div>
-      </div>
-    </div>
-    <div class="line-wrap"><canvas id="ara-line"></canvas></div>
-      <div id="ara-compare-wrap" class="cmp-row" style="display:none;">
-        <div class="cmp-col">
-          <div class="u-kpi-lbl" style="margin-bottom:4px;">📦 VOLUME</div>
-          <div class="line-wrap"><canvas id="ara-cmp-vol"></canvas></div>
-          <div id="ara-cmp-vol-legend" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
-        </div>
-        <div class="cmp-col">
-          <div class="u-kpi-lbl" style="margin-bottom:4px;">💰 RECEITA</div>
-          <div class="line-wrap"><canvas id="ara-cmp-rec"></canvas></div>
-          <div id="ara-cmp-rec-legend" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
-        </div>
-      </div>
-  </div>
-  
-  <div id="acum-slot-araujo" class="acum-slot" style="margin-bottom:0;">
-  <!-- ═══ CARD EVOLUÇÃO ACUMULADA FY25 vs FY26 · ARAUJO ═══ -->
-  <div id="card-acum-araujo" class="card full" style="margin-bottom:16px;">
-    <div class="card-header">
-      <div>
-        <div class="card-title">📈 EVOLUÇÃO ACUMULADA FY25 vs FY26</div>
-        <div class="card-sub" id="acum-sub-araujo">Evolução Mensal FY25 vs FY26 · Araujo</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        
-        <div style="display:flex;gap:14px;align-items:center;">
-          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#60a5fa;"><span style="width:18px;height:2.5px;background:#3b82f6;display:inline-block;border-radius:2px;"></span>FY25</span>
-          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#34d399;"><span style="width:18px;height:2.5px;background:#34d399;display:inline-block;border-radius:2px;"></span>FY26</span>
-          <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:#64748B;"><span style="width:20px;height:2.5px;display:inline-block;border-radius:2px;background:repeating-linear-gradient(90deg,#64748B 0,#64748B 4px,transparent 4px,transparent 8px);"></span>Projetado</span>
-        </div>
-      </div>
-    </div>
-    <div id="acum-kpi-araujo" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0 16px;"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d6b63;text-transform:uppercase;margin-bottom:8px;">💰 Faturamento Mensal (R$)</div>
-        <div style="position:relative;height:240px;"><canvas id="acum-r-araujo"></canvas></div>
-      </div>
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d6b63;text-transform:uppercase;margin-bottom:8px;">📦 Unidades Mensais</div>
-        <div style="position:relative;height:240px;"><canvas id="acum-v-araujo"></canvas></div>
-      </div>
-    </div>
-    <div id="acum-diag-araujo" style="margin-top:14px;padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:3px solid rgba(59,130,246,0.4);"></div>
-  </div>
-  <script>/* desenha o card "Evolução acumulada" de cada cliente assim que o renderizador e o canvas estiverem prontos */
-["saojoao","nissei","clamed","panvel","ddgam","ddgaucha","araujo"].forEach(function(cl){ setTimeout(function(){if(typeof window._acumTryRender==="function") window._acumTryRender(cl,0);else{ var _t=0,_iv=setInterval(function(){if(typeof window._acumTryRender==="function"){clearInterval(_iv);window._acumTryRender(cl,0);}else if(++_t>40)clearInterval(_iv);},100); }},600); });</script>
-</div>
-  <div class="cards-row">
-    <div class="card">
-      <div class="card-header">
-        <div><div class="card-title">Receita por Ano — Araujo</div><div class="card-sub">2024 × 2025 × 2026</div></div>
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setARABarMode('vol',this)">Un.</button>
-          <button class="tgl" onclick="setARABarMode('rec',this)">R$</button>
-        </div>
-      </div>
-      <div style="position:relative;height:260px;"><canvas id="ara-ano-chart"></canvas></div>
-    </div><!-- fecha card Receita por Ano (estava fechando depois do estoque) -->
-  <!-- GESTÃO DE ESTOQUE ARAUJO -->
-  
-
-<div class="card full op-est-old" style="margin-bottom:14px;">
-    <div class="card-header">
-      <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:#34d399;margin-bottom:4px;">GESTÃO DE ESTOQUE · POSIÇÃO NOV/2026</div>
-        <div class="card-title">Estoque por SKU — Araujo</div>
-        <div class="card-sub">Estoque lojas + CD em Nov/26 (fechamento) × venda Nov/26 · cobertura por SKU</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <div style="display:flex;gap:6px;font-size:10px;">
-          <span style="background:rgba(251,113,113,0.15);color:#06b6d4;border:0.5px solid rgba(251,113,113,0.3);border-radius:4px;padding:2px 8px;font-weight:700;">⚠ ATENÇÃO</span>
-          <span style="background:rgba(251,191,36,0.1);color:#fbbf24;border:0.5px solid rgba(251,191,36,0.25);border-radius:4px;padding:2px 8px;font-weight:700;">⚡ CRÍTICO</span>
-          <span style="background:rgba(52,211,153,0.08);color:#34d399;border:0.5px solid rgba(52,211,153,0.2);border-radius:4px;padding:2px 8px;font-weight:700;">✓ OK</span>
-        </div>
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setAraEstoqueView('barras',this)">Barras</button>
-          <button class="tgl" onclick="setEstoqueTend('ara',this)">📈 Ruptura</button>
-        </div>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden;margin-bottom:18px;">
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">ESTOQUE TOTAL</div><div id="ara-kpi-est" style="font-size:22px;font-weight:800;color:#e2e8f0;line-height:1;">—</div><div id="ara-kpi-est-s" style="font-size:10px;color:#94A3B8;margin-top:4px;">—</div></div>
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">SKUs CRÍTICOS</div><div id="ara-kpi-crit" style="font-size:22px;font-weight:800;color:#fbbf24;line-height:1;">—</div><div id="ara-kpi-crit-s" style="font-size:10px;color:#94A3B8;margin-top:4px;">—</div></div>
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">VENDA MAI/2026</div><div id="ara-kpi-vnd" style="font-size:22px;font-weight:800;color:#34d399;line-height:1;">—</div><div style="font-size:10px;color:#94A3B8;margin-top:4px;">referência da cobertura</div></div>
-      <div id="ara-kpi-dias" style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">DIAS DE ESTOQUE</div><div style="font-size: 22px; font-weight: 800; color: rgb(52, 211, 153); line-height: 1;">252 dias</div><div style="font-size:10px;color:#94A3B8;margin-top:4px;">Cobertura média (dias)</div></div>
-    </div>
-    <div id="ara-estoque-barras" style="display:block;"><div id="ara-estoque-bars" class="bar-list"></div></div>
-    <div id="ara-estoque-linha" style="display:none;">
-      <div style="position:relative;width:100%;height:280px;"><canvas id="ara-estoque-chart"></canvas></div>
-    </div>
-  
-    <div id="ara-estoque-tend" style="display:none;">
-      <div style="font-size:10px;color:#94A3B8;margin-bottom:8px;padding:6px 0;">
-        📈 <strong style="color:#fbbf24;">Projeção de Ruptura</strong> — Estoque atual projetado vs vendas previstas (sazonalidade de inverno)
-      </div>
-      <div style="position:relative;width:100%;height:300px;"><canvas id="ara-tend-chart"></canvas></div>
-      <div id="ara-tend-insight"></div>
-    </div></div>
-    
-<!-- ONE PAGE · SELL OUT POR MARCA · araujo -->
-<div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
-  <div class="card-header" style="align-items:flex-start;">
-    <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#1D6FA8;margin-bottom:4px;">ONE PAGE · SELL OUT POR MARCA E SKU</div>
-      <div class="card-title" id="op-araujo-btitle">Sell-out por Marca</div>
-      <div class="card-sub"><span id="op-araujo-cli">Araujo</span> · YTD e mês de referência vs ano anterior · fonte: planilha de sell out clientes</div>
-    </div>
-    <div id="op-araujo-tabs" class="tgl-group" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;"></div>
-  </div>
-  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;padding:4px 0;">
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c1"></canvas></div>
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c2"></canvas></div>
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c3"></canvas></div>
-  </div>
-  <div id="op-araujo-read" style="margin-top:12px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;color:#334155;"></div>
-</div>
-<!-- ONE PAGE · ESTOQUE E DOH · araujo -->
-<div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
-  <div class="card-header">
-    <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#06b6d4;margin-bottom:4px;">ONE PAGE · ESTOQUE, DOH E RUPTURA</div>
-      <div class="card-title">DOH e Ruptura — Araujo</div>
-      <div class="card-sub">Estoque por SKU (unidades) · DOH = estoque ÷ venda média diária do mês de referência · ruptura = estoque zero com venda nos últimos 3 meses</div>
-    </div>
-  </div>
-  <div id="op-araujo-ekpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;"></div>
-  <div style="padding:4px 0;"><div style="position:relative;height:300px;"><canvas id="op-araujo-ec"></canvas></div></div>
-  <div id="op-araujo-eread" style="margin-top:12px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;color:#334155;"></div>
-  <details style="margin-top:10px;"><summary style="cursor:pointer;font-size:11px;font-weight:700;color:#1D6FA8;">Ver todos os SKUs (estoque, venda, DOH e status)</summary>
-    <div id="op-araujo-etab" style="margin-top:8px;max-height:360px;overflow:auto;"></div></details>
-</div>
-<div data-op-old="1" style="display:none" class="card">
-      <div class="card-header">
-        <div><div class="card-title">Top Produtos</div><div class="card-sub">Acumulado Set/25–Fev/26</div></div>
-      </div>
-      <div class="donut-wrap"><div class="donut-svg-wrap"><svg id="ara-donut" width="200" height="200" viewBox="0 0 200 200" style="display:block;"><path d="M100,9 A91,91,0,0,1,190.4823764051068,109.69224226299418 L158.66439788902528,106.28398124743579 A59,59,0,0,0,100,41 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M100,12 A88,88,0,0,1,187.49944091922416,109.37271779278558 L161.64733337490793,106.60350571764438 A62,62,0,0,0,100,38 Z" fill="#3b82f6" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M190.2118213179951,111.95103738133753 A91,91,0,0,1,96.38006336600986,190.9279718170701 L97.65300811642398,158.95330040886964 A59,59,0,0,0,158.4889830523265,107.74847478570234 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M187.23780523058866,111.55704713799672 A88,88,0,0,1,96.4994019363612,187.9303463725513 L97.53366954607266,161.9509258533884 A62,62,0,0,0,161.46299913973291,108.14246502904315 Z" fill="#60a5fa" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M94.10823202605788,190.80906931656787 A91,91,0,0,1,12.503942452222617,125.00879672427342 L43.271786864627856,116.21449457947398 A59,59,0,0,0,96.18006252238918,158.87620977667586 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M94.30246613508893,187.815363734703 A88,88,0,0,1,15.388427865885618,124.18433089819848 L40.38730145096486,117.03896040554892 A62,62,0,0,0,95.98582841335812,161.86991535854077 Z" fill="#818cf8" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M14.810322310670074,122.06170472080709 A88,88,0,0,1,34.633984007545905,41.082396915062496 L53.94667055077098,58.489870553794034 A62,62,0,0,0,39.97999980979028,115.54347378056862 Z" fill="#2dd4bf" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M36.12719647432578,39.466827525970366 A88,88,0,0,1,65.80054027028228,18.9173449238654 L75.90492609951706,42.873583923632445 A62,62,0,0,0,54.99870660691135,57.351628484206394 Z" fill="#34d399" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M67.8380822755818,18.0877844989665 A88,88,0,0,1,97.80022915950526,12.027498567738164 L98.4501614532878,38.01937399090644 A62,62,0,0,0,77.34046705779627,42.28912089699912 Z" fill="#2dd4bf" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path></svg><div class="donut-center"><div class="donut-center-val" id="ara-donut-cv">395.184</div><div class="donut-center-sub" id="ara-donut-cs">total</div></div><div class="donut-tip" id="ara-donut-tip"><div class="donut-tip-name" id="ara-donut-tn"></div><div class="donut-tip-row">Vol: <span class="donut-tip-val" id="ara-donut-tv"></span></div><div class="donut-tip-row">Rec: <span class="donut-tip-val" id="ara-donut-tr"></span></div><div class="donut-tip-row">Share: <span class="donut-tip-val" id="ara-donut-ts"></span></div></div></div><div class="donut-legend-new" id="ara-donut-legend"><div class="dl-item2"><div class="dl-color" style="background:#3b82f6"></div><div class="dl-right"><div class="dl-name">OFF Locao 200ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">107.080 un</span><span class="dl-pct" style="color:#3b82f6">27.1%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(59, 130, 246); width: 27.1%;" id="dlb-rio-donut-0"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#60a5fa"></div><div class="dl-right"><div class="dl-name">OFF Spray 170ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">94.587 un</span><span class="dl-pct" style="color:#60a5fa">23.9%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(96, 165, 250); width: 23.9%;" id="dlb-rio-donut-1"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#818cf8"></div><div class="dl-right"><div class="dl-name">OFF Kids 200ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">78.783 un</span><span class="dl-pct" style="color:#818cf8">19.9%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(129, 140, 248); width: 19.9%;" id="dlb-rio-donut-2"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#2dd4bf"></div><div class="dl-right"><div class="dl-name">OFF Baby 117G</div><div class="dl-detail"><span class="dl-vol">63.648 un</span><span class="dl-pct" style="color:#2dd4bf">16.1%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(45, 212, 191); width: 16.1%;" id="dlb-rio-donut-3"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#34d399"></div><div class="dl-right"><div class="dl-name">EXPOSIS Extreme Spray</div><div class="dl-detail"><span class="dl-vol">27.554 un</span><span class="dl-pct" style="color:#34d399">7.0%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(52, 211, 153); width: 7%;" id="dlb-rio-donut-4"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#2dd4bf"></div><div class="dl-right"><div class="dl-name">RAID Elet Apar+Refil</div><div class="dl-detail"><span class="dl-vol">23.532 un</span><span class="dl-pct" style="color:#2dd4bf">6.0%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(45, 212, 191); width: 6%;" id="dlb-rio-donut-5"></div></div></div></div></div></div>
-    </div>
-  </div>
-  <div data-op-old="1" style="display:none" class="card full">
-    <div class="card-header"><div><div class="card-title">Ranking Produtos</div><div class="card-sub">Por receita acumulada</div></div></div>
-    <div id="ara-rank-bars" class="bar-list"><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#3b82f622;color:#3b82f6;">🥇</span><span class="bar-name">OFF Locao 200ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#3b82f6">107.080 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 100%; background: rgb(59, 130, 246); box-shadow: rgba(59, 130, 246, 0.333) 0px 0px 6px;" data-pct="100"></div></div></div><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#60a5fa22;color:#60a5fa;">🥈</span><span class="bar-name">OFF Spray 170ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#60a5fa">94.587 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 88%; background: rgb(96, 165, 250); box-shadow: rgba(96, 165, 250, 0.333) 0px 0px 6px;" data-pct="88"></div></div></div><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#818cf822;color:#818cf8;">🥉</span><span class="bar-name">OFF Kids 200ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#818cf8">78.783 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 74%; background: rgb(129, 140, 248); box-shadow: rgba(129, 140, 248, 0.333) 0px 0px 6px;" data-pct="74"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#2dd4bf22;color:#2dd4bf;">4</span><span class="bar-name">OFF Baby 117G</span><span class="bar-val" style="color:#2dd4bf">63.648 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 59%; background: rgb(45, 212, 191); box-shadow: rgba(45, 212, 191, 0.333) 0px 0px 6px;" data-pct="59"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#34d39922;color:#34d399;">5</span><span class="bar-name">EXPOSIS Extreme Spray</span><span class="bar-val" style="color:#34d399">27.554 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 26%; background: rgb(52, 211, 153); box-shadow: rgba(52, 211, 153, 0.333) 0px 0px 6px;" data-pct="26"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#2dd4bf22;color:#2dd4bf;">6</span><span class="bar-name">RAID Elet Apar+Refil</span><span class="bar-val" style="color:#2dd4bf">23.532 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 22%; background: rgb(45, 212, 191); box-shadow: rgba(45, 212, 191, 0.333) 0px 0px 6px;" data-pct="22"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#fb923c22;color:#fb923c;">7</span><span class="bar-name">OFF Active Longa Dur.</span><span class="bar-val" style="color:#fb923c">17.276 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%; background: rgb(251, 146, 60); box-shadow: rgba(251, 146, 60, 0.333) 0px 0px 6px;" data-pct="16"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#f472b622;color:#f472b6;">8</span><span class="bar-name">EXPOSIS Extreme Gel</span><span class="bar-val" style="color:#f472b6">16.734 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%; background: rgb(244, 114, 182); box-shadow: rgba(244, 114, 182, 0.333) 0px 0px 6px;" data-pct="16"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#facc1522;color:#facc15;">9</span><span class="bar-name">EXPOSIS Infantil Spray</span><span class="bar-val" style="color:#facc15">13.094 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 12%; background: rgb(250, 204, 21); box-shadow: rgba(250, 204, 21, 0.333) 0px 0px 6px;" data-pct="12"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#818cf822;color:#818cf8;">10</span><span class="bar-name">EXPOSIS Icaridina Spray</span><span class="bar-val" style="color:#818cf8">3.800 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 4%; background: rgb(129, 140, 248); box-shadow: rgba(129, 140, 248, 0.333) 0px 0px 6px;" data-pct="4"></div></div></div></div>
-  </div>
-  <div class="dash-footer"><p>Fonte: Ellevti (Power BI Gama, 27/11/2026): venda e meta por mês, produto × mês 2024–2026, estoque 27/11 15:37</p><p>Novembro 2026</p></div>
-</div>
-<!-- ═══════════ INDIANA ═══════════ -->
-</div>
-<!-- Conteúdo Indiana -->
-<div id="sellout-content-indiana" class="sellout-client-content" style="display:none;">
-<div id="panel-indiana-inner">
-  <div class="kpi-grid" id="ind-kpis"><div class="kpi-cell" style="--accent:#3b82f6;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg59130246_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,22.8 8.4,2.0 16.9,16.8 25.3,27.1 33.8,28.0 42.2,27.5 50.7,15.2 59.1,14.9 67.6,21.8 76.0,21.7 76,30" fill="url(#sg59130246_13)" opacity="0.7"></polygon><polyline points="0.0,22.8 8.4,2.0 16.9,16.8 25.3,27.1 33.8,28.0 42.2,27.5 50.7,15.2 59.1,14.9 67.6,21.8 76.0,21.7" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="21.7" r="2.5" fill="#3b82f6" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2024</div><div class="kpi-val animating" data-val="92.290" data-prefix="" data-suffix="">80.731</div><div class="kpi-sub">Mar–Dez (parcial)</div></div><div class="kpi-cell" style="--accent:#2dd4bf;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg45212191_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,5.2 6.9,12.5 13.8,14.9 20.7,16.7 27.6,23.2 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.9 62.2,18.1 69.1,7.9 76.0,2.0 76,30" fill="url(#sg45212191_13)" opacity="0.7"></polygon><polyline points="0.0,5.2 6.9,12.5 13.8,14.9 20.7,16.7 27.6,23.2 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.9 62.2,18.1 69.1,7.9 76.0,2.0" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="2.0" r="2.5" fill="#2dd4bf" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2025</div><div class="kpi-val animating" data-val="63.489" data-prefix="" data-suffix="">55.537</div><div class="kpi-sub">Total anual · ▼ 31,2% vs 2024</div><div class="kpi-delta delta-down" style="background:rgba(239,68,68,0.12);color:#ef4444;font-weight:700;">▼ 31,2% vs 2024</div></div><div class="kpi-cell" style="--accent:#34d399;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg52211153_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#34d399" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,16.6 25.3,20.9 50.7,2.0 76.0,28.0 76,30" fill="url(#sg52211153_13)" opacity="0.7"></polygon><polyline points="0.0,16.6 25.3,20.9 50.7,2.0 76.0,28.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="28.0" r="2.5" fill="#34d399" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2026</div><div class="kpi-val animating" data-val="22.480" data-prefix="" data-suffix="">19.664</div><div class="kpi-sub">Jan–Abr parcial</div></div><div class="kpi-cell" style="--accent:#3b82f6;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg59130246_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,23.4 8.4,2.0 16.9,14.9 25.3,27.0 33.8,28.0 42.2,27.2 50.7,16.7 59.1,16.6 67.6,23.2 76.0,23.3 76,30" fill="url(#sg59130246_14)" opacity="0.7"></polygon><polyline points="0.0,23.4 8.4,2.0 16.9,14.9 25.3,27.0 33.8,28.0 42.2,27.2 50.7,16.7 59.1,16.6 67.6,23.2 76.0,23.3" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="23.3" r="2.5" fill="#3b82f6" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2024</div><div class="kpi-val animating" data-val="R$ 3,11M" data-prefix="" data-suffix="">R$ 2,72M</div><div class="kpi-sub">Mar–Dez (parcial)</div></div><div class="kpi-cell" style="--accent:#2dd4bf;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg45212191_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,5.5 6.9,13.1 13.8,15.3 20.7,16.6 27.6,22.8 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.7 62.2,18.5 69.1,9.4 76.0,2.0 76,30" fill="url(#sg45212191_14)" opacity="0.7"></polygon><polyline points="0.0,5.5 6.9,13.1 13.8,15.3 20.7,16.6 27.6,22.8 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.7 62.2,18.5 69.1,9.4 76.0,2.0" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="2.0" r="2.5" fill="#2dd4bf" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2025</div><div class="kpi-val animating" data-val="R$ 1,74M" data-prefix="" data-suffix="">R$ 1,52M</div><div class="kpi-sub">Total anual · ▼ 44,0% vs 2024</div><div class="kpi-delta delta-down" style="background:rgba(239,68,68,0.12);color:#ef4444;font-weight:700;">▼ 44,0% vs 2024</div></div><div class="kpi-cell" style="--accent:#34d399;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg52211153_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#34d399" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,7.5 25.3,13.6 50.7,2.0 76.0,28.0 76,30" fill="url(#sg52211153_14)" opacity="0.7"></polygon><polyline points="0.0,7.5 25.3,13.6 50.7,2.0 76.0,28.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="28.0" r="2.5" fill="#34d399" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2026</div><div class="kpi-val animating" data-val="R$ 487K" data-prefix="" data-suffix="">R$ 426K</div><div class="kpi-sub">Jan–Abr parcial</div></div></div>
-
-  <div class="card full" style="margin-bottom:14px;">
-    <div class="card-header">
-      <div><div class="card-title">Evolução Mensal — Indiana</div><div class="card-sub">Mar/2024–Mar/2026 · Volume e Receita</div></div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setINDLineMode('vol',this)">Un.</button>
-          <button class="tgl" onclick="setINDLineMode('rec',this)">R$</button>
-        </div>
-        <button class="tgl" id="ind-cmp-btn" onclick="toggleCmp('ind',this)" title="Comparar Vol × R$">⊞</button>
-        <div id="ind-line-legend" style="display:flex;gap:12px;"><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:#D1D5DB;"><span style="width:14px;height:2px;background:#3b82f6;display:inline-block;border-radius:2px;"></span>2024</span><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:#D1D5DB;"><span style="width:14px;height:2px;background:#2dd4bf;display:inline-block;border-radius:2px;"></span>2025</span><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#34d399;"><span style="width:20px;height:3px;background:#34d399;display:inline-block;border-radius:2px;background:repeating-linear-gradient(90deg,#34d399 0px,#34d399 4px,transparent 4px,transparent 8px);"></span>2026</span></div>
-      </div>
-    </div>
-    <div class="line-wrap"><canvas id="ind-line"></canvas></div>
-      <div id="ind-compare-wrap" class="cmp-row" style="display:none;">
-        <div class="cmp-col">
-          <div class="u-kpi-lbl" style="margin-bottom:4px;">📦 VOLUME</div>
-          <div class="line-wrap"><canvas id="ind-cmp-vol"></canvas></div>
-          <div id="ind-cmp-vol-legend" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
-        </div>
-        <div class="cmp-col">
-          <div class="u-kpi-lbl" style="margin-bottom:4px;">💰 RECEITA</div>
-          <div class="line-wrap"><canvas id="ind-cmp-rec"></canvas></div>
-          <div id="ind-cmp-rec-legend" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
-        </div>
-      </div>
-  </div>
-  
-  <div id="acum-slot-indiana" class="acum-slot" style="margin-bottom:0;">
-  <!-- ═══ CARD EVOLUÇÃO ACUMULADA FY25 vs FY26 · INDIANA ═══ -->
-  <div id="card-acum-indiana" class="card full" style="margin-bottom:16px;">
-    <div class="card-header">
-      <div>
-        <div class="card-title">📈 EVOLUÇÃO ACUMULADA FY25 vs FY26</div>
-        <div class="card-sub" id="acum-sub-indiana">Evolução Mensal FY25 vs FY26 · Indiana</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        
-        <div style="display:flex;gap:14px;align-items:center;">
-          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#60a5fa;"><span style="width:18px;height:2.5px;background:#3b82f6;display:inline-block;border-radius:2px;"></span>FY25</span>
-          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#34d399;"><span style="width:18px;height:2.5px;background:#34d399;display:inline-block;border-radius:2px;"></span>FY26</span>
-          <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:#64748B;"><span style="width:20px;height:2.5px;display:inline-block;border-radius:2px;background:repeating-linear-gradient(90deg,#64748B 0,#64748B 4px,transparent 4px,transparent 8px);"></span>Projetado</span>
-        </div>
-      </div>
-    </div>
-    <div id="acum-kpi-indiana" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0 16px;"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d6b63;text-transform:uppercase;margin-bottom:8px;">💰 Faturamento Mensal (R$)</div>
-        <div style="position:relative;height:240px;"><canvas id="acum-r-indiana"></canvas></div>
-      </div>
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d6b63;text-transform:uppercase;margin-bottom:8px;">📦 Unidades Mensais</div>
-        <div style="position:relative;height:240px;"><canvas id="acum-v-indiana"></canvas></div>
-      </div>
-    </div>
-    <div id="acum-diag-indiana" style="margin-top:14px;padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:3px solid rgba(59,130,246,0.4);"></div>
-  </div>
-  <script>/* desenha o card "Evolução acumulada" de cada cliente assim que o renderizador e o canvas estiverem prontos */
-["saojoao","nissei","clamed","panvel","ddgam","ddgaucha","indiana"].forEach(function(cl){ setTimeout(function(){if(typeof window._acumTryRender==="function") window._acumTryRender(cl,0);else{ var _t=0,_iv=setInterval(function(){if(typeof window._acumTryRender==="function"){clearInterval(_iv);window._acumTryRender(cl,0);}else if(++_t>40)clearInterval(_iv);},100); }},600); });</script>
-</div>
-  <div class="cards-row">
-    <div class="card">
-      <div class="card-header">
-        <div><div class="card-title">Receita por Ano — Indiana</div><div class="card-sub">2024 × 2025 × 2026</div></div>
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setINDBarMode('vol',this)">Un.</button>
-          <button class="tgl" onclick="setINDBarMode('rec',this)">R$</button>
-        </div>
-      </div>
-      <div style="position:relative;height:260px;"><canvas id="ind-ano-chart"></canvas></div>
-    </div><!-- fecha card Receita por Ano (estava fechando depois do estoque) -->
-  <!-- GESTÃO DE ESTOQUE INDIANA -->
-  
-
-<div class="card full op-est-old" style="margin-bottom:14px;">
-    <div class="card-header">
-      <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:#34d399;margin-bottom:4px;">GESTÃO DE ESTOQUE · SEM ARQUIVO DE ESTOQUE</div>
-        <div class="card-title">Estoque por SKU — Indiana</div>
-        <div class="card-sub">Estoque Jun/2026 vs Venda Jun/2025 · Cobertura real por SKU</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <div style="display:flex;gap:6px;font-size:10px;">
-          <span style="background:rgba(251,113,113,0.15);color:#06b6d4;border:0.5px solid rgba(251,113,113,0.3);border-radius:4px;padding:2px 8px;font-weight:700;">⚠ ATENÇÃO</span>
-          <span style="background:rgba(251,191,36,0.1);color:#fbbf24;border:0.5px solid rgba(251,191,36,0.25);border-radius:4px;padding:2px 8px;font-weight:700;">⚡ CRÍTICO</span>
-          <span style="background:rgba(52,211,153,0.08);color:#34d399;border:0.5px solid rgba(52,211,153,0.2);border-radius:4px;padding:2px 8px;font-weight:700;">✓ OK</span>
-        </div>
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setIndEstoqueView('barras',this)">Barras</button>
-          <button class="tgl" onclick="setEstoqueTend('ind',this)">📈 Ruptura</button>
-        </div>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden;margin-bottom:18px;">
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">ESTOQUE TOTAL</div><div id="ind-kpi-est" style="font-size:22px;font-weight:800;color:#e2e8f0;line-height:1;">—</div><div id="ind-kpi-est-s" style="font-size:10px;color:#94A3B8;margin-top:4px;">—</div></div>
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">SKUs CRÍTICOS</div><div id="ind-kpi-crit" style="font-size:22px;font-weight:800;color:#fbbf24;line-height:1;">—</div><div id="ind-kpi-crit-s" style="font-size:10px;color:#94A3B8;margin-top:4px;">—</div></div>
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">VENDA OUT/2026</div><div id="ind-kpi-vnd" style="font-size:22px;font-weight:800;color:#34d399;line-height:1;">—</div><div style="font-size:10px;color:#94A3B8;margin-top:4px;">referência da cobertura</div></div>
-      <div id="ind-kpi-dias" style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">DIAS DE ESTOQUE</div><div style="font-size: 22px; font-weight: 800; color: rgb(52, 211, 153); line-height: 1;">252 dias</div><div style="font-size:10px;color:#94A3B8;margin-top:4px;">Cobertura média (dias)</div></div>
-    </div>
-    <div id="ind-estoque-barras" style="display:block;"><div id="ind-estoque-bars" class="bar-list"></div></div>
-    <div id="ind-estoque-linha" style="display:none;">
-      <div style="position:relative;width:100%;height:280px;"><canvas id="ind-estoque-chart"></canvas></div>
-    </div>
-  
-    <div id="ind-estoque-tend" style="display:none;">
-      <div style="font-size:10px;color:#94A3B8;margin-bottom:8px;padding:6px 0;">
-        📈 <strong style="color:#fbbf24;">Projeção de Ruptura</strong> — Estoque atual projetado vs vendas previstas (sazonalidade de inverno)
-      </div>
-      <div style="position:relative;width:100%;height:300px;"><canvas id="ind-tend-chart"></canvas></div>
-      <div id="ind-tend-insight"></div>
-    </div></div>
-    
-<!-- ONE PAGE · SELL OUT POR MARCA · indiana -->
-<div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
-  <div class="card-header" style="align-items:flex-start;">
-    <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#1D6FA8;margin-bottom:4px;">ONE PAGE · SELL OUT POR MARCA E SKU</div>
-      <div class="card-title" id="op-indiana-btitle">Sell-out por Marca</div>
-      <div class="card-sub"><span id="op-indiana-cli">Indiana</span> · YTD e mês de referência vs ano anterior · fonte: planilha de sell out clientes</div>
-    </div>
-    <div id="op-indiana-tabs" class="tgl-group" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;"></div>
-  </div>
-  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;padding:4px 0;">
-    <div style="position:relative;height:260px;"><canvas id="op-indiana-c1"></canvas></div>
-    <div style="position:relative;height:260px;"><canvas id="op-indiana-c2"></canvas></div>
-    <div style="position:relative;height:260px;"><canvas id="op-indiana-c3"></canvas></div>
-  </div>
-  <div id="op-indiana-read" style="margin-top:12px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;color:#334155;"></div>
-</div>
-<!-- ONE PAGE · ESTOQUE E DOH · indiana -->
-<div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
-  <div class="card-header">
-    <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#06b6d4;margin-bottom:4px;">ONE PAGE · ESTOQUE, DOH E RUPTURA</div>
-      <div class="card-title">DOH e Ruptura — Indiana</div>
-      <div class="card-sub">Estoque por SKU (unidades) · DOH = estoque ÷ venda média diária do mês de referência · ruptura = estoque zero com venda nos últimos 3 meses</div>
-    </div>
-  </div>
-  <div id="op-indiana-ekpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;"></div>
-  <div style="padding:4px 0;"><div style="position:relative;height:300px;"><canvas id="op-indiana-ec"></canvas></div></div>
-  <div id="op-indiana-eread" style="margin-top:12px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;color:#334155;"></div>
-  <details style="margin-top:10px;"><summary style="cursor:pointer;font-size:11px;font-weight:700;color:#1D6FA8;">Ver todos os SKUs (estoque, venda, DOH e status)</summary>
-    <div id="op-indiana-etab" style="margin-top:8px;max-height:360px;overflow:auto;"></div></details>
-</div>
-<div data-op-old="1" style="display:none" class="card">
-      <div class="card-header">
-        <div><div class="card-title">Top Produtos</div><div class="card-sub">Acumulado Set/25–Fev/26</div></div>
-      </div>
-      <div class="donut-wrap"><div class="donut-svg-wrap"><svg id="ind-donut" width="200" height="200" viewBox="0 0 200 200" style="display:block;"><path d="M100,9 A91,91,0,0,1,190.4823764051068,109.69224226299418 L158.66439788902528,106.28398124743579 A59,59,0,0,0,100,41 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M100,12 A88,88,0,0,1,187.49944091922416,109.37271779278558 L161.64733337490793,106.60350571764438 A62,62,0,0,0,100,38 Z" fill="#3b82f6" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M190.2118213179951,111.95103738133753 A91,91,0,0,1,96.38006336600986,190.9279718170701 L97.65300811642398,158.95330040886964 A59,59,0,0,0,158.4889830523265,107.74847478570234 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M187.23780523058866,111.55704713799672 A88,88,0,0,1,96.4994019363612,187.9303463725513 L97.53366954607266,161.9509258533884 A62,62,0,0,0,161.46299913973291,108.14246502904315 Z" fill="#60a5fa" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M94.10823202605788,190.80906931656787 A91,91,0,0,1,12.503942452222617,125.00879672427342 L43.271786864627856,116.21449457947398 A59,59,0,0,0,96.18006252238918,158.87620977667586 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M94.30246613508893,187.815363734703 A88,88,0,0,1,15.388427865885618,124.18433089819848 L40.38730145096486,117.03896040554892 A62,62,0,0,0,95.98582841335812,161.86991535854077 Z" fill="#818cf8" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M14.810322310670074,122.06170472080709 A88,88,0,0,1,34.633984007545905,41.082396915062496 L53.94667055077098,58.489870553794034 A62,62,0,0,0,39.97999980979028,115.54347378056862 Z" fill="#2dd4bf" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M36.12719647432578,39.466827525970366 A88,88,0,0,1,65.80054027028228,18.9173449238654 L75.90492609951706,42.873583923632445 A62,62,0,0,0,54.99870660691135,57.351628484206394 Z" fill="#34d399" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M67.8380822755818,18.0877844989665 A88,88,0,0,1,97.80022915950526,12.027498567738164 L98.4501614532878,38.01937399090644 A62,62,0,0,0,77.34046705779627,42.28912089699912 Z" fill="#2dd4bf" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path></svg><div class="donut-center"><div class="donut-center-val" id="ind-donut-cv">395.184</div><div class="donut-center-sub" id="ind-donut-cs">total</div></div><div class="donut-tip" id="ind-donut-tip"><div class="donut-tip-name" id="ind-donut-tn"></div><div class="donut-tip-row">Vol: <span class="donut-tip-val" id="ind-donut-tv"></span></div><div class="donut-tip-row">Rec: <span class="donut-tip-val" id="ind-donut-tr"></span></div><div class="donut-tip-row">Share: <span class="donut-tip-val" id="ind-donut-ts"></span></div></div></div><div class="donut-legend-new" id="ind-donut-legend"><div class="dl-item2"><div class="dl-color" style="background:#3b82f6"></div><div class="dl-right"><div class="dl-name">OFF Locao 200ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">107.080 un</span><span class="dl-pct" style="color:#3b82f6">27.1%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(59, 130, 246); width: 27.1%;" id="dlb-rio-donut-0"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#60a5fa"></div><div class="dl-right"><div class="dl-name">OFF Spray 170ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">94.587 un</span><span class="dl-pct" style="color:#60a5fa">23.9%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(96, 165, 250); width: 23.9%;" id="dlb-rio-donut-1"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#818cf8"></div><div class="dl-right"><div class="dl-name">OFF Kids 200ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">78.783 un</span><span class="dl-pct" style="color:#818cf8">19.9%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(129, 140, 248); width: 19.9%;" id="dlb-rio-donut-2"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#2dd4bf"></div><div class="dl-right"><div class="dl-name">OFF Baby 117G</div><div class="dl-detail"><span class="dl-vol">63.648 un</span><span class="dl-pct" style="color:#2dd4bf">16.1%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(45, 212, 191); width: 16.1%;" id="dlb-rio-donut-3"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#34d399"></div><div class="dl-right"><div class="dl-name">EXPOSIS Extreme Spray</div><div class="dl-detail"><span class="dl-vol">27.554 un</span><span class="dl-pct" style="color:#34d399">7.0%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(52, 211, 153); width: 7%;" id="dlb-rio-donut-4"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#2dd4bf"></div><div class="dl-right"><div class="dl-name">RAID Elet Apar+Refil</div><div class="dl-detail"><span class="dl-vol">23.532 un</span><span class="dl-pct" style="color:#2dd4bf">6.0%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(45, 212, 191); width: 6%;" id="dlb-rio-donut-5"></div></div></div></div></div></div>
-    </div>
-  </div>
-  <div data-op-old="1" style="display:none" class="card full">
-    <div class="card-header"><div><div class="card-title">Ranking Produtos</div><div class="card-sub">Por receita acumulada</div></div></div>
-    <div id="ind-rank-bars" class="bar-list"><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#3b82f622;color:#3b82f6;">🥇</span><span class="bar-name">OFF Locao 200ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#3b82f6">107.080 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 100%; background: rgb(59, 130, 246); box-shadow: rgba(59, 130, 246, 0.333) 0px 0px 6px;" data-pct="100"></div></div></div><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#60a5fa22;color:#60a5fa;">🥈</span><span class="bar-name">OFF Spray 170ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#60a5fa">94.587 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 88%; background: rgb(96, 165, 250); box-shadow: rgba(96, 165, 250, 0.333) 0px 0px 6px;" data-pct="88"></div></div></div><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#818cf822;color:#818cf8;">🥉</span><span class="bar-name">OFF Kids 200ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#818cf8">78.783 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 74%; background: rgb(129, 140, 248); box-shadow: rgba(129, 140, 248, 0.333) 0px 0px 6px;" data-pct="74"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#2dd4bf22;color:#2dd4bf;">4</span><span class="bar-name">OFF Baby 117G</span><span class="bar-val" style="color:#2dd4bf">63.648 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 59%; background: rgb(45, 212, 191); box-shadow: rgba(45, 212, 191, 0.333) 0px 0px 6px;" data-pct="59"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#34d39922;color:#34d399;">5</span><span class="bar-name">EXPOSIS Extreme Spray</span><span class="bar-val" style="color:#34d399">27.554 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 26%; background: rgb(52, 211, 153); box-shadow: rgba(52, 211, 153, 0.333) 0px 0px 6px;" data-pct="26"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#2dd4bf22;color:#2dd4bf;">6</span><span class="bar-name">RAID Elet Apar+Refil</span><span class="bar-val" style="color:#2dd4bf">23.532 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 22%; background: rgb(45, 212, 191); box-shadow: rgba(45, 212, 191, 0.333) 0px 0px 6px;" data-pct="22"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#fb923c22;color:#fb923c;">7</span><span class="bar-name">OFF Active Longa Dur.</span><span class="bar-val" style="color:#fb923c">17.276 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%; background: rgb(251, 146, 60); box-shadow: rgba(251, 146, 60, 0.333) 0px 0px 6px;" data-pct="16"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#f472b622;color:#f472b6;">8</span><span class="bar-name">EXPOSIS Extreme Gel</span><span class="bar-val" style="color:#f472b6">16.734 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%; background: rgb(244, 114, 182); box-shadow: rgba(244, 114, 182, 0.333) 0px 0px 6px;" data-pct="16"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#facc1522;color:#facc15;">9</span><span class="bar-name">EXPOSIS Infantil Spray</span><span class="bar-val" style="color:#facc15">13.094 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 12%; background: rgb(250, 204, 21); box-shadow: rgba(250, 204, 21, 0.333) 0px 0px 6px;" data-pct="12"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#818cf822;color:#818cf8;">10</span><span class="bar-name">EXPOSIS Icaridina Spray</span><span class="bar-val" style="color:#818cf8">3.800 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 4%; background: rgb(129, 140, 248); box-shadow: rgba(129, 140, 248, 0.333) 0px 0px 6px;" data-pct="4"></div></div></div></div>
-  </div>
-  <div class="dash-footer"><p>Fonte: Ellevti (Power BI Gama, 27/11/2026): venda e meta por mês, produto × mês 2024–2026, estoque 27/11 15:37</p><p>Novembro 2026</p></div>
-</div>
-<!-- ═══════════ ARAUJO ═══════════ -->
-</div>
-<!-- Conteúdo Araujo -->
-<div id="sellout-content-araujo" class="sellout-client-content" style="display:none;">
-<div id="panel-araujo-inner">
-  <div class="kpi-grid" id="ara-kpis"><div class="kpi-cell" style="--accent:#3b82f6;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg59130246_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,22.8 8.4,2.0 16.9,16.8 25.3,27.1 33.8,28.0 42.2,27.5 50.7,15.2 59.1,14.9 67.6,21.8 76.0,21.7 76,30" fill="url(#sg59130246_13)" opacity="0.7"></polygon><polyline points="0.0,22.8 8.4,2.0 16.9,16.8 25.3,27.1 33.8,28.0 42.2,27.5 50.7,15.2 59.1,14.9 67.6,21.8 76.0,21.7" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="21.7" r="2.5" fill="#3b82f6" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2024</div><div class="kpi-val animating" data-val="92.290" data-prefix="" data-suffix="">80.731</div><div class="kpi-sub">Mar–Dez (parcial)</div></div><div class="kpi-cell" style="--accent:#2dd4bf;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg45212191_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,5.2 6.9,12.5 13.8,14.9 20.7,16.7 27.6,23.2 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.9 62.2,18.1 69.1,7.9 76.0,2.0 76,30" fill="url(#sg45212191_13)" opacity="0.7"></polygon><polyline points="0.0,5.2 6.9,12.5 13.8,14.9 20.7,16.7 27.6,23.2 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.9 62.2,18.1 69.1,7.9 76.0,2.0" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="2.0" r="2.5" fill="#2dd4bf" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2025</div><div class="kpi-val animating" data-val="63.489" data-prefix="" data-suffix="">55.537</div><div class="kpi-sub">Total anual · ▼ 31,2% vs 2024</div><div class="kpi-delta delta-down" style="background:rgba(239,68,68,0.12);color:#ef4444;font-weight:700;">▼ 31,2% vs 2024</div></div><div class="kpi-cell" style="--accent:#34d399;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg52211153_13" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#34d399" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,16.6 25.3,20.9 50.7,2.0 76.0,28.0 76,30" fill="url(#sg52211153_13)" opacity="0.7"></polygon><polyline points="0.0,16.6 25.3,20.9 50.7,2.0 76.0,28.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="28.0" r="2.5" fill="#34d399" opacity="1"></circle></svg></div><div class="kpi-tag">Volume 2026</div><div class="kpi-val animating" data-val="22.480" data-prefix="" data-suffix="">19.664</div><div class="kpi-sub">Jan–Abr parcial</div></div><div class="kpi-cell" style="--accent:#3b82f6;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg59130246_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,23.4 8.4,2.0 16.9,14.9 25.3,27.0 33.8,28.0 42.2,27.2 50.7,16.7 59.1,16.6 67.6,23.2 76.0,23.3 76,30" fill="url(#sg59130246_14)" opacity="0.7"></polygon><polyline points="0.0,23.4 8.4,2.0 16.9,14.9 25.3,27.0 33.8,28.0 42.2,27.2 50.7,16.7 59.1,16.6 67.6,23.2 76.0,23.3" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="23.3" r="2.5" fill="#3b82f6" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2024</div><div class="kpi-val animating" data-val="R$ 3,11M" data-prefix="" data-suffix="">R$ 2,72M</div><div class="kpi-sub">Mar–Dez (parcial)</div></div><div class="kpi-cell" style="--accent:#2dd4bf;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg45212191_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,5.5 6.9,13.1 13.8,15.3 20.7,16.6 27.6,22.8 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.7 62.2,18.5 69.1,9.4 76.0,2.0 76,30" fill="url(#sg45212191_14)" opacity="0.7"></polygon><polyline points="0.0,5.5 6.9,13.1 13.8,15.3 20.7,16.6 27.6,22.8 34.5,27.1 41.5,28.0 48.4,27.9 55.3,18.7 62.2,18.5 69.1,9.4 76.0,2.0" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="2.0" r="2.5" fill="#2dd4bf" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2025</div><div class="kpi-val animating" data-val="R$ 1,74M" data-prefix="" data-suffix="">R$ 1,52M</div><div class="kpi-sub">Total anual · ▼ 44,0% vs 2024</div><div class="kpi-delta delta-down" style="background:rgba(239,68,68,0.12);color:#ef4444;font-weight:700;">▼ 44,0% vs 2024</div></div><div class="kpi-cell" style="--accent:#34d399;position:relative;"><div style="position:absolute;bottom:8px;right:10px;opacity:0.6;pointer-events:none;"><svg width="76" height="30" viewBox="0 0 76 30" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sg52211153_14" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity="0.35"></stop><stop offset="100%" stop-color="#34d399" stop-opacity="0.0"></stop></linearGradient></defs><polygon points="0,30 0.0,7.5 25.3,13.6 50.7,2.0 76.0,28.0 76,30" fill="url(#sg52211153_14)" opacity="0.7"></polygon><polyline points="0.0,7.5 25.3,13.6 50.7,2.0 76.0,28.0" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"></polyline><circle cx="76" cy="28.0" r="2.5" fill="#34d399" opacity="1"></circle></svg></div><div class="kpi-tag">Receita 2026</div><div class="kpi-val animating" data-val="R$ 487K" data-prefix="" data-suffix="">R$ 426K</div><div class="kpi-sub">Jan–Abr parcial</div></div></div>
-
-  <div class="card full" style="margin-bottom:14px;">
-    <div class="card-header">
-      <div><div class="card-title">Evolução Mensal — Araujo</div><div class="card-sub">Mar/2024–Mar/2026 · Volume e Receita</div></div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setARALineMode('vol',this)">Un.</button>
-          <button class="tgl" onclick="setARALineMode('rec',this)">R$</button>
-        </div>
-        <button class="tgl" id="ara-cmp-btn" onclick="toggleCmp('ara',this)" title="Comparar Vol × R$">⊞</button>
-        <div id="ara-line-legend" style="display:flex;gap:12px;"><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:#D1D5DB;"><span style="width:14px;height:2px;background:#3b82f6;display:inline-block;border-radius:2px;"></span>2024</span><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:500;color:#D1D5DB;"><span style="width:14px;height:2px;background:#2dd4bf;display:inline-block;border-radius:2px;"></span>2025</span><span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#34d399;"><span style="width:20px;height:3px;background:#34d399;display:inline-block;border-radius:2px;background:repeating-linear-gradient(90deg,#34d399 0px,#34d399 4px,transparent 4px,transparent 8px);"></span>2026</span></div>
-      </div>
-    </div>
-    <div class="line-wrap"><canvas id="ara-line"></canvas></div>
-      <div id="ara-compare-wrap" class="cmp-row" style="display:none;">
-        <div class="cmp-col">
-          <div class="u-kpi-lbl" style="margin-bottom:4px;">📦 VOLUME</div>
-          <div class="line-wrap"><canvas id="ara-cmp-vol"></canvas></div>
-          <div id="ara-cmp-vol-legend" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
-        </div>
-        <div class="cmp-col">
-          <div class="u-kpi-lbl" style="margin-bottom:4px;">💰 RECEITA</div>
-          <div class="line-wrap"><canvas id="ara-cmp-rec"></canvas></div>
-          <div id="ara-cmp-rec-legend" style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;"></div>
-        </div>
-      </div>
-  </div>
-  
-  <div id="acum-slot-araujo" class="acum-slot" style="margin-bottom:0;">
-  <!-- ═══ CARD EVOLUÇÃO ACUMULADA FY25 vs FY26 · ARAUJO ═══ -->
-  <div id="card-acum-araujo" class="card full" style="margin-bottom:16px;">
-    <div class="card-header">
-      <div>
-        <div class="card-title">📈 EVOLUÇÃO ACUMULADA FY25 vs FY26</div>
-        <div class="card-sub" id="acum-sub-araujo">Evolução Mensal FY25 vs FY26 · Araujo</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        
-        <div style="display:flex;gap:14px;align-items:center;">
-          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#60a5fa;"><span style="width:18px;height:2.5px;background:#3b82f6;display:inline-block;border-radius:2px;"></span>FY25</span>
-          <span style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#34d399;"><span style="width:18px;height:2.5px;background:#34d399;display:inline-block;border-radius:2px;"></span>FY26</span>
-          <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:#64748B;"><span style="width:20px;height:2.5px;display:inline-block;border-radius:2px;background:repeating-linear-gradient(90deg,#64748B 0,#64748B 4px,transparent 4px,transparent 8px);"></span>Projetado</span>
-        </div>
-      </div>
-    </div>
-    <div id="acum-kpi-araujo" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0 16px;"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d6b63;text-transform:uppercase;margin-bottom:8px;">💰 Faturamento Mensal (R$)</div>
-        <div style="position:relative;height:240px;"><canvas id="acum-r-araujo"></canvas></div>
-      </div>
-      <div>
-        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;color:#3d6b63;text-transform:uppercase;margin-bottom:8px;">📦 Unidades Mensais</div>
-        <div style="position:relative;height:240px;"><canvas id="acum-v-araujo"></canvas></div>
-      </div>
-    </div>
-    <div id="acum-diag-araujo" style="margin-top:14px;padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:8px;border-left:3px solid rgba(59,130,246,0.4);"></div>
-  </div>
-  <script>/* desenha o card "Evolução acumulada" de cada cliente assim que o renderizador e o canvas estiverem prontos */
-["saojoao","nissei","clamed","panvel","ddgam","ddgaucha","araujo"].forEach(function(cl){ setTimeout(function(){if(typeof window._acumTryRender==="function") window._acumTryRender(cl,0);else{ var _t=0,_iv=setInterval(function(){if(typeof window._acumTryRender==="function"){clearInterval(_iv);window._acumTryRender(cl,0);}else if(++_t>40)clearInterval(_iv);},100); }},600); });</script>
-</div>
-  <div class="cards-row">
-    <div class="card">
-      <div class="card-header">
-        <div><div class="card-title">Receita por Ano — Araujo</div><div class="card-sub">2024 × 2025 × 2026</div></div>
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setARABarMode('vol',this)">Un.</button>
-          <button class="tgl" onclick="setARABarMode('rec',this)">R$</button>
-        </div>
-      </div>
-      <div style="position:relative;height:260px;"><canvas id="ara-ano-chart"></canvas></div>
-    </div><!-- fecha card Receita por Ano (estava fechando depois do estoque) -->
-  <!-- GESTÃO DE ESTOQUE ARAUJO -->
-  
-
-<div class="card full op-est-old" style="margin-bottom:14px;">
-    <div class="card-header">
-      <div>
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:#34d399;margin-bottom:4px;">GESTÃO DE ESTOQUE · POSIÇÃO NOV/2026</div>
-        <div class="card-title">Estoque por SKU — Araujo</div>
-        <div class="card-sub">Estoque lojas + CD em Nov/26 (fechamento) × venda Nov/26 · cobertura por SKU</div>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <div style="display:flex;gap:6px;font-size:10px;">
-          <span style="background:rgba(251,113,113,0.15);color:#06b6d4;border:0.5px solid rgba(251,113,113,0.3);border-radius:4px;padding:2px 8px;font-weight:700;">⚠ ATENÇÃO</span>
-          <span style="background:rgba(251,191,36,0.1);color:#fbbf24;border:0.5px solid rgba(251,191,36,0.25);border-radius:4px;padding:2px 8px;font-weight:700;">⚡ CRÍTICO</span>
-          <span style="background:rgba(52,211,153,0.08);color:#34d399;border:0.5px solid rgba(52,211,153,0.2);border-radius:4px;padding:2px 8px;font-weight:700;">✓ OK</span>
-        </div>
-        <div class="toggle-group">
-          <button class="tgl active blue" onclick="setAraEstoqueView('barras',this)">Barras</button>
-          <button class="tgl" onclick="setEstoqueTend('ara',this)">📈 Ruptura</button>
-        </div>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden;margin-bottom:18px;">
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">ESTOQUE TOTAL</div><div id="ara-kpi-est" style="font-size:22px;font-weight:800;color:#e2e8f0;line-height:1;">—</div><div id="ara-kpi-est-s" style="font-size:10px;color:#94A3B8;margin-top:4px;">—</div></div>
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">SKUs CRÍTICOS</div><div id="ara-kpi-crit" style="font-size:22px;font-weight:800;color:#fbbf24;line-height:1;">—</div><div id="ara-kpi-crit-s" style="font-size:10px;color:#94A3B8;margin-top:4px;">—</div></div>
-      <div style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">VENDA MAI/2026</div><div id="ara-kpi-vnd" style="font-size:22px;font-weight:800;color:#34d399;line-height:1;">—</div><div style="font-size:10px;color:#94A3B8;margin-top:4px;">referência da cobertura</div></div>
-      <div id="ara-kpi-dias" style="background:#161B22;padding:14px 16px;"><div class="u-kpi-lbl">DIAS DE ESTOQUE</div><div style="font-size: 22px; font-weight: 800; color: rgb(52, 211, 153); line-height: 1;">252 dias</div><div style="font-size:10px;color:#94A3B8;margin-top:4px;">Cobertura média (dias)</div></div>
-    </div>
-    <div id="ara-estoque-barras" style="display:block;"><div id="ara-estoque-bars" class="bar-list"></div></div>
-    <div id="ara-estoque-linha" style="display:none;">
-      <div style="position:relative;width:100%;height:280px;"><canvas id="ara-estoque-chart"></canvas></div>
-    </div>
-  
-    <div id="ara-estoque-tend" style="display:none;">
-      <div style="font-size:10px;color:#94A3B8;margin-bottom:8px;padding:6px 0;">
-        📈 <strong style="color:#fbbf24;">Projeção de Ruptura</strong> — Estoque atual projetado vs vendas previstas (sazonalidade de inverno)
-      </div>
-      <div style="position:relative;width:100%;height:300px;"><canvas id="ara-tend-chart"></canvas></div>
-      <div id="ara-tend-insight"></div>
-    </div></div>
-    
-<!-- ONE PAGE · SELL OUT POR MARCA · araujo -->
-<div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
-  <div class="card-header" style="align-items:flex-start;">
-    <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#1D6FA8;margin-bottom:4px;">ONE PAGE · SELL OUT POR MARCA E SKU</div>
-      <div class="card-title" id="op-araujo-btitle">Sell-out por Marca</div>
-      <div class="card-sub"><span id="op-araujo-cli">Araujo</span> · YTD e mês de referência vs ano anterior · fonte: planilha de sell out clientes</div>
-    </div>
-    <div id="op-araujo-tabs" class="tgl-group" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;"></div>
-  </div>
-  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;padding:4px 0;">
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c1"></canvas></div>
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c2"></canvas></div>
-    <div style="position:relative;height:260px;"><canvas id="op-araujo-c3"></canvas></div>
-  </div>
-  <div id="op-araujo-read" style="margin-top:12px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;color:#334155;"></div>
-</div>
-<!-- ONE PAGE · ESTOQUE E DOH · araujo -->
-<div class="card full so-op" style="grid-column:1/-1;margin-bottom:14px;">
-  <div class="card-header">
-    <div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.12em;color:#06b6d4;margin-bottom:4px;">ONE PAGE · ESTOQUE, DOH E RUPTURA</div>
-      <div class="card-title">DOH e Ruptura — Araujo</div>
-      <div class="card-sub">Estoque por SKU (unidades) · DOH = estoque ÷ venda média diária do mês de referência · ruptura = estoque zero com venda nos últimos 3 meses</div>
-    </div>
-  </div>
-  <div id="op-araujo-ekpi" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;"></div>
-  <div style="padding:4px 0;"><div style="position:relative;height:300px;"><canvas id="op-araujo-ec"></canvas></div></div>
-  <div id="op-araujo-eread" style="margin-top:12px;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 16px;font-size:12px;line-height:1.7;color:#334155;"></div>
-  <details style="margin-top:10px;"><summary style="cursor:pointer;font-size:11px;font-weight:700;color:#1D6FA8;">Ver todos os SKUs (estoque, venda, DOH e status)</summary>
-    <div id="op-araujo-etab" style="margin-top:8px;max-height:360px;overflow:auto;"></div></details>
-</div>
-<div data-op-old="1" style="display:none" class="card">
-      <div class="card-header">
-        <div><div class="card-title">Top Produtos</div><div class="card-sub">Acumulado Set/25–Fev/26</div></div>
-      </div>
-      <div class="donut-wrap"><div class="donut-svg-wrap"><svg id="ara-donut" width="200" height="200" viewBox="0 0 200 200" style="display:block;"><path d="M100,9 A91,91,0,0,1,190.4823764051068,109.69224226299418 L158.66439788902528,106.28398124743579 A59,59,0,0,0,100,41 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M100,12 A88,88,0,0,1,187.49944091922416,109.37271779278558 L161.64733337490793,106.60350571764438 A62,62,0,0,0,100,38 Z" fill="#3b82f6" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M190.2118213179951,111.95103738133753 A91,91,0,0,1,96.38006336600986,190.9279718170701 L97.65300811642398,158.95330040886964 A59,59,0,0,0,158.4889830523265,107.74847478570234 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M187.23780523058866,111.55704713799672 A88,88,0,0,1,96.4994019363612,187.9303463725513 L97.53366954607266,161.9509258533884 A62,62,0,0,0,161.46299913973291,108.14246502904315 Z" fill="#60a5fa" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M94.10823202605788,190.80906931656787 A91,91,0,0,1,12.503942452222617,125.00879672427342 L43.271786864627856,116.21449457947398 A59,59,0,0,0,96.18006252238918,158.87620977667586 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.4"></path><path d="M94.30246613508893,187.815363734703 A88,88,0,0,1,15.388427865885618,124.18433089819848 L40.38730145096486,117.03896040554892 A62,62,0,0,0,95.98582841335812,161.86991535854077 Z" fill="#818cf8" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M14.810322310670074,122.06170472080709 A88,88,0,0,1,34.633984007545905,41.082396915062496 L53.94667055077098,58.489870553794034 A62,62,0,0,0,39.97999980979028,115.54347378056862 Z" fill="#2dd4bf" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M36.12719647432578,39.466827525970366 A88,88,0,0,1,65.80054027028228,18.9173449238654 L75.90492609951706,42.873583923632445 A62,62,0,0,0,54.99870660691135,57.351628484206394 Z" fill="#34d399" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path><path d="M67.8380822755818,18.0877844989665 A88,88,0,0,1,97.80022915950526,12.027498567738164 L98.4501614532878,38.01937399090644 A62,62,0,0,0,77.34046705779627,42.28912089699912 Z" fill="#2dd4bf" opacity="0.85" style="cursor: pointer; transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; transform-origin: 100px 100px;"></path></svg><div class="donut-center"><div class="donut-center-val" id="ara-donut-cv">395.184</div><div class="donut-center-sub" id="ara-donut-cs">total</div></div><div class="donut-tip" id="ara-donut-tip"><div class="donut-tip-name" id="ara-donut-tn"></div><div class="donut-tip-row">Vol: <span class="donut-tip-val" id="ara-donut-tv"></span></div><div class="donut-tip-row">Rec: <span class="donut-tip-val" id="ara-donut-tr"></span></div><div class="donut-tip-row">Share: <span class="donut-tip-val" id="ara-donut-ts"></span></div></div></div><div class="donut-legend-new" id="ara-donut-legend"><div class="dl-item2"><div class="dl-color" style="background:#3b82f6"></div><div class="dl-right"><div class="dl-name">OFF Locao 200ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">107.080 un</span><span class="dl-pct" style="color:#3b82f6">27.1%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(59, 130, 246); width: 27.1%;" id="dlb-rio-donut-0"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#60a5fa"></div><div class="dl-right"><div class="dl-name">OFF Spray 170ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">94.587 un</span><span class="dl-pct" style="color:#60a5fa">23.9%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(96, 165, 250); width: 23.9%;" id="dlb-rio-donut-1"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#818cf8"></div><div class="dl-right"><div class="dl-name">OFF Kids 200ML<span style="margin-left:4px;font-size:10px;">🏆</span></div><div class="dl-detail"><span class="dl-vol">78.783 un</span><span class="dl-pct" style="color:#818cf8">19.9%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(129, 140, 248); width: 19.9%;" id="dlb-rio-donut-2"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#2dd4bf"></div><div class="dl-right"><div class="dl-name">OFF Baby 117G</div><div class="dl-detail"><span class="dl-vol">63.648 un</span><span class="dl-pct" style="color:#2dd4bf">16.1%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(45, 212, 191); width: 16.1%;" id="dlb-rio-donut-3"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#34d399"></div><div class="dl-right"><div class="dl-name">EXPOSIS Extreme Spray</div><div class="dl-detail"><span class="dl-vol">27.554 un</span><span class="dl-pct" style="color:#34d399">7.0%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(52, 211, 153); width: 7%;" id="dlb-rio-donut-4"></div></div></div></div><div class="dl-item2"><div class="dl-color" style="background:#2dd4bf"></div><div class="dl-right"><div class="dl-name">RAID Elet Apar+Refil</div><div class="dl-detail"><span class="dl-vol">23.532 un</span><span class="dl-pct" style="color:#2dd4bf">6.0%</span></div><div class="dl-bar-wrap"><div class="dl-bar-fill" style="background: rgb(45, 212, 191); width: 6%;" id="dlb-rio-donut-5"></div></div></div></div></div></div>
-    </div>
-  </div>
-  <div data-op-old="1" style="display:none" class="card full">
-    <div class="card-header"><div><div class="card-title">Ranking Produtos</div><div class="card-sub">Por receita acumulada</div></div></div>
-    <div id="ara-rank-bars" class="bar-list"><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#3b82f622;color:#3b82f6;">🥇</span><span class="bar-name">OFF Locao 200ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#3b82f6">107.080 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 100%; background: rgb(59, 130, 246); box-shadow: rgba(59, 130, 246, 0.333) 0px 0px 6px;" data-pct="100"></div></div></div><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#60a5fa22;color:#60a5fa;">🥈</span><span class="bar-name">OFF Spray 170ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#60a5fa">94.587 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 88%; background: rgb(96, 165, 250); box-shadow: rgba(96, 165, 250, 0.333) 0px 0px 6px;" data-pct="88"></div></div></div><div class="bar-item" style="background:rgba(251,191,36,0.04);border-left:2px solid rgba(251,191,36,0.3);"><div class="bar-item-header"><span class="bar-rank" style="background:#818cf822;color:#818cf8;">🥉</span><span class="bar-name">OFF Kids 200ML<span class="intoc-badge" style="margin-left:4px;">🏆</span></span><span class="bar-val" style="color:#818cf8">78.783 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 74%; background: rgb(129, 140, 248); box-shadow: rgba(129, 140, 248, 0.333) 0px 0px 6px;" data-pct="74"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#2dd4bf22;color:#2dd4bf;">4</span><span class="bar-name">OFF Baby 117G</span><span class="bar-val" style="color:#2dd4bf">63.648 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 59%; background: rgb(45, 212, 191); box-shadow: rgba(45, 212, 191, 0.333) 0px 0px 6px;" data-pct="59"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#34d39922;color:#34d399;">5</span><span class="bar-name">EXPOSIS Extreme Spray</span><span class="bar-val" style="color:#34d399">27.554 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 26%; background: rgb(52, 211, 153); box-shadow: rgba(52, 211, 153, 0.333) 0px 0px 6px;" data-pct="26"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#2dd4bf22;color:#2dd4bf;">6</span><span class="bar-name">RAID Elet Apar+Refil</span><span class="bar-val" style="color:#2dd4bf">23.532 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 22%; background: rgb(45, 212, 191); box-shadow: rgba(45, 212, 191, 0.333) 0px 0px 6px;" data-pct="22"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#fb923c22;color:#fb923c;">7</span><span class="bar-name">OFF Active Longa Dur.</span><span class="bar-val" style="color:#fb923c">17.276 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%; background: rgb(251, 146, 60); box-shadow: rgba(251, 146, 60, 0.333) 0px 0px 6px;" data-pct="16"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#f472b622;color:#f472b6;">8</span><span class="bar-name">EXPOSIS Extreme Gel</span><span class="bar-val" style="color:#f472b6">16.734 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 16%; background: rgb(244, 114, 182); box-shadow: rgba(244, 114, 182, 0.333) 0px 0px 6px;" data-pct="16"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#facc1522;color:#facc15;">9</span><span class="bar-name">EXPOSIS Infantil Spray</span><span class="bar-val" style="color:#facc15">13.094 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 12%; background: rgb(250, 204, 21); box-shadow: rgba(250, 204, 21, 0.333) 0px 0px 6px;" data-pct="12"></div></div></div><div class="bar-item"><div class="bar-item-header"><span class="bar-rank" style="background:#818cf822;color:#818cf8;">10</span><span class="bar-name">EXPOSIS Icaridina Spray</span><span class="bar-val" style="color:#818cf8">3.800 un</span></div><div class="bar-track"><div class="bar-fill" style="width: 4%; background: rgb(129, 140, 248); box-shadow: rgba(129, 140, 248, 0.333) 0px 0px 6px;" data-pct="4"></div></div></div></div>
-  </div>
-  <div class="dash-footer"><p>Fonte: Ellevti (Power BI Gama, 27/11/2026): venda e meta por mês, produto × mês 2024–2026, estoque 27/11 15:37</p><p>Novembro 2026</p></div>
-</div>
 </div><!-- fim panel-sellout -->
 
 <script>
@@ -29375,103 +28732,7 @@ const GAM_POSITIV_MES = {
   ],
 };
 
-function renderPositivMensalTable(containerId, d24, d25, d26, highlightYear){
-  var el = document.getElementById(containerId);
-  if(!el) return;
-
-  /* ── Normalização: aceita array de números OU objetos {mes:"YYYY-MM", positivas} ── */
-  function normalizeYear(arr){
-    if(!Array.isArray(arr) || !arr.length) return new Array(12).fill(null);
-    if(typeof arr[0]==='object' && arr[0]!==null && arr[0].mes){
-      var out = new Array(12).fill(null);
-      arr.forEach(function(entry){
-        if(!entry||!entry.mes) return;
-        var parts = String(entry.mes).split('-');
-        var idx = parts.length>=2 ? parseInt(parts[1],10)-1 : -1;
-        if(idx>=0 && idx<12 && entry.positivas!=null) out[idx]=entry.positivas;
-      });
-      return out;
-    }
-    var out2 = new Array(12).fill(null);
-    arr.forEach(function(v,i){ if(i<12) out2[i]=(v!=null&&!isNaN(v))?v:null; });
-    return out2;
-  }
-
-  var r24 = normalizeYear(d24);
-  var r25 = normalizeYear(d25);
-  var r26 = normalizeYear(d26);
-
-  /* ── LAYOUT SEMPRE FIXO: 5 colunas independente do filtro de ano ── */
-  /* Ano selecionado = destaque; outros = levemente dimmed              */
-  var hlNone = !highlightYear || highlightYear==='todos';
-  function tdStyle(yr){
-    if(hlNone) return '';
-    return (highlightYear===yr) ? 'font-weight:700;' : 'opacity:0.45;';
-  }
-  function thStyle(yr, baseColor){
-    var base = 'text-align:right;color:'+baseColor+';';
-    if(hlNone) return base;
-    return base + ((highlightYear===yr)?'font-weight:700;':'opacity:0.45;');
-  }
-
-  var html = '<table class="meta-table"><thead><tr>';
-  html += '<th style="text-align:left;">Mês</th>';
-  html += '<th style="'+thStyle('2024','#3b82f6')+'">2024</th>';
-  html += '<th style="'+thStyle('2025','#2dd4bf')+'">2025</th>';
-  html += '<th style="'+thStyle('2026','#34d399')+'">2026</th>';
-  html += '<th style="text-align:right;color:#94A3B8;">Var% 24×25</th>';
-  html += '<th style="text-align:right;color:#94A3B8;">Var% 25×26</th>';
-  html += '</tr></thead><tbody>';
-
-  MESES.forEach(function(m, i){
-    var v24=r24[i], v25=r25[i], v26=r26[i];
-    var vp2425=(v24!=null&&v25!=null&&v24>0)?((v25-v24)/v24*100):null;
-    var vp2526=(v25!=null&&v26!=null&&v25>0)?((v26-v25)/v25*100):null;
-    var c2425=vp2425===null?'#3d4451':(vp2425>=0?'#34d399':'#ef4444');
-    var c2526=vp2526===null?'#3d4451':(vp2526>=0?'#34d399':'#ef4444');
-    var ic2425=vp2425===null?'':vp2425>=0?'▲':'▼';
-    var ic2526=vp2526===null?'':vp2526>=0?'▲':'▼';
-    html += '<tr>';
-    html += '<td style="color:#D1D5DB;font-weight:600;">'+m+'</td>';
-    /* 2024 */
-    html += '<td style="color:#94A3B8;text-align:right;'+tdStyle('2024')+'">';
-    html += (v24!=null?v24.toLocaleString('pt-BR'):'<span style="color:#2d3348">—</span>')+'</td>';
-    /* 2025 */
-    html += '<td style="color:#D1D5DB;text-align:right;'+tdStyle('2025')+'">';
-    html += (v25!=null?v25.toLocaleString('pt-BR'):'<span style="color:#2d3348">—</span>')+'</td>';
-    /* 2026 */
-    html += '<td style="color:#34d399;text-align:right;'+tdStyle('2026')+'">';
-    html += (v26!=null?('<strong>'+v26.toLocaleString('pt-BR')+'</strong>'):'<span style="color:#2d3348">—</span>')+'</td>';
-    /* Var% 24×25 */
-    html += '<td style="text-align:right;">';
-    html += (vp2425!==null
-      ? '<span style="color:'+c2425+';font-size:10px;font-weight:700;">'+ic2425+' '+Math.abs(vp2425).toFixed(1)+'%</span>'
-      : '<span style="color:#2d3348">—</span>')+'</td>';
-    /* Var% 25×26 */
-    html += '<td style="text-align:right;">';
-    html += (vp2526!==null
-      ? '<span style="color:'+c2526+';font-size:10px;font-weight:700;">'+ic2526+' '+Math.abs(vp2526).toFixed(1)+'%</span>'
-      : '<span style="color:#2d3348">—</span>')+'</td>';
-    html += '</tr>';
-  });
-  /* Linha de totais */
-  var tot24=r24.reduce(function(s,v){return s+(v||0);},0);
-  var tot25=r25.reduce(function(s,v){return s+(v||0);},0);
-  var tot26=r26.filter(Boolean).reduce(function(s,v){return s+v;},0);
-  var tv2425=(tot24>0&&tot25>0)?((tot25-tot24)/tot24*100):null;
-  var tv2526=(tot25>0&&tot26>0)?((tot26-tot25)/tot25*100):null;
-  var tc2425=tv2425===null?'#5a6478':(tv2425>=0?'#34d399':'#ef4444');
-  var tc2526=tv2526===null?'#5a6478':(tv2526>=0?'#34d399':'#ef4444');
-  html += '<tr style="border-top:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.02);">';
-  html += '<td style="font-weight:700;color:#e2e8f0;">TOTAL</td>';
-  html += '<td style="text-align:right;color:#94A3B8;font-weight:600;'+tdStyle('2024')+'">'+tot24.toLocaleString('pt-BR')+'</td>';
-  html += '<td style="text-align:right;color:#D1D5DB;font-weight:600;'+tdStyle('2025')+'">'+tot25.toLocaleString('pt-BR')+'</td>';
-  html += '<td style="text-align:right;color:#34d399;font-weight:800;'+tdStyle('2026')+'">'+tot26.toLocaleString('pt-BR')+'</td>';
-  html += '<td style="text-align:right;">'+(tv2425!==null?'<span style="color:'+tc2425+';font-weight:700;">'+(tv2425>=0?'▲':'▼')+' '+Math.abs(tv2425).toFixed(1)+'%</span>':'—')+'</td>';
-  html += '<td style="text-align:right;">'+(tv2526!==null?'<span style="color:'+tc2526+';font-weight:700;">'+(tv2526>=0?'▲':'▼')+' '+Math.abs(tv2526).toFixed(1)+'%</span>':'—')+'</td>';
-  html += '</tr>';
-  el.innerHTML = html + '</tbody></table>';
-}
+/* [T1 18/12/2026] função renderPositivMensalTable() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 /* ═══════════ POSITIVAÇÃO DD-GAÚCHA ═══════════ */
 const GCH_POSITIV_UF = {
@@ -32576,60 +31837,7 @@ var wsGauchaView = 'uf';
 var wsGauchaCharts = {};
 
 
-function renderWSGaúcha(){
-  var GC='rgba(148,163,184,0.12)', TC='#475569';
-  var CO={backgroundColor:'#0F172A',titleColor:'#FFFFFF',bodyColor:'#E2E8F0',borderColor:'rgba(148,163,184,0.20)',borderWidth:1,padding:10};
-
-  function mk(id, type, data, opts){
-    if(wsGauchaCharts[id]) wsGauchaCharts[id].destroy();
-    var c=document.getElementById(id);
-    if(c) wsGauchaCharts[id]=new Chart(c,{type:type,data:data,options:opts});
-  }
-
-  if(wsGauchaView==='uf'){
-    var ufs = Object.keys(WS_GAUCHA.by_uf);
-    document.getElementById('wsg-t1').textContent = 'ATIVOS vs WHITE SPACE por UF';
-    document.getElementById('wsg-t2').textContent = 'NÃO POSITIVADOS FY25 por UF';
-    document.getElementById('wsg-t3').textContent = 'RECEITA EM RISCO por UF (R$ K)';
-    // Bar1: Ativos vs WS
-    mk('ws-gaucha-bar1','bar',{labels:ufs,datasets:[
-      {label:'Ativos FY26', data:ufs.map(function(u){return WS_GAUCHA.by_uf[u].ativo;}), backgroundColor:'rgba(52,211,153,0.7)', borderColor:'#34d399', borderWidth:1.5, borderRadius:8},
-      {label:'White Space', data:ufs.map(function(u){return WS_GAUCHA.by_uf[u].ws;}),    backgroundColor:'rgba(249,115,22,0.7)', borderColor:'#f97316', borderWidth:1.5, borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-    // Bar2: Não Positivados FY25 + FY24
-    mk('ws-gaucha-bar2','bar',{labels:ufs,datasets:[
-      {label:'Não Positivados FY25', data:ufs.map(function(u){return WS_GAUCHA.by_uf[u].dormido_fy25;}), backgroundColor:'rgba(6,182,212,0.7)', borderColor:'#06b6d4', borderWidth:1.5, borderRadius:8},
-      {label:'Não Positivados FY24', data:ufs.map(function(u){return WS_GAUCHA.by_uf[u].dormido_fy24;}), backgroundColor:'rgba(45,212,191,0.7)', borderColor:'#2dd4bf', borderWidth:1.5, borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-    // Bar3: Rec perdida + FY26
-    mk('ws-gaucha-bar3','bar',{labels:ufs,datasets:[
-      {label:'Rec. Perdida FY25 (R$K)', data:ufs.map(function(u){return WS_GAUCHA.by_uf[u].rec_perdida;}), backgroundColor:'rgba(251,191,36,0.7)', borderColor:'#fbbf24', borderWidth:1.5, borderRadius:8},
-      {label:'Rec. FY26 (R$K)',         data:ufs.map(function(u){return WS_GAUCHA.by_uf[u].rec_fy26;}),    backgroundColor:'rgba(103,232,249,0.5)',  borderColor:'#67e8f9', borderWidth:1.5, borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false,callbacks:{label:function(c){return ' '+c.dataset.label+': R$ '+c.raw+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9},callback:function(v){return 'R$'+v+'K';}}}}});
-
-  } else if(wsGauchaView==='seg'){
-    var segs = Object.keys(WS_GAUCHA.by_seg);
-    document.getElementById('wsg-t1').textContent = 'ATIVOS vs WHITE SPACE por Segmento';
-    document.getElementById('wsg-t2').textContent = 'WHITE SPACE por Segmento';
-    document.getElementById('wsg-t3').textContent = 'RECEITA EM RISCO por Segmento (R$ K)';
-    mk('ws-gaucha-bar1','bar',{labels:segs,datasets:[
-      {label:'Ativos',      data:segs.map(function(s){return WS_GAUCHA.by_seg[s].ativo;}), backgroundColor:'rgba(52,211,153,0.7)', borderColor:'#34d399', borderWidth:1.5, borderRadius:8},
-      {label:'White Space', data:segs.map(function(s){return WS_GAUCHA.by_seg[s].ws;}),   backgroundColor:'rgba(249,115,22,0.7)', borderColor:'#f97316', borderWidth:1.5, borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-    mk('ws-gaucha-bar2','doughnut',{labels:segs,datasets:[{data:segs.map(function(s){return WS_GAUCHA.by_seg[s].ws;}),backgroundColor:['rgba(52,211,153,0.8)','rgba(249,115,22,0.8)'],borderColor:['#34d399','#f97316'],borderWidth:2}]},{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{display:true,position:'bottom',labels:{color:'#334155',font:{size:10},boxWidth:10}},tooltip:{...CO}}});
-    mk('ws-gaucha-bar3','bar',{labels:segs,datasets:[{label:'Rec. Perdida (R$K)',data:segs.map(function(s){return WS_GAUCHA.by_seg[s].rec_perdida;}),backgroundColor:'rgba(251,191,36,0.7)',borderColor:'#fbbf24',borderWidth:1.5,borderRadius:8}]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...CO,callbacks:{label:function(c){return ' R$ '+c.raw+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9},callback:function(v){return 'R$'+v+'K';}}}}});
-
-  } else { // cidade
-    var cidades = WS_GAUCHA.top_cidades;
-    var labels  = cidades.map(function(c){return c.cidade;});
-    document.getElementById('wsg-t1').textContent = 'TOP CIDADES — Não Positivados FY25';
-    document.getElementById('wsg-t2').textContent = 'TOP CIDADES — Receita em Risco (R$ K)';
-    document.getElementById('wsg-t3').textContent = 'RELAÇÃO PDVs vs Receita';
-    mk('ws-gaucha-bar1','bar',{labels:labels,datasets:[{label:'Não Positivados FY25',data:cidades.map(function(c){return c.ws;}),backgroundColor:'rgba(249,115,22,0.7)',borderColor:'#f97316',borderWidth:1.5,borderRadius:8}]},{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...CO,callbacks:{label:function(c){return ' '+c.raw+' Não Positivados';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:9}}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:9}}}}});
-    mk('ws-gaucha-bar2','bar',{labels:labels,datasets:[{label:'Rec. Perdida (R$K)',data:cidades.map(function(c){return c.rec;}),backgroundColor:'rgba(251,191,36,0.7)',borderColor:'#fbbf24',borderWidth:1.5,borderRadius:8}]},{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...CO,callbacks:{label:function(c){return ' R$ '+c.raw+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:9}}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:9}}}}});
-    mk('ws-gaucha-bar3','bubble',{datasets:cidades.map(function(c,i){return{label:c.cidade,data:[{x:c.ws,y:c.rec,r:Math.max(4,Math.sqrt(c.ws))}],backgroundColor:['#f97316','#fbbf24','#34d399','#3b82f6','#2dd4bf','#06b6d4','#67e8f9','#2dd4bf','#e879f9','#facc15'][i%10]+'aa'};})},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...CO,callbacks:{title:function(c){return c[0].dataset.label;},label:function(c){return 'PDVs: '+c.raw.x+' | R$ '+c.raw.y+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:9}},title:{display:true,text:'Não Positivados',color:TC,font:{size:9}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}},title:{display:true,text:'Rec. Perdida (R$K)',color:TC,font:{size:9}}}}});
-  }
-}
+/* [T1 18/12/2026] função renderWSGaúcha() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 /* ═══════════ WHITE SPACE DD-GAM ═══════════ */
 const WS_GAM = {
@@ -32658,52 +31866,7 @@ var wsGAMView = 'uf';
 var wsGAMCharts = {};
 
 
-function renderWSGAM(){
-  var GC='rgba(148,163,184,0.12)', TC='#475569';
-  var CO={backgroundColor:'#0F172A',titleColor:'#FFFFFF',bodyColor:'#E2E8F0',borderColor:'rgba(148,163,184,0.20)',borderWidth:1,padding:10};
-
-  function mk(id,type,data,opts){
-    if(wsGAMCharts[id]) wsGAMCharts[id].destroy();
-    var c=document.getElementById(id);
-    if(c) wsGAMCharts[id]=new Chart(c,{type:type,data:data,options:opts});
-  }
-
-  if(wsGAMView==='uf'){
-    var ufs = Object.keys(WS_GAM.by_uf);
-    document.getElementById('wsg-gam-t1').textContent='ATIVOS vs WHITE SPACE por UF';
-    document.getElementById('wsg-gam-t2').textContent='NÃO POSITIVADOS FY25 por UF';
-    document.getElementById('wsg-gam-t3').textContent='RECEITA EM RISCO por UF (R$ K)';
-
-    mk('ws-gam-bar1','bar',{labels:ufs,datasets:[
-      {label:'Ativos FY26',  data:ufs.map(function(u){return WS_GAM.by_uf[u].ativo;}),         backgroundColor:'rgba(52,211,153,0.7)',  borderColor:'#34d399',borderWidth:1.5,borderRadius:8},
-      {label:'White Space',  data:ufs.map(function(u){return WS_GAM.by_uf[u].dormido_2025+WS_GAM.by_uf[u].dormido_2024;}), backgroundColor:'rgba(249,115,22,0.7)', borderColor:'#f97316',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-
-    mk('ws-gam-bar2','bar',{labels:ufs,datasets:[
-      {label:'Não Positivados FY25',data:ufs.map(function(u){return WS_GAM.by_uf[u].dormido_2025;}), backgroundColor:'rgba(6,182,212,0.7)',borderColor:'#06b6d4',borderWidth:1.5,borderRadius:8},
-      {label:'Não Positivados FY24',data:ufs.map(function(u){return WS_GAM.by_uf[u].dormido_2024;}), backgroundColor:'rgba(45,212,191,0.7)',borderColor:'#2dd4bf',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-
-    mk('ws-gam-bar3','bar',{labels:ufs,datasets:[
-      {label:'Rec Perdida 2025',data:ufs.map(function(u){return WS_GAM.by_uf[u].rec_perdida_2025;}),backgroundColor:'rgba(251,191,36,0.7)', borderColor:'#fbbf24',borderWidth:1.5,borderRadius:8},
-      {label:'Rec Perdida 2024',data:ufs.map(function(u){return WS_GAM.by_uf[u].rec_perdida_2024;}),backgroundColor:'rgba(45,212,191,0.5)',borderColor:'#2dd4bf',borderWidth:1.5,borderRadius:8},
-      {label:'Rec FY26',        data:ufs.map(function(u){return WS_GAM.by_uf[u].rec_fy26;}),         backgroundColor:'rgba(103,232,249,0.5)', borderColor:'#67e8f9',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false,callbacks:{label:function(c){return ' '+c.dataset.label+': R$'+c.raw+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9},callback:function(v){return 'R$'+v+'K';}}}}});
-
-  } else {
-    var cidades = WS_GAM.top_cidades;
-    var labels  = cidades.map(function(c){return c.cidade;});
-    document.getElementById('wsg-gam-t1').textContent='TOP CIDADES — Não Positivados FY25';
-    document.getElementById('wsg-gam-t2').textContent='TOP CIDADES — Receita em Risco (R$ K)';
-    document.getElementById('wsg-gam-t3').textContent='PDVs vs Receita por Cidade';
-
-    mk('ws-gam-bar1','bar',{labels:labels,datasets:[{label:'Não Positivados FY25',data:cidades.map(function(c){return c.ws;}),backgroundColor:'rgba(249,115,22,0.7)',borderColor:'#f97316',borderWidth:1.5,borderRadius:8}]},{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...CO}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:9}}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:9}}}}});
-
-    mk('ws-gam-bar2','bar',{labels:labels,datasets:[{label:'Rec Perdida (R$K)',data:cidades.map(function(c){return c.rec;}),backgroundColor:'rgba(251,191,36,0.7)',borderColor:'#fbbf24',borderWidth:1.5,borderRadius:8}]},{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...CO,callbacks:{label:function(c){return ' R$'+c.raw+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:9}}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:9}}}}});
-
-    mk('ws-gam-bar3','bubble',{datasets:cidades.map(function(c,i){return{label:c.cidade,data:[{x:c.ws,y:c.rec,r:Math.max(4,Math.sqrt(c.ws)*1.5)}],backgroundColor:['#34d399','#fbbf24','#3b82f6','#f97316','#2dd4bf','#06b6d4','#67e8f9','#2dd4bf','#e879f9','#facc15'][i%10]+'aa'};})},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...CO,callbacks:{title:function(c){return c[0].dataset.label;},label:function(c){return 'PDVs: '+c.raw.x+' | R$'+c.raw.y+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:9}},title:{display:true,text:'Não Positivados',color:TC,font:{size:9}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}},title:{display:true,text:'Rec Perdida (R$K)',color:TC,font:{size:9}}}}});
-  }
-}
+/* [T1 18/12/2026] função renderWSGAM() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 /* ═══════════ ODOR BLOCK NIELSEN DATA ═══════════ */
 var OB_PERIODS_NEW = ["Dez/25", "Jan/26", "Fev/26", "Mar/26", "Abr/26", "Mai/26", "Jun/26", "Jul/26", "Ago/26", "Set/26", "Out/26", "Nov/26"];
@@ -34704,37 +33867,7 @@ const TOP_CID_GCH = [
 ];
 
 
-function renderTopCidades(){
-  var GC='rgba(148,163,184,0.12)', TC='#475569';
-  var CO={backgroundColor:'#0F172A',titleColor:'#FFFFFF',bodyColor:'#E2E8F0',borderColor:'rgba(148,163,184,0.20)',borderWidth:1,padding:10};
-  var sortKey = consTopCidView === 'pdvs' ? 'ws' : 'rec';
-  var label1 = sortKey==='pdvs' ? 'PDVs Não Positivados' : 'Receita em Risco (R$K)';
-
-  function mkCid(id, data, color){
-    if(consCharts[id]) consCharts[id].destroy();
-    var sorted = data.slice().sort(function(a,b){return b[sortKey]-a[sortKey];});
-    var c = document.getElementById(id);
-    if(!c) return;
-    consCharts[id] = new Chart(c,{type:'bar',
-      data:{labels:sorted.map(function(d){return d.cidade;}),
-        datasets:[{
-          label:label1,
-          data:sorted.map(function(d){return d[sortKey];}),
-          backgroundColor:sorted.map(function(d){return d.color+'bb';}),
-          borderColor:sorted.map(function(d){return d.color;}),
-          borderWidth:1.5, borderRadius:4
-        }]},
-      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-        plugins:{legend:{display:false},tooltip:{...CO,callbacks:{label:function(c){
-          return sortKey==='pdvs' ? ' '+c.raw+' PDVs' : ' R$'+c.raw+'K';
-        }}}},
-        scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:9}}},
-                y:{grid:{display:false},ticks:{color:'#475569',font:{size:9}}}}}
-    });
-  }
-  mkCid('cons-topcid-gam', TOP_CID_GAM, '#34d399');
-  mkCid('cons-topcid-gch', TOP_CID_GCH, '#f97316');
-}
+/* [T1 18/12/2026] função renderTopCidades() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 function setMensalPosView(v, btn){
   consMensalView = v;
@@ -34897,59 +34030,7 @@ function renderConsIntoc(){
 }
 
 
-function renderWSConsolidado(){
-  var GC='rgba(148,163,184,0.12)', TC='#475569';
-  var CO={backgroundColor:'#0F172A',titleColor:'#FFFFFF',bodyColor:'#E2E8F0',borderColor:'rgba(148,163,184,0.20)',borderWidth:1,padding:10};
-
-  function mk(id,type,data,opts){
-    if(consCharts[id]) consCharts[id].destroy();
-    var c=document.getElementById(id); if(!c) return;
-    consCharts[id]=new Chart(c,{type:type,data:data,options:opts});
-  }
-
-  if(consWSView === 'uf'){
-    var ufs = Object.keys(WS_CONS_UF);
-    document.getElementById('cons-ws-t1').textContent='ATIVOS vs NÃO POSITIVADOS por UF';
-    document.getElementById('cons-ws-t2').textContent='NÃO POSITIVADOS FY25 por UF';
-    document.getElementById('cons-ws-t3').textContent='RECEITA EM RISCO por UF (R$ K)';
-
-    mk('cons-ws-bar1','bar',{labels:ufs,datasets:[
-      {label:'Ativos FY26',       data:ufs.map(function(u){return WS_CONS_UF[u].ativo;}),         backgroundColor:'rgba(52,211,153,0.7)', borderColor:'#34d399',borderWidth:1.5,borderRadius:8},
-      {label:'Não Positivados',   data:ufs.map(function(u){return WS_CONS_UF[u].nao_pos_fy25+WS_CONS_UF[u].nao_pos_fy24;}), backgroundColor:'rgba(249,115,22,0.7)', borderColor:'#f97316',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-
-    mk('cons-ws-bar2','bar',{labels:ufs,datasets:[
-      {label:'Não Positivados FY25', data:ufs.map(function(u){return WS_CONS_UF[u].nao_pos_fy25;}), backgroundColor:'rgba(6,182,212,0.7)', borderColor:'#06b6d4',borderWidth:1.5,borderRadius:8},
-      {label:'Não Positivados FY24', data:ufs.map(function(u){return WS_CONS_UF[u].nao_pos_fy24;}), backgroundColor:'rgba(45,212,191,0.7)', borderColor:'#2dd4bf',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-
-    mk('cons-ws-bar3','bar',{labels:ufs,datasets:[
-      {label:'Rec. Perdida FY25 (R$K)', data:ufs.map(function(u){return WS_CONS_UF[u].rec_perdida;}), backgroundColor:'rgba(251,191,36,0.7)', borderColor:'#fbbf24',borderWidth:1.5,borderRadius:8},
-      {label:'Rec. FY26 (R$K)',         data:ufs.map(function(u){return WS_CONS_UF[u].rec_fy26;}),    backgroundColor:'rgba(103,232,249,0.5)', borderColor:'#67e8f9',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false,callbacks:{label:function(c){return ' '+c.dataset.label+': R$'+c.raw+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9},callback:function(v){return 'R$'+v+'K';}}}}});
-
-  } else { // distrib
-    var distrs = ['DD-GAM','DD-Gaúcha'];
-    document.getElementById('cons-ws-t1').textContent='ATIVOS vs WHITE SPACE por Distribuidor';
-    document.getElementById('cons-ws-t2').textContent='NÃO POSITIVADOS FY25 por Distribuidor';
-    document.getElementById('cons-ws-t3').textContent='RECEITA EM RISCO (R$ K)';
-
-    mk('cons-ws-bar1','bar',{labels:distrs,datasets:[
-      {label:'Ativos FY26',     data:[3418,2885], backgroundColor:'rgba(52,211,153,0.7)', borderColor:'#34d399',borderWidth:1.5,borderRadius:8},
-      {label:'White Space',     data:[4211,4413], backgroundColor:'rgba(249,115,22,0.7)', borderColor:'#f97316',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-
-    mk('cons-ws-bar2','bar',{labels:distrs,datasets:[
-      {label:'Não Positivados FY25', data:[3297,2810], backgroundColor:'rgba(6,182,212,0.7)', borderColor:'#06b6d4',borderWidth:1.5,borderRadius:8},
-      {label:'Não Positivados FY24', data:[914,1565],  backgroundColor:'rgba(45,212,191,0.7)', borderColor:'#2dd4bf',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9}}}}});
-
-    mk('cons-ws-bar3','bar',{labels:distrs,datasets:[
-      {label:'Receita Perdida FY25', data:[2330,1220], backgroundColor:'rgba(251,191,36,0.7)', borderColor:'#fbbf24',borderWidth:1.5,borderRadius:8},
-      {label:'Receita FY26',         data:[889,901],   backgroundColor:'rgba(103,232,249,0.5)', borderColor:'#67e8f9',borderWidth:1.5,borderRadius:8},
-    ]},{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true,position:'top',labels:{color:'#334155',font:{size:9},boxWidth:8}},tooltip:{...CO,mode:'index',intersect:false,callbacks:{label:function(c){return ' '+c.dataset.label+': R$'+c.raw+'K';}}}},scales:{x:{grid:{color:GC},ticks:{color:TC,font:{size:10}}},y:{grid:{color:GC},ticks:{color:TC,font:{size:9},callback:function(v){return 'R$'+v+'K';}}}}});
-  }
-}
+/* [T1 18/12/2026] função renderWSConsolidado() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 function setCrossView(v, btn){
   consCrossView = v;
@@ -35258,51 +34339,7 @@ function gpfClose(){
   if(dd) dd.style.display='none';
 }
 
-function gpfFilter(q){
-  var dd=document.getElementById('gpf-dropdown');
-  if(!dd) return;
-  var qlo=q.trim().toLowerCase();
-  var matches=qlo ? PROV_DATA.filter(function(p){return p.name.toLowerCase().indexOf(qlo)>=0;}) : PROV_DATA;
-  if(!matches.length){
-    dd.innerHTML='<div style="padding:12px 14px;color:#94A3B8;font-size:11px;">Nenhum resultado</div>';
-    dd.style.display='block'; return;
-  }
-  var html='';
-  var shown=matches.slice(0,50);
-  for(var i=0;i<shown.length;i++){
-    var p=shown[i];
-    var pct=p.pct, barCol=pct>=95?'#34d399':pct>=80?'#fbbf24':'#f97316';
-    var star=GPF_CROSS_MAP[p.name]?'★ ':'';
-    var safeName=p.name.replace(/'/g,'&#39;');
-    html+='<div class="gpf-item" data-name="'+safeName+'" style="padding:9px 14px;cursor:pointer;border-bottom:0.5px solid rgba(245,225,164,0.05);display:flex;align-items:center;justify-content:space-between;gap:10px;">'
-      +'<div style="flex:1;min-width:0;">'
-        +'<div style="font-size:11px;font-weight:600;color:#D1D5DB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+star+p.name+'</div>'
-        +'<div style="font-size:9px;color:#94A3B8;margin-top:2px;">'+p.ufs.slice(0,4).join(' · ')+'</div>'
-      +'</div>'
-      +'<div style="text-align:right;flex-shrink:0;">'
-        +'<div style="font-size:12px;font-weight:700;color:'+barCol+';">'+p.scj.toLocaleString('pt-BR')+'</div>'
-        +'<div class="u-bar-bg">'
-          +'<div style="height:100%;background:'+barCol+';width:'+Math.min(100,pct)+'%;border-radius:2px;"></div></div>'
-      +'</div>'
-    +'</div>';
-  }
-  if(matches.length>50) html+='<div style="padding:8px 14px;font-size:10px;color:#94A3B8;text-align:center;">...+'+(matches.length-50)+' provedores</div>';
-  dd.innerHTML=html;
-  dd.style.display='block';
-  // Delegated click
-  dd.onclick=function(e){
-    var item=e.target.closest('.gpf-item');
-    if(item){ gpfSelect(item.getAttribute('data-name').replace(/&#39;/g,"'")); }
-  };
-  dd.onmouseenter=function(e){
-    var item=e.target.closest('.gpf-item');
-    if(item) item.style.background='rgba(45,212,191,0.08)';
-  };
-  dd.onmouseleave=function(e){
-    var item=e.target.closest('.gpf-item');
-    if(item) item.style.background='';
-  };
-}
+/* [T1 18/12/2026] função gpfFilter() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 function gpfSelect(name){
   gpfSelected=name;
@@ -35317,26 +34354,7 @@ function gpfSelect(name){
   _gpfShowSummary(name);
 }
 
-function _gpfActivateCross(key){
-  consCompView=key;
-  document.querySelectorAll('[onclick^="setCompView"]').forEach(function(b){
-    b.classList.remove('active','blue');
-    if(b.getAttribute('onclick').indexOf("'"+key+"'")>=0) b.classList.add('active','blue');
-  });
-  renderCompSCJ();
-  consIntocView=key;
-  document.querySelectorAll('[onclick^="setIntocView"]').forEach(function(b){
-    b.classList.remove('active','blue');
-    if(b.getAttribute('onclick').indexOf("'"+key+"'")>=0) b.classList.add('active','blue');
-  });
-  renderConsIntoc();
-  consCrossView=key;
-  document.querySelectorAll('[onclick^="setCrossView"]').forEach(function(b){
-    b.classList.remove('active','blue');
-    if(b.getAttribute('onclick').indexOf("'"+key+"'")>=0) b.classList.add('active','blue');
-  });
-  renderConsCrossover();
-}
+/* [T1 18/12/2026] função _gpfActivateCross() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 /* ═══════════════════════════════════════════════════════════════════════
    Provider geographic map — Leaflet instance using EDM_BR_GEO already
@@ -36185,17 +35203,7 @@ function _updateKpiGrid(p){
         trendStr+' vs média FY25 | Base nacional deduplicada', '#a78bfa');
 }
 
-function _restoreKpiGrid(){
-  var grid = document.getElementById('cons-kpi-grid');
-  if(grid && _kpiGridOriginal) grid.innerHTML = _kpiGridOriginal;
-  // Restore card header
-  var lbl = document.getElementById('cons-kpi-label');
-  var ttl = document.getElementById('cons-kpi-title');
-  var sub = document.getElementById('cons-kpi-sub');
-  if(lbl) lbl.textContent = 'VISÃO CONSOLIDADA · GAM + DD-GAÚCHA + DD-RIOMED';
-  if(ttl) ttl.textContent = 'KPIs de Cobertura & White Space';
-  if(sub) sub.textContent = 'Jan–Mar/2026 · Fonte: SCJ + IQVIA + Estudo ED';
-}
+/* [T1 18/12/2026] função _restoreKpiGrid() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 
 function _downloadCnpjXlsx(){
@@ -43972,38 +42980,7 @@ const DN_GCH = {
   hist:{off:[91.5,92.8,90.2], exp:[46.5,47.2,24.3], anos:['2024','2025','Fev/26']}
 };
 
-function renderDNBars(containerId, data, modo){
-  // modo: 'off' | 'exp'
-  var el = document.getElementById(containerId);
-  if(!el) return;
-  var html = '';
-  data.ufs.forEach(function(d, i){
-    var color = UF_COLORS[d.uf] || LOJA_COLORS[i];
-    var dn    = modo === 'off' ? d.dnOff : d.dnExp;
-    var pdvs  = modo === 'off' ? d.off   : d.exp;
-    var pct   = Math.round(dn);
-
-    html += '<div class="bar-item" onclick="this.classList.toggle(\'selected\')">';
-    html += '<div class="bar-item-header">';
-    html += '<span class="uf-badge" style="background:'+color+'22;color:'+color+';font-size:10px;padding:2px 7px;">'+d.uf+'</span>';
-    html += '<span class="bar-name">'+d.total.toLocaleString('pt-BR')+' PDVs total</span>';
-    html += '<span class="u-lbl-muted">'+pdvs.toLocaleString('pt-BR')+' PDVs</span>';
-    html += '<span class="bar-val" style="color:'+color+'">'+dn.toFixed(1)+'% DN</span>';
-    html += '</div>';
-    html += '<div class="bar-track"><div class="bar-fill" style="width:0%;background:'+color+';box-shadow:0 0 6px '+color+'55;" data-pct="'+pct+'"></div></div>';
-    html += '<div class="bar-expand">';
-    html += '<div class="expand-item">OFF! PDVs: <span class="expand-val" style="color:#fbbf24">'+d.off.toLocaleString('pt-BR')+' ('+d.dnOff.toFixed(1)+'%)</span></div>';
-    html += '<div class="expand-item">EXPOSIS PDVs: <span class="expand-val" style="color:#3b82f6">'+d.exp.toLocaleString('pt-BR')+' ('+d.dnExp.toFixed(1)+'%)</span></div>';
-    html += '<div class="expand-item">Total compradores: <span class="expand-val" style="color:'+color+'">'+d.total.toLocaleString('pt-BR')+'</span></div>';
-    html += '</div></div>';
-  });
-  el.innerHTML = html;
-  setTimeout(function(){
-    el.querySelectorAll('.bar-fill').forEach(function(bar){
-      bar.style.width = bar.getAttribute('data-pct')+'%';
-    });
-  }, 80);
-}
+/* [T1 18/12/2026] função renderDNBars() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 var gamDNModo = 'off';
 var gchDNModo = 'off';
@@ -44586,16 +43563,7 @@ if(typeof Chart !== 'undefined'){
 // ═══ END CHART DEFAULTS ═══
 
 /* ── Gradient helpers — global scope ────────────────────────────────────── */
-function makeBarGradient(ctx, chartArea, hexColor, alphaTop, alphaBot){
-  if(!chartArea) return hexColor;
-  var g = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-  var rgb = hexColor.replace('#','');
-  var r=parseInt(rgb.slice(0,2),16), gv=parseInt(rgb.slice(2,4),16), b=parseInt(rgb.slice(4,6),16);
-  g.addColorStop(0,   'rgba('+r+','+gv+','+b+','+(alphaTop||0.85)+')');
-  g.addColorStop(0.5, 'rgba('+r+','+gv+','+b+','+(((alphaTop||0.85)+(alphaBot||0.25))/2)+')');
-  g.addColorStop(1,   'rgba('+r+','+gv+','+b+','+(alphaBot||0.25)+')');
-  return g;
-}
+/* [T1 18/12/2026] função makeBarGradient() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 function makeAreaGradient(ctx, chartArea, hexColor){
   if(!chartArea) return 'rgba(245,225,164,0.12)';
   var g = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
@@ -48389,123 +47357,7 @@ var BR_REAL_PATHS = {
   'DF': 'M 355.8,315.6 L 343.3,315.8 L 344.3,308.0 L 354.4,307.9 L 355.8,315.6 Z',
 };
 
-function renderBrazilMap(){
-  var mapEl = document.getElementById('rio-brazil-map-wrap');
-  if(!mapEl) return;
-  var d = IQVIA_NACIONAL.by_uf;
-
-  var PRIO_FILL = {
-    CRITICA: {fill:'#ef4444', stroke:'#fca5a5'},
-    ALTA:    {fill:'#f97316', stroke:'#fdba74'},
-    MEDIA:   {fill:'#eab308', stroke:'#fde047'},
-    BAIXA:   {fill:'#3b82f6', stroke:'#93c5fd'}
-  };
-  var DEFAULT_FILL = '#2a4070';
-
-  var W=560, H=590;
-  var svg = '<svg id="rio-brazil-choro-svg" viewBox="0 0 '+W+' '+H+'" '
-    +'style="width:100%;height:auto;display:block;border-radius:12px;" xmlns="http://www.w3.org/2000/svg">';
-
-  /* ── DEFS ── */
-  svg += '<defs>';
-  /* State glow filter */
-  svg += '<filter id="rio-state-glow" x="-20%" y="-20%" width="140%" height="140%">'
-    +'<feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>'
-    +'<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
-  +'</filter>';
-  /* Selected glow */
-  svg += '<filter id="rio-state-sel" x="-25%" y="-25%" width="150%" height="150%">'
-    +'<feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>'
-    +'<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
-  +'</filter>';
-  svg += '</defs>';
-
-  /* Background — solid, no url() references */
-  svg += '<rect width="'+W+'" height="'+H+'" fill="#0b1220" rx="12"/>';
-
-  /* States - sorted so critical ones render on top */
-  var prioOrder = {CRITICA:3,ALTA:2,MEDIA:1,BAIXA:0};
-  var ufs = Object.keys(BR_REAL_PATHS).sort(function(a,b){
-    var pa = (d[a]&&d[a].prio)?prioOrder[d[a].prio]||0:0;
-    var pb = (d[b]&&d[b].prio)?prioOrder[d[b].prio]||0:0;
-    return pa - pb;
-  });
-
-  ufs.forEach(function(uf){
-    var ufD  = d[uf];
-    var prio = ufD ? ufD.prio : null;
-    var pc   = prio ? PRIO_FILL[prio] : null;
-    var fill   = pc ? pc.fill : DEFAULT_FILL;
-    var stroke = pc ? pc.stroke : '#3d5a80';
-
-    var tooltip = uf + (ufD ? ' — Opp: '+ufD.opp.toLocaleString('pt-BR')+' PDVs' : '');
-    svg += '<path id="st-'+uf+'" d="'+BR_REAL_PATHS[uf]+'" '
-      +'fill="'+fill+'" fill-opacity="0.9" '
-      +'stroke="'+stroke+'" stroke-width="0.6" stroke-linejoin="round" '
-      +'onclick="selectBRState(\''+uf+'\')" '
-      +'onmouseover="hoverBRState(\''+uf+'\')" onmouseout="unhoverBRState(\''+uf+'\')" '
-      +'style="cursor:pointer;transition:fill-opacity 0.15s;">'
-      +'<title>'+tooltip+'</title>'
-    +'</path>';
-  });
-
-  /* State labels — drawn after map renders via setTimeout for getBBox */
-  setTimeout(function(){
-    ufs.forEach(function(uf){
-      var ufD = d[uf];
-      var c = getBRStateCenter(uf);
-      if(!c) return;
-      var small = (uf==='DF'||uf==='SE'||uf==='AL'||uf==='RN'||uf==='PB');
-      var fs    = small ? 5 : 7;
-      var opp   = ufD ? ufD.opp : 0;
-      var oppTxt= opp >= 1000 ? Math.round(opp/1000)+'k' : String(opp);
-      var univ  = ufD ? ufD.pdvs : 0;
-      var univTxt = univ >= 1000 ? Math.round(univ/1000)+'k' : String(univ);
-      var g = document.createElementNS('http://www.w3.org/2000/svg','g');
-      g.setAttribute('style','pointer-events:none;user-select:none;');
-      /* UF abbreviation */
-      var t1 = document.createElementNS('http://www.w3.org/2000/svg','text');
-      t1.setAttribute('x', c.x); t1.setAttribute('y', c.y-(small?0:6));
-      t1.setAttribute('text-anchor','middle'); t1.setAttribute('dominant-baseline','middle');
-      t1.setAttribute('fill','rgba(255,255,255,0.95)');
-      t1.setAttribute('font-size', fs+2);
-      t1.setAttribute('font-family','Inter,system-ui,sans-serif');
-      t1.setAttribute('font-weight','800');
-      t1.style.textShadow='0 1px 3px rgba(0,0,0,1)';
-      t1.textContent = uf;
-      g.appendChild(t1);
-      if(!small && ufD){
-        /* Opp value */
-        var t2 = document.createElementNS('http://www.w3.org/2000/svg','text');
-        t2.setAttribute('x', c.x); t2.setAttribute('y', c.y+7);
-        t2.setAttribute('text-anchor','middle'); t2.setAttribute('dominant-baseline','middle');
-        t2.setAttribute('fill','rgba(255,255,255,0.72)');
-        t2.setAttribute('font-size','6');
-        t2.setAttribute('font-family','Inter,system-ui,sans-serif');
-        t2.setAttribute('font-weight','600');
-        t2.textContent = univTxt+' uni · '+oppTxt+' opp';
-        g.appendChild(t2);
-      }
-      var svgEl = document.getElementById('rio-brazil-choro-svg');
-      if(svgEl) svgEl.appendChild(g);
-    });
-  }, 60);
-
-  /* Legend */
-  var items=[{l:'CRÍTICA',p:'CRITICA'},{l:'ALTA',p:'ALTA'},{l:'MÉDIA',p:'MEDIA'},{l:'BAIXA',p:'BAIXA'}];
-  var lx=10, ly=H-26;
-  svg += '<rect x="'+lx+'" y="'+(ly-6)+'" width="250" height="22" rx="6" '
-    +'fill="rgba(0,0,0,0.55)" stroke="rgba(255,255,255,0.10)" stroke-width="0.5"/>';
-  items.forEach(function(it,i){
-    var c = PRIO_FILL[it.p];
-    svg += '<rect x="'+(lx+8+i*61)+'" y="'+(ly-1)+'" width="10" height="10" rx="2" fill="'+c.fill+'"/>';
-    svg += '<text x="'+(lx+21+i*61)+'" y="'+(ly+8)+'" fill="rgba(180,190,210,0.8)" '
-      +'font-size="7.5" font-family="Inter,system-ui,sans-serif" font-weight="600">'+it.l+'</text>';
-  });
-
-  svg += '</svg>';
-  mapEl.innerHTML = svg;
-}
+/* [T1 18/12/2026] função renderBrazilMap() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 function getBRStateCenter(uf){
   var el = document.getElementById('st-'+uf);
@@ -54021,31 +52873,7 @@ function _cptSetOpts(id, arr, prevVal, placeholder){
   });
 }
 
-function _cptFilterGrupos(){
-  var regiao = _cptGetVal('cpt-sel-regiao');
-  var uf     = _cptGetVal('cpt-sel-uf');
-  var ol     = _cptGetVal('cpt-sel-ol');
-  var allKeys = Object.keys(CPT_CLI_DATA).sort();
-  var sets = [];
-  if(regiao && CPT_REGIAO_GRUPOS[regiao]) sets.push(new Set(CPT_REGIAO_GRUPOS[regiao]));
-  if(uf     && CPT_UF_GRUPOS[uf])         sets.push(new Set(CPT_UF_GRUPOS[uf]));
-  if(ol     && CPT_OL_GRUPOS[ol])         sets.push(new Set(CPT_OL_GRUPOS[ol]));
-  var lista;
-  if(sets.length === 0){
-    lista = allKeys;
-  } else {
-    lista = allKeys.filter(function(g){
-      return sets.every(function(s){ return s.has(g); });
-    });
-  }
-  var prev = _cptGetVal('cpt-sel-grupo');
-  /* Manter prev se ainda está na lista; senão auto-selecionar o 1º */
-  var toSelect = (prev && lista.indexOf(prev) >= 0) ? prev : (lista[0] || '');
-  _cptSetOpts('cpt-sel-grupo', lista, toSelect, '— Selecione o Grupo —');
-  var sel = document.getElementById('cpt-sel-grupo');
-  if(sel) sel.value = toSelect;
-  renderCPTClientes();
-}
+/* [T1 18/12/2026] função _cptFilterGrupos() removida: sem nenhuma chamada (cópia em versoes/BACKUP_ORIGINAL_INTACTO_2026-12-18) */
 
 
 

@@ -1,0 +1,124 @@
+{
+ "origem": "C:\\Users\\valqu\\OneDrive\\Documentos\\Claude\\Projects\\projeto Dashboard_farma_sul\\index.html",
+ "blocos_externos": [
+  {
+   "bloco": 0,
+   "arquivo": "00_DO_NOT_EXPORT_CODEPAGE_0ca7f2847007.js",
+   "bytes": 884964,
+   "sha256_12": "0ca7f2847007",
+   "atributos": ""
+  },
+  {
+   "bloco": 1,
+   "arquivo": "01_Leaflet_1_9_4_bundled_inline_a07388a3cbb6.js",
+   "bytes": 147207,
+   "sha256_12": "a07388a3cbb6",
+   "atributos": ""
+  },
+  {
+   "bloco": 4,
+   "arquivo": "04_DN_INTOC_GRUPOS_bcf7bff631d3.js",
+   "bytes": 237348,
+   "sha256_12": "bcf7bff631d3",
+   "atributos": ""
+  },
+  {
+   "bloco": 9,
+   "arquivo": "09_CPFR_DATA_0d40d19704cf.js",
+   "bytes": 4492115,
+   "sha256_12": "0d40d19704cf",
+   "atributos": " id=\"cpfr-data\""
+  },
+  {
+   "bloco": 18,
+   "arquivo": "18_nsMetaMetric_dd4493426ced.js",
+   "bytes": 436228,
+   "sha256_12": "dd4493426ced",
+   "atributos": ""
+  },
+  {
+   "bloco": 19,
+   "arquivo": "19_sellinUnlocked_db8076a57f99.js",
+   "bytes": 11630811,
+   "sha256_12": "db8076a57f99",
+   "atributos": ""
+  },
+  {
+   "bloco": 22,
+   "arquivo": "22_BR_CENTROIDS_5765421169dd.js",
+   "bytes": 410973,
+   "sha256_12": "5765421169dd",
+   "atributos": ""
+  },
+  {
+   "bloco": 23,
+   "arquivo": "23_shrTrendMkt_60e26609290a.js",
+   "bytes": 572581,
+   "sha256_12": "60e26609290a",
+   "atributos": ""
+  },
+  {
+   "bloco": 27,
+   "arquivo": "27_CPT2_KEYS_2daf3daf0440.js",
+   "bytes": 13124287,
+   "sha256_12": "2daf3daf0440",
+   "atributos": ""
+  },
+  {
+   "bloco": 28,
+   "arquivo": "28_CPT_PM_MES_f5df00e89f02.js",
+   "bytes": 2332476,
+   "sha256_12": "f5df00e89f02",
+   "atributos": ""
+  },
+  {
+   "bloco": 31,
+   "arquivo": "31_cpt2ChartFab_90ee27a1b0a6.js",
+   "bytes": 688188,
+   "sha256_12": "90ee27a1b0a6",
+   "atributos": ""
+  },
+  {
+   "bloco": 34,
+   "arquivo": "34_SO_OP_9596e15f1f6d.js",
+   "bytes": 115987,
+   "sha256_12": "9596e15f1f6d",
+   "atributos": ""
+  },
+  {
+   "bloco": 35,
+   "arquivo": "35_OP1_23403af81b2f.js",
+   "bytes": 110538,
+   "sha256_12": "23403af81b2f",
+   "atributos": ""
+  },
+  {
+   "bloco": 39,
+   "arquivo": "39_REV_PPT_4665b1325a49.js",
+   "bytes": 12648477,
+   "sha256_12": "4665b1325a49",
+   "atributos": ""
+  },
+  {
+   "bloco": 40,
+   "arquivo": "40_PptxGenJS_3_12_0_0990524ad542.js",
+   "bytes": 477531,
+   "sha256_12": "0990524ad542",
+   "atributos": ""
+  },
+  {
+   "bloco": 41,
+   "arquivo": "41_bloco_3e890d675d5b.js",
+   "bytes": 198691,
+   "sha256_12": "3e890d675d5b",
+   "atributos": ""
+  },
+  {
+   "bloco": 45,
+   "arquivo": "45_SL_MES_d349fe0e60e6.js",
+   "bytes": 2133426,
+   "sha256_12": "d349fe0e60e6",
+   "atributos": ""
+  }
+ ]
+}
