@@ -40711,6 +40711,9 @@ function switchClient(id,btn){
     if(!_cptJa) setTimeout(function(){
       if(typeof _cpt2Render === 'function') _cpt2Render();
     }, 80);
+    /* 20/12/2026: o Diagnóstico pode ter sido desenhado com a CPT fechada (login/carga chamam cpt2SetFY) — esses cards nunca
+       passaram pelo "fixo" e o 1º quadro mostrava os cards brancos, fora do lugar, até o redesenho. Prende o que já está na tela agora. */
+    if(typeof window._kpiFixos === 'function'){ try{ window._kpiFixos(); }catch(e){ try{ console.error('[cpt] fixar na abertura', e); }catch(_){} } }
   } else if(!initialized[id]){
     initialized[id]=true;
     /* expd precisa de mais tempo para o canvas ganhar dimensões após display:none→block */
@@ -53102,6 +53105,11 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 #sellin-kpis-total.kpi-fixo.kf-solto{position:relative!important;top:auto!important}
 /* o "pin" usa position:fixed: transform no painel (animação de entrada) prenderia o fixed ao painel */
 :root:root:root body #panel-cpfr.main, :root:root:root body #panel-cpt.main{transform:none!important;animation:none!important}   /* 20/12/2026: sem fade de entrada — com a renderização pesada do CPT o painel ficava invisível ~0,5 s (o card "sumia") */
+/* 20/12/2026 (causa real do "solta / faixa branca / card branco" na CPT): o efeito de passar o mouse (.card:hover{transform:translateY(-1px)!important})
+   dava transform ao card que CONTÉM o bloco preso. Ancestral com transform faz o position:fixed ficar preso ao card e não à tela —
+   com o mouse em cima da tabela o bloco pulava para fora do lugar (−2.211 px rolado; ~120 px abaixo do menu perto do topo). Card com bloco preso não levanta. */
+:root:root:root body #panel-cpt > .card.full, :root:root:root body #panel-cpt > .card.full:hover,
+:root:root:root body .card:has(.kf-ph), :root:root:root body .card:has(.kf-ph):hover{transform:none!important}
 @keyframes kfFadeOnly{from{opacity:0}to{opacity:1}}
 .kpi-fixo{z-index:88!important;background:linear-gradient(118deg,rgb(14,41,71) 0%,rgb(21,59,99) 58%,rgb(29,80,127) 100%)!important;padding:10px 12px!important;border-radius:0 0 12px 12px;box-shadow:0 6px 14px rgba(10,40,80,0.18)}
 </style>
@@ -53188,9 +53196,15 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
       base=Math.max(0, base-1);
       /* sticky puro primeiro (o navegador segura na chegada, sem atraso); o pin só assume quando o fim do bloco pai empurraria o Diagnóstico para cima */
       /* 20/12/2026: só fixa o que cabe (limFixo): primeiro o cabeçalho de filtros, depois o Diagnóstico; o que não couber rola com a página */
-      var limC=limFixo(), fixaCh=!!ch && base+hFix(ch)<=limC, fixaBx=fixaCh && !!bx && base+hFix(ch)+hFix(bx)<=limC;
+      /* 20/12/2026 (2ª correção): o Diagnóstico NÃO se solta mais por altura. Na tela do Giovano filtros+Diagnóstico ficavam a ~1px
+         do limite: quando o texto do Diagnóstico crescia (outro filtro), o card soltava, sumia da tela (página rolada) e voltava ~1 s depois.
+         Agora fica sempre preso; se não couber, o bloco é limitado à altura disponível e rola por dentro. Só o cabeçalho solta, em tela muito baixa. */
+      var limC=window.innerHeight-Math.max(200, window.innerHeight*0.25), fixaCh=!!ch && base+hFix(ch)<=limC, fixaBx=fixaCh && !!bx;
+      if(bx){ var maxB=Math.floor(limC-base-(fixaCh?ch.getBoundingClientRect().height:0));
+        if(fixaBx && bx.scrollHeight>maxB+1){ var mv=maxB+'px'; if(bx.style.maxHeight!==mv){ bx.style.setProperty('max-height',mv,'important'); bx.style.setProperty('overflow-y','auto','important'); } }
+        else if(bx.style.maxHeight){ bx.style.removeProperty('max-height'); bx.style.removeProperty('overflow-y'); } }
       if(ch && !fixaCh){ unpin(ch); ch.style.removeProperty('z-index'); }
-      if(bx && !fixaBx){ unpin(bx); bx.classList.remove('kf-stk2'); bx.style.top=''; }
+      if(bx && !fixaBx){ unpin(bx); bx.classList.remove('kf-stk2'); bx.style.top=''; bx.style.removeProperty('max-height'); bx.style.removeProperty('overflow-y'); }
       if(bx && ch && fixaBx && !bx._kfPin){ bx.classList.add('kf-stk2'); var vt=(base+ch.getBoundingClientRect().height-1).toFixed(2)+'px'; if(bx.style.top!==vt) bx.style.top=vt; }
       liberar(ch); liberar(bx);
       cadeia(base, [fixaCh?ch:null, fixaBx?bx:null].filter(Boolean), true);
@@ -53227,6 +53241,17 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
      O ResizeObserver avisa antes da tela ser pintada: o bloco já acompanha a nova largura no mesmo quadro. */
   (function obsLarg(){ var tb=document.querySelector('.ctabs'); if(!tb){ setTimeout(obsLarg,500); return; } if(typeof ResizeObserver==='undefined') return;
     var w0=-1; new ResizeObserver(function(){ var w=Math.round(tb.getBoundingClientRect().width); if(w===w0) return; w0=w; soRol=false; aplicar(); }).observe(tb); })();
+  /* 20/12/2026: a ALTURA dos blocos do CPT muda sem trocar o conteúdo do Diagnóstico (fonte termina de carregar, texto quebra
+     linha, card atualiza por dentro) — o espaço reservado ficava com a altura antiga até o tique de 1 s e o bloco soltava/cobria
+     a tabela. Observa a altura do topo, dos filtros e do Diagnóstico e recalcula antes da tela ser pintada. */
+  (function obsAlt(){ if(typeof ResizeObserver==='undefined') return; var hs=new WeakMap(), vistos=new WeakSet();
+    var ro=new ResizeObserver(function(ents){ var mud=false; ents.forEach(function(e){ var h=Math.round(e.target.offsetHeight); if(hs.get(e.target)!==h){ hs.set(e.target,h); mud=true; } });
+      if(mud && vis(document.getElementById('panel-cpt'))){ soRol=false; aplicar(); } });
+    function obs(el){ if(el && !vistos.has(el)){ vistos.add(el); hs.set(el,Math.round(el.offsetHeight)); ro.observe(el); } }
+    function varrer(){ obs(document.querySelector('.header')); obs(document.querySelector('.ctabs'));
+      var pc=document.getElementById('panel-cpt'); obs(pc&&pc.querySelector(':scope > .card.full > .card-header'));
+      var dg=document.getElementById('cpt2-diag'), c=dg&&dg.querySelector('.kpi-cell'); obs(c&&c.parentElement&&c.parentElement.parentElement); }
+    varrer(); var dg=document.getElementById('cpt2-diag'); if(dg && typeof MutationObserver!=='undefined') new MutationObserver(varrer).observe(dg,{childList:true}); setInterval(varrer,1000); })();
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', agendar); else agendar();
 })();
 </script>

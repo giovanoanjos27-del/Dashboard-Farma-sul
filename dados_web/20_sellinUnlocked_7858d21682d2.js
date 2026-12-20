@@ -17831,6 +17831,9 @@ function switchClient(id,btn){
     if(!_cptJa) setTimeout(function(){
       if(typeof _cpt2Render === 'function') _cpt2Render();
     }, 80);
+    /* 20/12/2026: o Diagnóstico pode ter sido desenhado com a CPT fechada (login/carga chamam cpt2SetFY) — esses cards nunca
+       passaram pelo "fixo" e o 1º quadro mostrava os cards brancos, fora do lugar, até o redesenho. Prende o que já está na tela agora. */
+    if(typeof window._kpiFixos === 'function'){ try{ window._kpiFixos(); }catch(e){ try{ console.error('[cpt] fixar na abertura', e); }catch(_){} } }
   } else if(!initialized[id]){
     initialized[id]=true;
     /* expd precisa de mais tempo para o canvas ganhar dimensões após display:none→block */
