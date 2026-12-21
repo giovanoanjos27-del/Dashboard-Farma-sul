@@ -8837,26 +8837,26 @@ const SELLIN_TOTAL_FY26 = {hist:128947, plan:133490.73, meta:87893, real:124028,
 
 /* ─── FY27 (acompanhamento ativo — Jul/26–Jun/27) ─── */
 const SELLIN_DATA_FY27 = [
-  { nome:'São João', label:'São João', cor:'#60a5fa', canal:'Rede', hist:23638, plan:36001.58, meta:29497, real:33602, hist_per:19461, verba:1300000,
+  { nome:'São João', label:'São João', cor:'#60a5fa', canal:'Rede', hist:23638, plan:36001.58, meta:29497, real:36920, hist_per:19461, verba:1300000,
     hist_m:[0,8132,3549,1659,1550,4571,1330,0,519,699,1001,628],
     plan_m:[3231,13671,35,500,7250,7250,1364.58,500,500,500,600,600],
     meta_m:[1848,3186,5886,9863,8714,0,0,0,0,0,0,0],
-    real_m:[3231,13671,1849,4324,7277,3250,0,0,0,0,0,0] },
+    real_m:[3231,13671,1849,4324,7277,6568,0,0,0,0,0,0] },
   { nome:'DD-Gaúcha', label:'DD-Gaúcha', cor:'#f97316', canal:'Indireto', hist:16407, plan:17324.65, meta:12543, real:12789, hist_per:9742, verba:500000,
     hist_m:[5094,2523,335,436,252,1102,1752,3585,165,484,283,396],
     plan_m:[274,8342,0,449.08,259.56,1135.06,1804.56,3692.55,169.95,498.52,291.49,407.88],
     meta_m:[1524,2171,3949,2540,2359,0,0,0,0,0,0,0],
     real_m:[274,8494,161,398,637,2825,0,0,0,0,0,0] },
-  { nome:'Panvel', label:'Panvel', cor:'#2dd4bf', canal:'Rede', hist:11423, plan:12182.16, meta:3437, real:5619, hist_per:3995, verba:450000,
+  { nome:'Panvel', label:'Panvel', cor:'#2dd4bf', canal:'Rede', hist:11423, plan:12182.16, meta:3437, real:5568, hist_per:3995, verba:450000,
     hist_m:[0,0,1573,213,465,1744,3869,2265,698,346,161,89],
     plan_m:[0,157,2099,0,479,1796.32,3985.07,2332.95,718.94,356.38,165.83,91.67],
     meta_m:[261,450,777,958,991,0,0,0,0,0,0,0],
-    real_m:[0,143,1365,14,914,3183,0,0,0,0,0,0] },
-  { nome:'DD-GAM', label:'DD-GAM', cor:'#34d399', canal:'Indireto', hist:49820, plan:50779.77, meta:25952, real:33058, hist_per:29038, verba:850000,
+    real_m:[0,143,1365,14,914,3132,0,0,0,0,0,0] },
+  { nome:'DD-GAM', label:'DD-GAM', cor:'#34d399', canal:'Indireto', hist:49820, plan:50779.77, meta:25952, real:32725, hist_per:29038, verba:850000,
     hist_m:[0,5256,7808,7258,5620,3096,11589,5598,2390,0,1208,0],
     plan_m:[17157,0,0,0,8065.54,3922.63,11683.26,4392.67,4028.13,0,1530.54,0],
     meta_m:[2198,3433,6422,6806,7093,0,0,0,0,0,0,0],
-    real_m:[17157,0,0,4998,4362,6541,0,0,0,0,0,0] },
+    real_m:[17157,0,0,4998,4362,6208,0,0,0,0,0,0] },
   { nome:'Nissei', label:'Nissei', cor:'#a78bfa', canal:'Rede', hist:10920, plan:11029.52, meta:6928, real:4193, hist_per:8371, verba:550000,
     hist_m:[0,3490,2145,1476,1170,90,2242,54,56,0,82,115],
     plan_m:[134,109,1943,2630.5,1943,1642,2311.5,55.67,57.74,0,84.54,118.56],
@@ -8873,8 +8873,8 @@ const SELLIN_DATA_FY27 = [
     meta_m:[850,1274,2379,14,14,0,0,0,0,0,0,0],
     real_m:[0,0,4407,0,0,0,0,0,0,0,0,0] }
 ];
-const SELLIN_TOTAL_FY27 = {hist:123785, plan:139143.13, meta:88107, real:97162, hist_per:81369, cres_hist:19.4, cres_meta:10.3, cx_falt:9055};
-var SELLIN_AFAT_FY27 = {"mes": 5, "ref": "21/12/2026", "c": {"DD-GAM": 150}};  /* gerado pelo cpfr_dados.py: caixas a faturar (E2E SCJ) por cliente */
+const SELLIN_TOTAL_FY27 = {hist:123785, plan:139143.13, meta:88107, real:100096, hist_per:81369, cres_hist:23.0, cres_meta:13.6, cx_falt:11989};
+var SELLIN_AFAT_FY27 = {"mes": 5, "ref": "21/12/2026", "c": {}};  /* gerado pelo cpfr_dados.py: caixas a faturar (E2E SCJ) por cliente */
 
 const SELLIN_MONTHS = ['JUL','AGO','SET','OUT','NOV','DEZ','JAN','FEV','MAR','ABR','MAI','JUN'];
 /* ── FY ativo (troca via setSellinFY) ─────────────────────────────────────
@@ -8989,8 +8989,7 @@ function renderSellinResumoTable(){
       +'<td style="padding:10px 8px;text-align:right;font-weight:700;color:'+cA+';">'+ating+'%</td>'
       +'<td style="padding:10px 8px;text-align:right;color:'+cP+';">'+(vsPlanNum>=0?'+':'')+vsPlan+'%</td>'
       +'<td style="padding:10px 8px;text-align:right;color:'+cH+';">'+(vsHistNum>=0?'+':'')+vsHist+'%</td>'
-      +'<td style="padding:10px 8px;text-align:right;color:#fbbf24;'+SEP+'">'+(metaMes>0?metaMes.toLocaleString('pt-BR'):'<span title="Meta BI do mês ainda não definida">—</span>')+'</td>'
-      +'<td style="padding:10px 8px;text-align:right;font-weight:700;color:'+cRM+';">'+realMesStr+atMes+afStr+'</td>'
+      +'<td style="padding:10px 8px;text-align:right;font-weight:700;color:'+cRM+';'+SEP+'">'+realMesStr+atMes+afStr+'</td>'
     +'</tr>';
   }).join('');
   el.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:11px;">'
@@ -9002,11 +9001,33 @@ function renderSellinResumoTable(){
     +'<th style="padding:8px;text-align:right;">% ATING</th>'
     +'<th style="padding:8px;text-align:right;">VS PLAN</th>'
     +'<th style="padding:8px;text-align:right;">VS HIST</th>'
-    +'<th style="padding:8px;text-align:right;'+SEP+'color:#fbbf24;">META '+mLbl+'</th>'
-    +'<th style="padding:8px;text-align:right;color:#34d399;">REAL '+mLbl+'</th>'
+    +'<th style="padding:8px;text-align:right;'+SEP+'color:#34d399;">REAL '+mLbl+'</th>'
     +'</tr></thead>'
     +'<tbody>'+rows+'</tbody>'
+    +_sellinResumoTotal(mIdx, SEP)
     +'</table>';
+}
+/* linha de subtotal do Resumo por cliente (soma dos clientes; % recalculados sobre os totais) */
+function _sellinResumoTotal(mIdx, SEP){
+  var sm=function(f){ return SELLIN_DATA.reduce(function(t,d){ return t+(f(d)||0); },0); };
+  var meta=sm(function(d){return d.meta;}), real=sm(function(d){return d.real;}), hist=sm(function(d){return d.hist_per;});
+  var plan=sm(function(d){ return d.plan_m ? d.plan_m.slice(0,mIdx+1).reduce(function(s,v){return s+(v||0);},0) : d.plan; });
+  var rMes=sm(function(d){ return d.real_m ? d.real_m[mIdx] : 0; });
+  var af=(typeof SELLIN_AFAT_FY27!=='undefined' && SELLIN_AFAT_FY27.mes===mIdx) ? sellinAfat() : 0;
+  var pc=function(a,b){ if(!(b>0)) return {t:'—',c:'#64748B'}; var v=(a/b-1)*100; return {t:(v>=0?'+':'')+v.toFixed(1)+'%',c:v>=0?'#34d399':'#ef4444'}; };
+  var at=meta>0?real/meta*100:0, vp=pc(real,plan), vh=pc(real,hist);
+  var td='padding:10px 8px;text-align:right;font-weight:800;';
+  var afStr = af>0 ? '<div style="font-size:9px;color:#67e8f9;font-weight:600;margin-top:2px;">+'+af.toLocaleString('pt-BR')+' a faturar → tend. '+(rMes+af).toLocaleString('pt-BR')+'</div>' : '';
+  return '<tfoot><tr style="border-top:2px solid rgba(94,153,208,0.35);background:rgba(94,153,208,0.08);">'
+    +'<td style="padding:10px 8px;font-weight:800;">TOTAL</td>'
+    +'<td style="padding:10px 8px;"></td>'
+    +'<td style="'+td+'color:#fbbf24;">'+meta.toLocaleString('pt-BR')+'</td>'
+    +'<td style="'+td+'color:#34d399;">'+real.toLocaleString('pt-BR')+'</td>'
+    +'<td style="'+td+'color:'+(at>=100?'#34d399':'#ef4444')+';">'+(meta>0?at.toFixed(1)+'%':'—')+'</td>'
+    +'<td style="'+td+'color:'+vp.c+';">'+vp.t+'</td>'
+    +'<td style="'+td+'color:'+vh.c+';">'+vh.t+'</td>'
+    +'<td style="'+td+'color:'+(rMes>0?'#34d399':'#64748B')+';'+SEP+'">'+(rMes>0?rMes.toLocaleString('pt-BR'):'—')+afStr+'</td>'
+  +'</tr></tfoot>';
 }
 
 

@@ -62,7 +62,16 @@ function cpt2MesesInit(){
   cpt2MesesSync();
 }
 function cpt2MesesToggle(ev){ if(ev) ev.stopPropagation(); cpt2MesesInit(); var p = document.getElementById('cpt2-mes-pop'); p.style.display = p.style.display === 'none' ? 'block' : 'none'; }
+/* meses do período nomeado (FY27, Q1, Q2, FY26, 2026): as caixas do menu Meses mostram o que está valendo na tela */
+function _cpt2MesesDoFY(f){
+  var L = CPT2_MES_ALL.length - 1, a, b;
+  if(f === 'YTD26'){ a = 18; b = L; } else if(f === 'FY26'){ a = 12; b = 23; } else if(f === 'Q1'){ a = 24; b = Math.min(26, L); }
+  else if(f === 'Q2'){ a = 27; b = Math.min(29, L); } else { a = 24; b = L; }
+  if(typeof CPT2_MARCA_SEL !== 'undefined' && CPT2_MARCA_SEL && CPT2_MARCA_SEL !== 'CONC' && f === 'FY27') b = Math.min(b, 24 + CPT2_MARCA_POS.length / 2 - 1);
+  var s = []; for(var i = a; i <= b; i++) s.push(i); return s;
+}
 function cpt2MesesSync(){
+  if(CPT2_FY !== 'PER') CPT2_PER_SEL = _cpt2MesesDoFY(CPT2_FY);
   var mk = typeof CPT2_MARCA_SEL !== 'undefined' && CPT2_MARCA_SEL && CPT2_MARCA_SEL !== 'CONC';
   [].forEach.call(document.querySelectorAll('.cpt2-mes-ck'), function(c){ var i = +c.value; c.checked = CPT2_PER_SEL.indexOf(i) >= 0; c.disabled = (mk && i < 24) || (!c.checked && CPT2_PER_SEL.length >= 12); c.parentElement.style.opacity = c.disabled ? '0.4' : '1'; });
   var b = document.getElementById('cpt2-mes-btn'); if(b) b.textContent = (CPT2_FY === 'PER' ? _c2PerLbl(CPT2_PER_SEL) : 'Meses') + ' ▾';
@@ -74,9 +83,12 @@ function cpt2MesesCk(){
   cpt2SetFY('PER');
 }
 function cpt2MesesAtalho(t){
-  var L = CPT2_MES_ALL.length - 1, s = [];
-  if(t === 'ano') for(var i = 18; i <= L; i++) s.push(i); else if(t === 'fy') for(var j = 24; j <= L; j++) s.push(j);
-  CPT2_PER_SEL = s; if(s.length) cpt2SetFY('PER'); else cpt2MesesSync();
+  /* atalhos = períodos nomeados, para o seletor Período mostrar o mesmo (2026 · Jan–último / FY27 · Jul–último) */
+  var _mk = typeof CPT2_MARCA_SEL !== 'undefined' && CPT2_MARCA_SEL && CPT2_MARCA_SEL !== 'CONC';
+  if(t === 'ano'){ if(_mk){ CPT2_PER_SEL = _cpt2MesesDoFY('FY27'); cpt2SetFY('PER'); } else cpt2SetFY('YTD26'); return; }
+  if(t === 'fy'){ cpt2SetFY('FY27'); return; }
+  /* Limpar: só desmarca as caixas; a tela segue no período atual até marcar um mês */
+  [].forEach.call(document.querySelectorAll('.cpt2-mes-ck'), function(c){ c.checked = false; c.disabled = _mk && +c.value < 24; c.parentElement.style.opacity = c.disabled ? '0.4' : '1'; });
 }
 function cpt2BuildView(){
   var N = CPT2_FAB_ALL[0].length, cfg; try{ cpt2MesesInit(); }catch(e){}
