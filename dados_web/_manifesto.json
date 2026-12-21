@@ -38,9 +38,9 @@
   },
   {
    "bloco": 20,
-   "arquivo": "20_sellinUnlocked_38ebc281f578.js",
-   "bytes": 11453528,
-   "sha256_12": "38ebc281f578",
+   "arquivo": "20_sellinUnlocked_cfcb7b44b34d.js",
+   "bytes": 11453861,
+   "sha256_12": "cfcb7b44b34d",
    "atributos": ""
   },
   {
@@ -59,23 +59,23 @@
   },
   {
    "bloco": 28,
-   "arquivo": "28_CPT2_KEYS_853cfa12bbe2.js",
-   "bytes": 14072067,
-   "sha256_12": "853cfa12bbe2",
+   "arquivo": "28_CPT2_KEYS_74ab282fbc9e.js",
+   "bytes": 14188187,
+   "sha256_12": "74ab282fbc9e",
    "atributos": ""
   },
   {
    "bloco": 29,
-   "arquivo": "29_CPT_PM_MES_abad9dfd4de5.js",
-   "bytes": 2435531,
-   "sha256_12": "abad9dfd4de5",
+   "arquivo": "29_CPT_PM_MES_fb8c99ada268.js",
+   "bytes": 2430751,
+   "sha256_12": "fb8c99ada268",
    "atributos": ""
   },
   {
    "bloco": 32,
-   "arquivo": "32_cpt2ChartFab_e704b7e3db91.js",
-   "bytes": 667346,
-   "sha256_12": "e704b7e3db91",
+   "arquivo": "32_cpt2ChartFab_0578f096212b.js",
+   "bytes": 600430,
+   "sha256_12": "0578f096212b",
    "atributos": ""
   },
   {

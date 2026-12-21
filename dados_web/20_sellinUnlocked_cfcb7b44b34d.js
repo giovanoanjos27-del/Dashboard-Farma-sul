@@ -10179,6 +10179,8 @@ function renderSellinCards(){
 }
 
 function renderSellinVerbas(){
+  /* 21/12/2026: card de Verbas/Investimentos retirado do Sell In; nada a desenhar */
+  var _w = document.getElementById('sellin-verbas-wrap'); if(_w) _w.innerHTML = ''; return;
   var verbas = [
     {cliente:'Dimed/Panvel', val:690168,  pct_fat:25, cor:'#67e8f9'},
     {cliente:'São João',     val:662905,  pct_fat:12, cor:'#60a5fa'},
@@ -10205,7 +10207,9 @@ function renderSellinVerbas(){
     +'</div>';
   }).join('');
 
-  wrap.innerHTML = '<div>'
+  /* 21/12/2026: lista e rosca das Liberações por Cliente FY26 retiradas; o wrap fica só com o Investimentos Q4 */
+  wrap.innerHTML = '';
+  if(false) wrap.innerHTML = '<div>'
     +'<div style="font-size:11px;color:#94A3B8;margin-bottom:10px;">Investimento por cliente · Total R$ '+Math.round(total/1000).toLocaleString("pt-BR")+"K (12% sobre faturado)</div>"
     +listHtml
   +'</div>'
