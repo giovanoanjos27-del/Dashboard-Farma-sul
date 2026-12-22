@@ -24,9 +24,9 @@
   },
   {
    "bloco": 10,
-   "arquivo": "10_CPFR_DATA_419c24f9f070.js",
-   "bytes": 5467816,
-   "sha256_12": "419c24f9f070",
+   "arquivo": "10_CPFR_DATA_8e0c17121dbc.js",
+   "bytes": 4990719,
+   "sha256_12": "8e0c17121dbc",
    "atributos": " id=\"cpfr-data\""
   },
   {
@@ -38,9 +38,9 @@
   },
   {
    "bloco": 20,
-   "arquivo": "20_sellinUnlocked_8bebbebd2d5b.js",
-   "bytes": 11454477,
-   "sha256_12": "8bebbebd2d5b",
+   "arquivo": "20_sellinUnlocked_1677782d011c.js",
+   "bytes": 11454460,
+   "sha256_12": "1677782d011c",
    "atributos": ""
   },
   {
@@ -87,9 +87,9 @@
   },
   {
    "bloco": 36,
-   "arquivo": "36_OP1_d97c83e908a4.js",
-   "bytes": 111258,
-   "sha256_12": "d97c83e908a4",
+   "arquivo": "36_OP1_7253d55ac2c9.js",
+   "bytes": 111240,
+   "sha256_12": "7253d55ac2c9",
    "atributos": ""
   },
   {
