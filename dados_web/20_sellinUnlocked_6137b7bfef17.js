@@ -8874,7 +8874,7 @@ const SELLIN_DATA_FY27 = [
     real_m:[0,0,4407,0,0,0,0,0,0,0,0,0] }
 ];
 const SELLIN_TOTAL_FY27 = {hist:123785, plan:139143.13, meta:102034, real:100221, hist_per:81369, cres_hist:23.2, cres_meta:-1.8, cx_falt:-1813};
-var SELLIN_AFAT_FY27 = {"mes": 5, "ref": "23/12/2026", "c": {}};  /* gerado pelo cpfr_dados.py: caixas a faturar (E2E SCJ) por cliente */
+var SELLIN_AFAT_FY27 = {"mes": 5, "ref": "23/12/2026", "c": {"São João": 125}};  /* gerado pelo cpfr_dados.py: caixas a faturar (E2E SCJ) por cliente */
 
 const SELLIN_MONTHS = ['JUL','AGO','SET','OUT','NOV','DEZ','JAN','FEV','MAR','ABR','MAI','JUN'];
 /* ── FY ativo (troca via setSellinFY) ─────────────────────────────────────
