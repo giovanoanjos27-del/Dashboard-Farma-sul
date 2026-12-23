@@ -24,7 +24,7 @@ function slDoh(e,v){ return v>0 ? e/(v/30) : null; }
 function slSit(e,v){ if(e<=0) return v>0 ? 'rup' : 'sv0'; if(v<=0) return 'sv'; var d=slDoh(e,v); return d<15 ? 'baixo' : d>90 ? 'alto' : 'ok'; }
 var SL_SIT = {rup:['Ruptura','t-rup'], baixo:['DOH < 15','t-baixo'], ok:['OK','t-ok'], alto:['DOH > 90','t-alto'], sv:['Sem venda 30d','t-sv'], sv0:['Sem estoque e sem venda','t-sv']};
 /* 23/12/2026: cliente com lista de itens ativos (São João) abre só com eles; o filtro Itens mostra os inativos */
-function slAt(C, si){ if(!C.ativos || SL.at==='t') return true; var A=C.ativos; if(!A.m){ A.m={}; A.e.forEach(function(k){ A.m[k]=1; }); } var on=!!A.m[String(C.skus[si][2]||'').replace(/^0+/,'')]; return SL.at==='i' ? !on : on; }
+function slAt(C, si){ if((!C.ativos && !C.inativos) || SL.at==='t') return true; if(!C.ativos){ var x=C.inativos.e.indexOf(String(C.skus[si][2]||'').replace(/^0+/,''))>=0; return SL.at==='i' ? x : !x; } var A=C.ativos; if(!A.m){ A.m={}; A.e.forEach(function(k){ A.m[k]=1; }); } var on=!!A.m[String(C.skus[si][2]||'').replace(/^0+/,'')]; return SL.at==='i' ? !on : on; }
 function slDados(){ if(!SL.cli) return null; return slC(SL.cli); }
 function slSel(id, ops, val, todos){ var s=document.getElementById(id); if(!s) return;
   s.innerHTML = '<option value="">'+todos+'</option>' + ops.map(function(o){ var v=Array.isArray(o)?o[0]:o, t=Array.isArray(o)?o[1]:o; return '<option value="'+slEsc(v)+'"'+(String(v)===String(val)?' selected':'')+'>'+slEsc(t)+'</option>'; }).join(''); }
@@ -66,7 +66,7 @@ function slMonta(C){
     + '<label>Cidade<select id="sl-cid" onchange="SL.cid=this.value;SL.loja=\'\';slOpcoes();slTabela()"></select></label>'
     + '<label>Loja<select id="sl-loja" onchange="SL.loja=this.value;slTabela()"></select></label>'
     + '<label>Marca<select id="sl-marca" onchange="SL.marca=this.value;SL.prod=\'\';slOpcoes();slTabela()"></select></label>'
-    + (C.ativos ? '<label>Itens<select id="sl-at" onchange="SL.at=this.value;SL.prod=\'\';slOpcoes();slTabela()"><option value="">Só ativos</option><option value="i">Só inativos</option><option value="t">Todos</option></select></label>' : '')
+    + (C.ativos || C.inativos ? '<label>Itens<select id="sl-at" onchange="SL.at=this.value;SL.prod=\'\';slOpcoes();slTabela()"><option value="">Só ativos</option><option value="i">Só inativos</option><option value="t">Todos</option></select></label>' : '')
     + '<label>Produto<select id="sl-prod" onchange="SL.prod=this.value;SL.ord=null;slTabela()"></select></label>'
     + '<label>Situação<select id="sl-sit" onchange="SL.sit=this.value;slTabela()"><option value="">Todas</option><option value="rup">Ruptura (sem estoque, com venda)</option><option value="baixo">DOH &lt; 15 dias</option><option value="ok">OK (15–90 dias)</option><option value="alto">DOH &gt; 90 dias</option><option value="sv">Com estoque, sem venda 30d</option></select></label>'
     + '<label>Buscar<input id="sl-busca" placeholder="loja ou SKU…" oninput="SL.busca=this.value;slTabela()"></label>'
