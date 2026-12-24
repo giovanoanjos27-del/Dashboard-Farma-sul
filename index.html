@@ -2831,7 +2831,6 @@ function loginClearError(){
 }
 
 
-/* === SEGURANCA: verbas modal === */
 function doLogin(){
   if(_loginBlocked){
     var _be=document.getElementById('login-error');
@@ -5501,20 +5500,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 </script>
-
-  <!-- VERBAS -->
-  <!-- 21/12/2026: card de Verbas/Investimentos (Liberações FY26 e Investimentos Q4) retirado a pedido do Giovano; os elementos ficam ocultos só para o openVerbasPwd não quebrar -->
-  <div id="card-verbas" class="card full" style="display:none !important;" aria-hidden="true">
-    <!-- Placeholder bloqueado -->
-    <div id="verbas-locked" style="display:none;padding:60px 40px;text-align:center;background:rgba(251,191,36,0.03);border-radius:12px;margin:20px;">
-      <div style="font-size:48px;margin-bottom:16px;">🔒</div>
-      <div style="font-size:16px;font-weight:700;color:#fbbf24;margin-bottom:8px;">Conteúdo Protegido</div>
-      <div style="font-size:13px;color:#94A3B8;margin-bottom:24px;">Esta seção contém informações confidenciais sobre verbas e investimentos.</div>
-      <button onclick="openVerbasPwd()" style="padding:12px 32px;border-radius:8px;border:none;background:#fbbf24;color:#0a1218;cursor:pointer;font-weight:700;font-family:inherit;font-size:14px;">🔓 Desbloquear</button>
-    </div>
-    <!-- Conteúdo real (oculto) -->
-    <div id="sellin-verbas-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;"></div>
-  </div>
 
   <!-- UPLOAD MODAL -->
   <div id="sellin-upload-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;align-items:center;justify-content:center;" onclick="if(event.target===this)this.style.display='none'">
@@ -9873,7 +9858,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 
 <script src="dados_web/19_nsMetaMetric_42eb96ddc802.js" data-web-leve=""></script>
-<script src="dados_web/20_sellinUnlocked_39a9169cc266.js" data-web-leve=""></script>
+<script src="dados_web/20_sellinUnlocked_2c89dcf6bb71.js" data-web-leve=""></script>
 
 <!-- ═══ SELL IN PASSWORD MODAL ═══ -->
 <div id="sellin-pwd-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">
@@ -9886,21 +9871,6 @@ document.addEventListener('DOMContentLoaded', function(){
     <div style="display:flex;gap:10px;">
       <button onclick="closeSellinPwd()" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(234,179,8,0.15);background:transparent;color:#94A3B8;cursor:pointer;font-family:inherit;font-size:13px;">Cancelar</button>
       <button onclick="checkSellinPwd()" style="flex:1;padding:10px;border-radius:8px;border:none;background:#34d399;color:#0a1218;cursor:pointer;font-weight:700;font-family:inherit;font-size:13px;">Entrar</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ VERBAS PASSWORD MODAL ═══ -->
-<div id="verbas-pwd-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">
-  <div style="background:#161B22;border:1px solid rgba(251,191,36,0.3);border-radius:16px;padding:32px 40px;width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
-    <div style="font-size:28px;margin-bottom:12px;">🔒</div>
-    <div style="font-size:16px;font-weight:700;color:#fbbf24;margin-bottom:6px;">Verbas — Acesso Restrito</div>
-    <div style="font-size:12px;color:#94A3B8;margin-bottom:24px;">Esta seção contém dados confidenciais de verbas.<br>Digite a senha para continuar.</div>
-    <input id="verbas-pwd-input" type="password" placeholder="Senha" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid rgba(234,179,8,0.15);background:rgba(255,255,255,0.09);color:#e2e8f0;font-size:14px;font-family:inherit;outline:none;box-sizing:border-box;margin-bottom:8px;" onkeydown="if(event.key==='Enter') checkVerbasPwd()">
-    <div id="verbas-pwd-error" style="font-size:11px;color:#06b6d4;margin-bottom:12px;min-height:16px;"></div>
-    <div style="display:flex;gap:10px;">
-      <button onclick="closeVerbasPwd()" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(234,179,8,0.15);background:transparent;color:#94A3B8;cursor:pointer;font-family:inherit;font-size:13px;">Cancelar</button>
-      <button onclick="checkVerbasPwd()" style="flex:1;padding:10px;border-radius:8px;border:none;background:#fbbf24;color:#0a1218;cursor:pointer;font-weight:700;font-family:inherit;font-size:13px;">Entrar</button>
     </div>
   </div>
 </div>
@@ -10399,7 +10369,7 @@ function parseAndApplyExcel(file) {
          4. SO_SellIn → SELLIN_DATA
          Rotas fixas (Planilha_Mestre_FarmaSul_Giovano → SO_SellIn):
            col 0=Cliente · col 2=Hist · col 3=Plan · col 4=Meta BI
-           col 5=Real annual · col 8=Verba
+           col 5=Real annual
            cols  9-20 = hist_m (JUL..JUN) · cols 21-32 = plan_m
            cols 33-44 = meta_m            · cols 45-56 = real_m
          PROTEÇÃO: células real_m usam fórmulas dinâmicas (Excel 365 spill)
@@ -10431,12 +10401,11 @@ function parseAndApplyExcel(file) {
             if (!_sd) continue;
             /* Totais anuais — fórmulas simples, SheetJS lê corretamente */
             var _nh = _sn(_row[2]), _np = _sn(_row[3]), _nm4 = _sn(_row[4]);
-            var _nr = _sn(_row[5]), _nv = _sn(_row[8]);
+            var _nr = _sn(_row[5]);
             if (_nh) _sd.hist  = _nh;
             if (_np) _sd.plan  = _np;
             if (_nm4)_sd.meta  = _nm4;
             if (_nr) _sd.real  = _nr;
-            if (_nv) _sd.verba = _nv;
             /* Arrays mensais — estratégia preservação anti-fórmula-dinâmica:
                se SheetJS retornar 0 mas dashboard já tem valor → preservar. */
             var _fields = [
@@ -10821,12 +10790,12 @@ function saveDashboard() {
         parts.push('(function(){'
           +'var _nd='+ser(SELLIN_DATA.map(function(d){
               return {nome:d.nome,hist:d.hist,plan:d.plan,meta:d.meta,
-                      real:d.real,verba:d.verba,hist_per:d.hist_per||d.hist||0,
+                      real:d.real,hist_per:d.hist_per||d.hist||0,
                       hist_m:d.hist_m,plan_m:d.plan_m,meta_m:d.meta_m,real_m:d.real_m};
             }))+';'
           +'_nd.forEach(function(nd,i){'
           +'var d=SELLIN_DATA[i];if(!d)return;'
-          +'d.hist=nd.hist;d.plan=nd.plan;d.meta=nd.meta;d.real=nd.real;d.verba=nd.verba;d.hist_per=nd.hist_per||nd.hist||0;'
+          +'d.hist=nd.hist;d.plan=nd.plan;d.meta=nd.meta;d.real=nd.real;d.hist_per=nd.hist_per||nd.hist||0;'
           +'["hist_m","plan_m","meta_m","real_m"].forEach(function(k){'
           +'  d[k].splice(0,d[k].length);(nd[k]||[]).forEach(function(v){d[k].push(v);});'
           +'});'
@@ -10853,9 +10822,6 @@ function saveDashboard() {
         /* Restaurar ponteiros SELLIN_DATA/TOTAL para o FY correto */
         parts.push('SELLIN_DATA=(SELLIN_FY_ATUAL===\'FY26\'?SELLIN_DATA_FY26:SELLIN_DATA_FY27);');
         parts.push('SELLIN_TOTAL=(SELLIN_FY_ATUAL===\'FY26\'?SELLIN_TOTAL_FY26:SELLIN_TOTAL_FY27);');
-      }
-      if(typeof VERBAS_TOTAL!=='undefined'){
-        parts.push('VERBAS_TOTAL='+ser(VERBAS_TOTAL)+';');
       }
       /* ── KPIS_CONFIG (cards KPI — atualizado via Excel KPIs_Cards) ─ */
       if(typeof KPIS_CONFIG!=='undefined'){

@@ -2511,7 +2511,6 @@ function loginClearError(){
 }
 
 
-/* === SEGURANCA: verbas modal === */
 function doLogin(){
   if(_loginBlocked){
     var _be=document.getElementById('login-error');
@@ -17570,20 +17569,6 @@ const DN_INTOC_GRUPOS = {
 <script>
 </script>
 
-  <!-- VERBAS -->
-  <!-- 21/12/2026: card de Verbas/Investimentos (Liberações FY26 e Investimentos Q4) retirado a pedido do Giovano; os elementos ficam ocultos só para o openVerbasPwd não quebrar -->
-  <div id="card-verbas" class="card full" style="display:none !important;" aria-hidden="true">
-    <!-- Placeholder bloqueado -->
-    <div id="verbas-locked" style="display:none;padding:60px 40px;text-align:center;background:rgba(251,191,36,0.03);border-radius:12px;margin:20px;">
-      <div style="font-size:48px;margin-bottom:16px;">🔒</div>
-      <div style="font-size:16px;font-weight:700;color:#fbbf24;margin-bottom:8px;">Conteúdo Protegido</div>
-      <div style="font-size:13px;color:#94A3B8;margin-bottom:24px;">Esta seção contém informações confidenciais sobre verbas e investimentos.</div>
-      <button onclick="openVerbasPwd()" style="padding:12px 32px;border-radius:8px;border:none;background:#fbbf24;color:#0a1218;cursor:pointer;font-weight:700;font-family:inherit;font-size:14px;">🔓 Desbloquear</button>
-    </div>
-    <!-- Conteúdo real (oculto) -->
-    <div id="sellin-verbas-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;"></div>
-  </div>
-
   <!-- UPLOAD MODAL -->
   <div id="sellin-upload-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:9999;align-items:center;justify-content:center;" onclick="if(event.target===this)this.style.display='none'">
     <div style="background:#161B22;border:1px solid rgba(52,211,153,0.3);border-radius:16px;padding:28px;width:560px;max-width:90vw;max-height:80vh;overflow-y:auto;">
@@ -32001,42 +31986,42 @@ var obShareChart=null, obPrecoChart=null, obVendasChart=null;
 /* ═══════════ SELL IN FARMA SUL ═══════════ */
 /* ─── FY26 (histórico — Jul/25–Jun/26) ─── */
 const SELLIN_DATA_FY26 = [
-  { nome:'São João', label:'São João', cor:'#60a5fa', canal:'Rede', hist:29814, plan:32064, meta:23301, real:24141, hist_per:29814, verba:662905,
+  { nome:'São João', label:'São João', cor:'#60a5fa', canal:'Rede', hist:29814, plan:32064, meta:23301, real:24141, hist_per:29814,
     hist_m:[1281,5598,1015,9960,5409,3435,497,915,317,75,533,779],
     plan_m:[8500,0,0,10707,5814.68,3692.62,534.27,983.62,340.77,80.62,572.98,837.42],
     meta_m:[1158,3483,1867,4226,3428,3967,1540,1253,1085,644,650,0],
     real_m:[0,8132,3549,1659,1550,4571,1330,0,519,699,1001,628] },
-  { nome:'DD-Gaúcha', label:'DD-Gaúcha', cor:'#f97316', canal:'Indireto', hist:24177, plan:25433.05, meta:14099, real:16427, hist_per:24177, verba:285636,
+  { nome:'DD-Gaúcha', label:'DD-Gaúcha', cor:'#f97316', canal:'Indireto', hist:24177, plan:25433.05, meta:14099, real:16427, hist_per:24177,
     hist_m:[1441,11854,1041,765,2026,2293,1990,490,944,960,193,180],
     plan_m:[15100,0,0,803.25,2127.3,2407.65,2089.5,514.5,991.2,1008,202.65,189],
     meta_m:[1707,2251,2213,1286,1096,1226,1023,1177,730,731,659,0],
     real_m:[5094,2523,335,436,252,1102,1752,3585,165,484,283,396] },
-  { nome:'Panvel', label:'Panvel', cor:'#2dd4bf', canal:'Rede', hist:11158, plan:13177.2, meta:9233, real:11334, hist_per:11158, verba:690168,
+  { nome:'Panvel', label:'Panvel', cor:'#2dd4bf', canal:'Rede', hist:11158, plan:13177.2, meta:9233, real:11334, hist_per:11158,
     hist_m:[997,0,0,826,482,651,1433,2084,3364,166,970,185],
     plan_m:[500,500,1000,909,530,716,1576.3,2292.4,3700.4,182.6,1067,203.5],
     meta_m:[173,268,838,643,452,579,1769,2062,1081,731,637,0],
     real_m:[0,0,1573,213,465,1744,3869,2265,698,346,161,89] },
-  { nome:'DD-GAM', label:'DD-GAM', cor:'#34d399', canal:'Indireto', hist:36721, plan:38657.2, meta:25964, real:49823, hist_per:36721, verba:493402,
+  { nome:'DD-GAM', label:'DD-GAM', cor:'#34d399', canal:'Indireto', hist:36721, plan:38657.2, meta:25964, real:49823, hist_per:36721,
     hist_m:[0,10211,170,3536,5744,3440,4359,1701,5586,930,101,943],
     plan_m:[0,11000,0,3713,6031.2,3612,4576.95,1786.05,5865.3,976.5,106.05,990.15],
     meta_m:[1539,1803,2293,3122,2495,2954,3125,3690,2197,1449,1297,0],
     real_m:[0,5256,7808,7258,5620,3096,11589,5598,2390,0,1208,0] },
-  { nome:'Nissei', label:'Nissei', cor:'#a78bfa', canal:'Rede', hist:9805, plan:10539.78, meta:6252, real:10805, hist_per:9805, verba:414000,
+  { nome:'Nissei', label:'Nissei', cor:'#a78bfa', canal:'Rede', hist:9805, plan:10539.78, meta:6252, real:10805, hist_per:9805,
     hist_m:[0,0,3831,593,1133,1131,0,865,736,494,792,230],
     plan_m:[0,4118,0,637,1218,1216,0,929.88,791.2,531.05,851.4,247.25],
     meta_m:[523,699,699,653,572,644,412,472,257,698,623,0],
     real_m:[0,3490,2145,1476,1170,90,2242,54,56,0,82,115] },
-  { nome:'DD-Riomed', label:'DD-Riomed', cor:'#fb923c', canal:'Indireto', hist:7100, plan:7482.2, meta:4138, real:6332, hist_per:7100, verba:200479,
+  { nome:'DD-Riomed', label:'DD-Riomed', cor:'#fb923c', canal:'Indireto', hist:7100, plan:7482.2, meta:4138, real:6332, hist_per:7100,
     hist_m:[0,1852,2884,1758,0,0,23,12,0,193,378,0],
     plan_m:[0,5000,0,1845.9,0,0,24.15,12.6,0,202.65,396.9,0],
     meta_m:[713,899,724,357,309,347,43,71,55,333,287,0],
     real_m:[0,3743,296,0,1650,238,0,0,405,0,0,110] },
-  { nome:'Clamed', label:'Clamed', cor:'#f472b6', canal:'Rede', hist:7646, plan:8411, meta:3740, real:5135, hist_per:7646, verba:125250,
+  { nome:'Clamed', label:'Clamed', cor:'#f472b6', canal:'Rede', hist:7646, plan:8411, meta:3740, real:5135, hist_per:7646,
     hist_m:[0,0,7456,190,0,0,0,0,0,0,0,0],
     plan_m:[0,0,8202,209,0,0,0,0,0,0,0,0],
     meta_m:[995,1261,906,54,44,51,7,85,132,104,101,0],
     real_m:[0,0,4731,80,0,24,300,0,0,0,0,0] },
-  { nome:'Peniel', label:'Peniel', cor:'#94a3b8', canal:'Indireto', hist:2227, plan:2407.2, meta:1166, real:240, hist_per:2227, verba:7500,
+  { nome:'Peniel', label:'Peniel', cor:'#94a3b8', canal:'Indireto', hist:2227, plan:2407.2, meta:1166, real:240, hist_per:2227,
     hist_m:[210,0,1153,460,105,0,0,299,0,0,0,0],
     plan_m:[0,1500,0,483,110.25,0,0,313.95,0,0,0,0],
     meta_m:[205,273,206,87,68,82,86,104,51,4,0,0],
@@ -32046,37 +32031,37 @@ const SELLIN_TOTAL_FY26 = {hist:128947, plan:133490.73, meta:87893, real:124028,
 
 /* ─── FY27 (acompanhamento ativo — Jul/26–Jun/27) ─── */
 const SELLIN_DATA_FY27 = [
-  { nome:'São João', label:'São João', cor:'#60a5fa', canal:'Rede', hist:23638, plan:36001.58, meta:32689, real:37045, hist_per:19461, verba:1300000,
+  { nome:'São João', label:'São João', cor:'#60a5fa', canal:'Rede', hist:23638, plan:36001.58, meta:32689, real:37045, hist_per:19461,
     hist_m:[0,8132,3549,1659,1550,4571,1330,0,519,699,1001,628],
     plan_m:[3231,13671,35,500,7250,7250,1364.58,500,500,500,600,600],
     meta_m:[1848,3186,5886,9863,8714,3192,0,0,0,0,0,0],
     real_m:[3231,13671,1849,4324,7277,6693,0,0,0,0,0,0] },
-  { nome:'DD-Gaúcha', label:'DD-Gaúcha', cor:'#f97316', canal:'Indireto', hist:16407, plan:17324.65, meta:13347, real:12789, hist_per:9742, verba:500000,
+  { nome:'DD-Gaúcha', label:'DD-Gaúcha', cor:'#f97316', canal:'Indireto', hist:16407, plan:17324.65, meta:13347, real:12789, hist_per:9742,
     hist_m:[5094,2523,335,436,252,1102,1752,3585,165,484,283,396],
     plan_m:[274,8342,0,449.08,259.56,1135.06,1804.56,3692.55,169.95,498.52,291.49,407.88],
     meta_m:[1524,2171,3949,2540,2359,804,0,0,0,0,0,0],
     real_m:[274,8494,161,398,637,2825,0,0,0,0,0,0] },
-  { nome:'Panvel', label:'Panvel', cor:'#2dd4bf', canal:'Rede', hist:11423, plan:12182.16, meta:4454, real:5568, hist_per:3995, verba:450000,
+  { nome:'Panvel', label:'Panvel', cor:'#2dd4bf', canal:'Rede', hist:11423, plan:12182.16, meta:4454, real:5568, hist_per:3995,
     hist_m:[0,0,1573,213,465,1744,3869,2265,698,346,161,89],
     plan_m:[0,157,2099,0,479,1796.32,3985.07,2332.95,718.94,356.38,165.83,91.67],
     meta_m:[261,450,777,958,991,1017,0,0,0,0,0,0],
     real_m:[0,143,1365,14,914,3132,0,0,0,0,0,0] },
-  { nome:'DD-GAM', label:'DD-GAM', cor:'#34d399', canal:'Indireto', hist:49820, plan:50779.77, meta:33068, real:32725, hist_per:29038, verba:850000,
+  { nome:'DD-GAM', label:'DD-GAM', cor:'#34d399', canal:'Indireto', hist:49820, plan:50779.77, meta:33068, real:32725, hist_per:29038,
     hist_m:[0,5256,7808,7258,5620,3096,11589,5598,2390,0,1208,0],
     plan_m:[17157,0,0,0,8065.54,3922.63,11683.26,4392.67,4028.13,0,1530.54,0],
     meta_m:[2198,3433,6422,6806,7093,7116,0,0,0,0,0,0],
     real_m:[17157,0,0,4998,4362,6208,0,0,0,0,0,0] },
-  { nome:'Nissei', label:'Nissei', cor:'#a78bfa', canal:'Rede', hist:10920, plan:11029.52, meta:7895, real:4193, hist_per:8371, verba:550000,
+  { nome:'Nissei', label:'Nissei', cor:'#a78bfa', canal:'Rede', hist:10920, plan:11029.52, meta:7895, real:4193, hist_per:8371,
     hist_m:[0,3490,2145,1476,1170,90,2242,54,56,0,82,115],
     plan_m:[134,109,1943,2630.5,1943,1642,2311.5,55.67,57.74,0,84.54,118.56],
     meta_m:[863,1251,2761,1050,1003,967,0,0,0,0,0,0],
     real_m:[134,0,81,3978,0,0,0,0,0,0,0,0] },
-  { nome:'DD-Riomed', label:'DD-Riomed', cor:'#fb923c', canal:'Indireto', hist:6442, plan:6690.45, meta:5934, real:3494, hist_per:5927, verba:150000,
+  { nome:'DD-Riomed', label:'DD-Riomed', cor:'#fb923c', canal:'Indireto', hist:6442, plan:6690.45, meta:5934, real:3494, hist_per:5927,
     hist_m:[0,3743,296,0,1650,238,0,0,405,0,0,110],
     plan_m:[0,4160,0,0,2000,0,0,0,417.15,0,0,113.3],
     meta_m:[657,974,1838,875,875,715,0,0,0,0,0,0],
     real_m:[0,0,3198,75,45,176,0,0,0,0,0,0] },
-  { nome:'Clamed', label:'Clamed', cor:'#f472b6', canal:'Rede', hist:5135, plan:5135, meta:4647, real:4407, hist_per:4835, verba:300000,
+  { nome:'Clamed', label:'Clamed', cor:'#f472b6', canal:'Rede', hist:5135, plan:5135, meta:4647, real:4407, hist_per:4835,
     hist_m:[0,0,4731,80,0,24,300,0,0,0,0,0],
     plan_m:[0,5135,0,0,0,0,0,0,0,0,0,0],
     meta_m:[850,1274,2379,14,14,116,0,0,0,0,0,0],
@@ -32093,7 +32078,6 @@ var SELLIN_DATA          = SELLIN_DATA_FY27;
 var SELLIN_TOTAL         = SELLIN_TOTAL_FY27;
 var SELLIN_MES_ATUAL     = 5;        // DEZ/26 (Real pela planilha META BI X REAL GIOVANO_dez; Meta BI de Dez ainda sem valor)
 var SELLIN_MES_ATUAL_LBL = 'DEZ/26'; // label exibido na coluna
-var VERBAS_TOTAL = 2879340;
 
 var sellinFilter  = 'todos';
 var sellinMode    = 'abs';
@@ -33091,7 +33075,6 @@ function initSellin(){
   renderSellinMensalChart();
   renderSellinResumoTable();
   renderSellinCards();
-  renderSellinVerbas();
   // Evolução Mensal de Positivação GAM + Gaúcha
   setTimeout(function(){ if(typeof renderMensalPos==='function') renderMensalPos(); }, 150);
 }
@@ -33162,7 +33145,6 @@ function setSellinFY(fy, btn) {
   renderSellinMensalChart();
   renderSellinResumoTable();
   renderSellinCards();
-  renderSellinVerbas();
 }
 
 function renderSellinKPIs(){
@@ -33390,177 +33372,7 @@ function renderSellinCards(){
   });
 }
 
-function renderSellinVerbas(){
-  /* 21/12/2026: card de Verbas/Investimentos retirado do Sell In; nada a desenhar */
-  var _w = document.getElementById('sellin-verbas-wrap'); if(_w) _w.innerHTML = ''; return;
-  var verbas = [
-    {cliente:'Dimed/Panvel', val:690168,  pct_fat:25, cor:'#67e8f9'},
-    {cliente:'São João',     val:662905,  pct_fat:12, cor:'#60a5fa'},
-    {cliente:'DD-GAM',       val:493402,  pct_fat:6,  cor:'#34d399'},
-    {cliente:'Nissei',       val:414000,  pct_fat:15, cor:'#2dd4bf'},
-    {cliente:'DD-Gaúcha',    val:285636,  pct_fat:12, cor:'#f97316'},
-    {cliente:'DD-Riomed',    val:200479,  pct_fat:13, cor:'#06b6d4'},
-    {cliente:'Clamed',       val:125250,  pct_fat:10, cor:'#fbbf24'},
-  ];
-  var total = 2871840;
-  var wrap = document.getElementById('sellin-verbas-wrap');
-  if(!wrap) return;
-  
-  var listHtml = verbas.map(function(v){
-    var pct = Math.round(v.val/total*100);
-    return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid rgba(147,187,235,0.25);">'
-      +'<span style="font-size:11px;color:'+v.cor+';font-weight:700;width:110px;">'+v.cliente+'</span>'
-      +'<div style="flex:1;height:6px;background:rgba(255,255,255,0.10);border-radius:3px;overflow:hidden;">'
-        +'<div style="height:100%;border-radius:3px;background:'+v.cor+';width:'+pct+'%;"></div>'
-      +'</div>'
-      +'<span style="font-size:11px;font-family:var(--mono);color:#e2e8f0;width:90px;text-align:right;">R$ '+Math.round(v.val/1e3)+'K</span>'
-      +'<span style="font-size:10px;color:#94A3B8;width:38px;text-align:right;">'+pct+'%</span>'
-      +'<span style="font-size:10px;background:rgba(251,191,36,0.12);color:#fbbf24;border-radius:4px;padding:1px 6px;width:42px;text-align:center;">'+v.pct_fat+'% fat</span>'
-    +'</div>';
-  }).join('');
 
-  /* 21/12/2026: lista e rosca das Liberações por Cliente FY26 retiradas; o wrap fica só com o Investimentos Q4 */
-  wrap.innerHTML = '';
-  if(false) wrap.innerHTML = '<div>'
-    +'<div style="font-size:11px;color:#94A3B8;margin-bottom:10px;">Investimento por cliente · Total R$ '+Math.round(total/1000).toLocaleString("pt-BR")+"K (12% sobre faturado)</div>"
-    +listHtml
-  +'</div>'
-  +'<div style="position:relative;height:220px;"><canvas id="sellin-verba-pie"></canvas></div>';
-
-  // Pie chart
-  var subEl = document.getElementById('sellin-verba-sub');
-  if(subEl) subEl.textContent = 'Total investido: R$ '+(total/1e6).toFixed(3).replace('.',',')+'M · Fonte: Planilha de Verbas SCJ';
-  var c = document.getElementById('sellin-verba-pie');
-  if(c){
-    if(sellinCharts.pie) sellinCharts.pie.destroy();
-    sellinCharts.pie = new Chart(c,{type:'doughnut',
-      data:{labels:verbas.map(function(v){return v.cliente;}),
-        datasets:[{data:verbas.map(function(v){return v.val;}),
-          backgroundColor:verbas.map(function(v){return v.cor+'cc';}),
-          borderColor:verbas.map(function(v){return v.cor;}),borderWidth:2,hoverOffset:4}]},
-      options:{responsive:true,maintainAspectRatio:false,cutout:'58%',
-        plugins:{legend:{display:true,position:'right',labels:{color:'#334155',font:{size:10},boxWidth:10,padding:8}},
-          tooltip:{backgroundColor:'#0F172A',titleColor:'#FFFFFF',bodyColor:'#E2E8F0',borderColor:'rgba(148,163,184,0.20)',borderWidth:1,
-            callbacks:{label:function(c){return ' R$ '+(c.raw/1e3).toFixed(0)+'K ('+Math.round(c.raw/total*100)+'%)';}}}}}}
-    );
-  }
-
-  // ── Acompanhamento Investimentos Q4 ───────────────────────────────────────
-  var q4c=[
-    {n:'S\u00e3o Jo\u00e3o',  cor:'#60a5fa',saldo:140283,    abr_r:6857.93,   abr_p:106000,   mai_p:35000,    jun_p:15000,   q4t:156000},
-    {n:'DD-Ga\u00facha',cor:'#f97316',saldo:70406.73,  abr_r:13439.91,  abr_p:38560.64, mai_p:45286,    jun_p:10000,   q4t:93846.64},
-    {n:'Panvel',   cor:'#67e8f9',saldo:233565.97, abr_r:0,         abr_p:63712.65, mai_p:84353.32, jun_p:85500,   q4t:233565.97},
-    {n:'DD-GAM',   cor:'#34d399',saldo:10587.30,  abr_r:139412.70, abr_p:150000,   mai_p:0,        jun_p:0,       q4t:150000},
-    {n:'Nissei',   cor:'#2dd4bf',saldo:66619,     abr_r:0,         abr_p:0,        mai_p:66619,    jun_p:0,       q4t:66619},
-    {n:'DD-Riomed',cor:'#06b6d4',saldo:0,         abr_r:0,         abr_p:0,        mai_p:0,        jun_p:0,       q4t:0,         note:'Quitado'},
-    {n:'Clamed',   cor:'#fbbf24',saldo:49764,     abr_r:72343.71,  abr_p:122107.71,mai_p:18881.29, jun_p:20205.39,q4t:161194.39},
-  ];
-  var _qA=0,_qM=0,_qJ=0,_qR=0,_qS=0;
-  q4c.forEach(function(r){_qA+=r.abr_p;_qM+=r.mai_p;_qJ+=r.jun_p;_qR+=r.abr_r;_qS+=r.saldo;});
-  function _fBR(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});}
-  function _fK(v){return 'R$'+(v/1000).toFixed(0)+'K';}
-  var _qRows=q4c.map(function(r){
-    var _cov=r.abr_r+r.abr_p+r.mai_p+r.jun_p;
-    var st=r.note?'<span style="color:#34d399;font-size:13px">\u2705</span>'
-          :r.saldo===0?'<span style="color:#94A3B8">\u2014</span>'
-          :_cov>=r.saldo?'<span style="color:#34d399;font-size:13px">\u2705</span>'
-          :r.abr_r>0?'<span style="color:#60a5fa;font-size:13px">\ud83d\udd04</span>'
-          :'<span style="color:#fbbf24;font-size:13px">\u23f3</span>';
-    return '<tr style="border-bottom:0.5px solid rgba(255,255,255,0.04)">'
-      +'<td style="padding:6px 8px"><span style="color:'+r.cor+';font-weight:700;font-size:11px">'+r.n+'</span></td>'
-      +'<td style="padding:6px 8px;text-align:right;color:#ef4444;font-family:var(--mono);font-size:11px">'+(r.note?'<span style="color:#34d399;font-size:10px;font-weight:700">'+r.note+'</span>':'R$'+_fBR(r.saldo))+'</td>'
-      +'<td style="padding:6px 8px;text-align:right;color:#34d399;font-family:var(--mono);font-size:11px">'+(r.abr_r>0?'R$'+_fBR(Math.round(r.abr_r)):'<span style="color:#94A3B8">\u2014</span>')+'</td>'
-      +'<td style="padding:6px 8px;text-align:right;color:#60a5fa;font-family:var(--mono);font-size:11px">'+(r.abr_p>0?_fK(r.abr_p):'<span style="color:#94A3B8">\u2014</span>')+'</td>'
-      +'<td style="padding:6px 8px;text-align:right;color:#a78bfa;font-family:var(--mono);font-size:11px">'+(r.mai_p>0?_fK(r.mai_p):'<span style="color:#94A3B8">\u2014</span>')+'</td>'
-      +'<td style="padding:6px 8px;text-align:right;color:#f0abfc;font-family:var(--mono);font-size:11px">'+(r.jun_p>0?_fK(r.jun_p):'<span style="color:#94A3B8">\u2014</span>')+'</td>'
-      +'<td style="padding:6px 8px;text-align:right;color:#fbbf24;font-weight:700;font-family:var(--mono);font-size:11px">'+_fK(r.q4t)+'</td>'
-      +'<td style="padding:6px 8px;text-align:center">'+st+'</td>'
-    +'</tr>';
-  }).join('');
-  var _pA=Math.round(_qA/861226*100),_pM=Math.round(_qM/861226*100),_pJ=Math.round(_qJ/861226*100),_pR=Math.round(_qR/861226*100);
-  var q4html=''
-  +'<div style="grid-column:1/-1;margin-top:18px;padding-top:16px;border-top:1px solid rgba(245,225,164,0.08)">'
-    +'<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">'
-      +'<span style="font-size:10px;font-weight:700;letter-spacing:0.1em;color:#fbbf24">\ud83d\udcca INVESTIMENTOS Q4 \u00b7 ABR\u2192JUN 2026</span>'
-      +'<span style="font-size:9px;color:#94A3B8">D\u00edvida Mar/26 + Planejamento Q4</span>'
-    +'</div>'
-    +'<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px">'
-      +'<div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:10px;text-align:center">'
-        +'<div style="font-size:8px;color:#94A3B8;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em">D\u00edvida Mar/26</div>'
-        +'<div style="font-size:17px;font-weight:700;color:#ef4444;font-family:var(--mono)">R$571K</div>'
-        +'<div style="font-size:9px;color:#94A3B8;margin-top:1px">R$571.226</div>'
-      +'</div>'
-      +'<div style="background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);border-radius:8px;padding:10px;text-align:center">'
-        +'<div style="font-size:8px;color:#94A3B8;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em">Planejamento Q4</div>'
-        +'<div style="font-size:17px;font-weight:700;color:#06b6d4;font-family:var(--mono)">R$290K</div>'
-        +'<div style="font-size:9px;color:#94A3B8;margin-top:1px">Atividades novas</div>'
-      +'</div>'
-      +'<div style="background:rgba(251,191,36,0.10);border:1px solid rgba(251,191,36,0.25);border-radius:8px;padding:10px;text-align:center">'
-        +'<div style="font-size:8px;color:#94A3B8;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em">Total Q4</div>'
-        +'<div style="font-size:17px;font-weight:700;color:#fbbf24;font-family:var(--mono)">R$861K</div>'
-        +'<div style="font-size:9px;color:#94A3B8;margin-top:1px">R$861.226</div>'
-      +'</div>'
-      +'<div style="background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);border-radius:8px;padding:10px;text-align:center">'
-        +'<div style="font-size:8px;color:#94A3B8;margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em">Realizado ABR</div>'
-        +'<div style="font-size:17px;font-weight:700;color:#34d399;font-family:var(--mono)">R$'+_fBR(Math.round(_qR))+'</div>'
-        +'<div style="font-size:9px;color:#94A3B8;margin-top:1px">'+_pR+'% do Q4 total</div>'
-      +'</div>'
-    +'</div>'
-    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">'
-      +'<div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:10px">'
-        +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px">'
-          +'<span style="font-size:9px;color:#94A3B8">ABR/26 \u2192 paga MAI/26</span>'
-          +'<span style="font-size:13px;font-weight:700;color:#60a5fa;font-family:var(--mono)">'+_fK(_qA)+'</span>'
-        +'</div>'
-        +'<div style="height:5px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;background:#60a5fa;border-radius:3px;width:'+_pA+'%"></div></div>'
-      +'</div>'
-      +'<div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:10px">'
-        +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px">'
-          +'<span style="font-size:9px;color:#94A3B8">MAI/26 \u2192 paga JUN/26</span>'
-          +'<span style="font-size:13px;font-weight:700;color:#a78bfa;font-family:var(--mono)">'+_fK(_qM)+'</span>'
-        +'</div>'
-        +'<div style="height:5px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;background:#a78bfa;border-radius:3px;width:'+_pM+'%"></div></div>'
-      +'</div>'
-      +'<div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:10px">'
-        +'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px">'
-          +'<span style="font-size:9px;color:#94A3B8">JUN/26 \u2192 paga JUL/26</span>'
-          +'<span style="font-size:13px;font-weight:700;color:#f0abfc;font-family:var(--mono)">'+_fK(_qJ)+'</span>'
-        +'</div>'
-        +'<div style="height:5px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden"><div style="height:100%;background:#f0abfc;border-radius:3px;width:'+_pJ+'%"></div></div>'
-      +'</div>'
-    +'</div>'
-    +'<div style="overflow-x:auto">'
-    +'<table style="width:100%;border-collapse:collapse">'
-      +'<thead><tr style="border-bottom:1px solid rgba(255,255,255,0.1)">'
-        +'<th style="text-align:left;padding:5px 8px;color:#94A3B8;font-weight:600;font-size:10px;white-space:nowrap">Cliente</th>'
-        +'<th style="text-align:right;padding:5px 8px;color:#ef4444;font-weight:600;font-size:10px;white-space:nowrap">Saldo Mar/26</th>'
-        +'<th style="text-align:right;padding:5px 8px;color:#34d399;font-weight:600;font-size:10px;white-space:nowrap">ABR Realiz.</th>'
-        +'<th style="text-align:right;padding:5px 8px;color:#60a5fa;font-weight:600;font-size:10px;white-space:nowrap">Aloc. ABR/PG MAI</th>'
-        +'<th style="text-align:right;padding:5px 8px;color:#a78bfa;font-weight:600;font-size:10px;white-space:nowrap">MAI Plan</th>'
-        +'<th style="text-align:right;padding:5px 8px;color:#f0abfc;font-weight:600;font-size:10px;white-space:nowrap">JUN Plan</th>'
-        +'<th style="text-align:right;padding:5px 8px;color:#fbbf24;font-weight:600;font-size:10px;white-space:nowrap">Q4 Total</th>'
-        +'<th style="text-align:center;padding:5px 8px;color:#94A3B8;font-weight:600;font-size:10px">Status</th>'
-      +'</tr></thead>'
-      +'<tbody>'+_qRows+'</tbody>'
-      +'<tfoot><tr style="border-top:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.02)">'
-        +'<td style="padding:6px 8px;color:#e2e8f0;font-weight:700;font-size:11px">TOTAL</td>'
-        +'<td style="padding:6px 8px;text-align:right;color:#ef4444;font-weight:700;font-family:var(--mono);font-size:11px">R$'+_fBR(Math.round(_qS))+'</td>'
-        +'<td style="padding:6px 8px;text-align:right;color:#34d399;font-weight:700;font-family:var(--mono);font-size:11px">R$'+_fBR(Math.round(_qR))+'</td>'
-        +'<td style="padding:6px 8px;text-align:right;color:#60a5fa;font-weight:700;font-family:var(--mono);font-size:11px">'+_fK(_qA)+'</td>'
-        +'<td style="padding:6px 8px;text-align:right;color:#a78bfa;font-weight:700;font-family:var(--mono);font-size:11px">'+_fK(_qM)+'</td>'
-        +'<td style="padding:6px 8px;text-align:right;color:#f0abfc;font-weight:700;font-family:var(--mono);font-size:11px">'+_fK(_qJ)+'</td>'
-        +'<td style="padding:6px 8px;text-align:right;color:#fbbf24;font-weight:700;font-family:var(--mono);font-size:11px">R$861K</td>'
-        +'<td></td>'
-      +'</tr></tfoot>'
-    +'</table></div>'
-    +'<div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap">'
-      +'<span style="font-size:9px;color:#94A3B8">\u2705 Saldo quitado/superado</span>'
-      +'<span style="font-size:9px;color:#94A3B8">\ud83d\udd04 Em andamento</span>'
-      +'<span style="font-size:9px;color:#94A3B8">\u23f3 Pendente</span>'
-    +'</div>'
-  +'</div>';
-  wrap.insertAdjacentHTML('beforeend',q4html);
-}
 
 /* ═══════════ ESTUDO ED · SHARE & CNPJ ═══════════ */
 const ED_DATA = {"São João": {"total": 1249, "pos": 1244, "ws": 5, "shr_ant": 34.84, "shr_atu": 23.98, "var": -10.86, "val_ant": 3383.8, "val_atu": 2531.8, "opp": 2.5, "by_uf": {"RS": {"n": 915, "shr_ant": 33.32, "shr_atu": 23.18, "val": 1873.2, "ws": 2, "opp": 4350.5}, "SC": {"n": 173, "shr_ant": 39.51, "shr_atu": 27.68, "val": 314.4, "ws": 0, "opp": 640.2}, "PR": {"n": 161, "shr_ant": 38.58, "shr_atu": 24.52, "val": 344.3, "ws": 3, "opp": 866.6}}, "periodo": "Jul/24–Dez/25"}, "Clamed": {"total": 645, "pos": 645, "ws": 0, "shr_ant": 27.09, "shr_atu": 30.86, "var": 3.77, "val_ant": 1677.2, "val_atu": 1022.0, "opp": 0.0, "by_uf": {"SC": {"n": 402, "shr_ant": 29.39, "shr_atu": 32.79, "val": 744.8, "ws": 0, "opp": 386.3}, "PR": {"n": 131, "shr_ant": 25.3, "shr_atu": 30.94, "val": 186.9, "ws": 0, "opp": 181.9}, "RS": {"n": 92, "shr_ant": 18.41, "shr_atu": 21.9, "val": 60.6, "ws": 0, "opp": 126.5}, "MS": {"n": 19, "shr_ant": 33.24, "shr_atu": 32.69, "val": 28.3, "ws": 0, "opp": 15.2}, "SP": {"n": 1, "shr_ant": 34.55, "shr_atu": 31.12, "val": 1.4, "ws": 0, "opp": 0.4}}, "periodo": "Jul/24–Dez/25"}, "Nissei": {"total": 468, "pos": 466, "ws": 2, "shr_ant": 45.91, "shr_atu": 55.52, "var": 9.61, "val_ant": 1837.0, "val_atu": 1838.4, "opp": 0.1, "by_uf": {"PR": {"n": 310, "shr_ant": 43.9, "shr_atu": 53.56, "val": 1352.1, "ws": 2, "opp": 548.7}, "SP": {"n": 110, "shr_ant": 50.88, "shr_atu": 61.7, "val": 377.6, "ws": 0, "opp": 123.1}, "SC": {"n": 17, "shr_ant": 43.47, "shr_atu": 48.96, "val": 41.3, "ws": 0, "opp": 21.2}, "GO": {"n": 27, "shr_ant": 52.81, "shr_atu": 56.34, "val": 59.1, "ws": 0, "opp": 10.5}, "DF": {"n": 4, "shr_ant": 41.39, "shr_atu": 58.59, "val": 8.2, "ws": 0, "opp": 3.7}}, "periodo": "Jul/24–Dez/25"}, "Panvel": {"total": 659, "pos": 656, "ws": 3, "shr_ant": 51.1, "shr_atu": 52.27, "var": 1.17, "val_ant": 2193.1, "val_atu": 2082.0, "opp": 2.3, "by_uf": {"RS": {"n": 417, "shr_ant": 47.67, "shr_atu": 47.92, "val": 1142.5, "ws": 3, "opp": 448.1}, "PR": {"n": 124, "shr_ant": 57.42, "shr_atu": 59.04, "val": 475.0, "ws": 0, "opp": 41.1}, "SC": {"n": 103, "shr_ant": 54.22, "shr_atu": 57.16, "val": 356.6, "ws": 0, "opp": 36.2}, "SP": {"n": 15, "shr_ant": 80.39, "shr_atu": 82.68, "val": 107.8, "ws": 0, "opp": 0.0}}, "periodo": "Jul/24–Dez/25"}};
@@ -42793,61 +42605,7 @@ function checkSellinPwd(){
   });
 }
 
-/* ═══ VERBAS PASSWORD ═══ */
-var _verbasUnlocked = true; // 19/12/2026: senha de Verbas retirada a pedido do Giovano
-var _verbasPwdHash = '4adf437430b3677a6ffb4035a8ba869e365572f55d3b114ede0c12e08edb0f45'; // SCJ2026
 
-function openVerbasPwd(){
-  window.DEBUG&&console.log('openVerbasPwd chamado!');
-  var modal = document.getElementById('verbas-pwd-modal');
-  window.DEBUG&&console.log('Modal encontrado:', modal);
-  if(!modal) {
-    console.error('Modal verbas-pwd-modal NÃO encontrado!');
-    return;
-  }
-  // Forçar visibilidade com z-index muito alto
-  modal.style.cssText = 'display:flex!important;position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;background:rgba(0,0,0,0.9)!important;z-index:99999!important;align-items:center!important;justify-content:center!important;';
-  var inp = document.getElementById('verbas-pwd-input');
-  if(inp){
-    inp.value = '';
-    setTimeout(function(){ inp.focus(); }, 100);
-  }
-  var errEl = document.getElementById('verbas-pwd-error');
-  if(errEl) errEl.textContent = '';
-  window.DEBUG&&console.log('Modal de verbas aberto!');
-  
-  // Verificar se está realmente visível
-  setTimeout(function(){
-    var styles = window.getComputedStyle(modal);
-    window.DEBUG&&console.log('Display computado:', styles.display);
-    window.DEBUG&&console.log('Z-index computado:', styles.zIndex);
-    window.DEBUG&&console.log('Position computado:', styles.position);
-  }, 100);
-}
-
-function closeVerbasPwd(){
-  document.getElementById('verbas-pwd-modal').style.display = 'none';
-  document.getElementById('verbas-pwd-input').value = '';
-}
-
-function checkVerbasPwd(){
-  var val = document.getElementById('verbas-pwd-input').value;
-  sha256(val).then(function(hash){
-    if(hash === _verbasPwdHash){
-      _verbasUnlocked = true;
-      document.getElementById('verbas-pwd-modal').style.display = 'none';
-      document.getElementById('verbas-locked').style.display = 'none';
-      document.getElementById('sellin-verbas-wrap').style.display = 'grid';
-      if(typeof renderSellinVerbas === 'function') renderSellinVerbas();
-    } else {
-      var errEl = document.getElementById('verbas-pwd-error');
-      errEl.textContent = '❌ Senha incorreta';
-      document.getElementById('verbas-pwd-input').value = '';
-      document.getElementById('verbas-pwd-input').focus();
-      setTimeout(function(){ errEl.textContent=''; }, 2000);
-    }
-  });
-}
 
 
 
@@ -43214,21 +42972,6 @@ function renderKPIs(containerId, kpis){
     <div style="display:flex;gap:10px;">
       <button onclick="closeSellinPwd()" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(234,179,8,0.15);background:transparent;color:#94A3B8;cursor:pointer;font-family:inherit;font-size:13px;">Cancelar</button>
       <button onclick="checkSellinPwd()" style="flex:1;padding:10px;border-radius:8px;border:none;background:#34d399;color:#0a1218;cursor:pointer;font-weight:700;font-family:inherit;font-size:13px;">Entrar</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ VERBAS PASSWORD MODAL ═══ -->
-<div id="verbas-pwd-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">
-  <div style="background:#161B22;border:1px solid rgba(251,191,36,0.3);border-radius:16px;padding:32px 40px;width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
-    <div style="font-size:28px;margin-bottom:12px;">🔒</div>
-    <div style="font-size:16px;font-weight:700;color:#fbbf24;margin-bottom:6px;">Verbas — Acesso Restrito</div>
-    <div style="font-size:12px;color:#94A3B8;margin-bottom:24px;">Esta seção contém dados confidenciais de verbas.<br>Digite a senha para continuar.</div>
-    <input id="verbas-pwd-input" type="password" placeholder="Senha" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid rgba(234,179,8,0.15);background:rgba(255,255,255,0.09);color:#e2e8f0;font-size:14px;font-family:inherit;outline:none;box-sizing:border-box;margin-bottom:8px;" onkeydown="if(event.key==='Enter') checkVerbasPwd()">
-    <div id="verbas-pwd-error" style="font-size:11px;color:#06b6d4;margin-bottom:12px;min-height:16px;"></div>
-    <div style="display:flex;gap:10px;">
-      <button onclick="closeVerbasPwd()" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(234,179,8,0.15);background:transparent;color:#94A3B8;cursor:pointer;font-family:inherit;font-size:13px;">Cancelar</button>
-      <button onclick="checkVerbasPwd()" style="flex:1;padding:10px;border-radius:8px;border:none;background:#fbbf24;color:#0a1218;cursor:pointer;font-weight:700;font-family:inherit;font-size:13px;">Entrar</button>
     </div>
   </div>
 </div>
@@ -43727,7 +43470,7 @@ function parseAndApplyExcel(file) {
          4. SO_SellIn → SELLIN_DATA
          Rotas fixas (Planilha_Mestre_FarmaSul_Giovano → SO_SellIn):
            col 0=Cliente · col 2=Hist · col 3=Plan · col 4=Meta BI
-           col 5=Real annual · col 8=Verba
+           col 5=Real annual
            cols  9-20 = hist_m (JUL..JUN) · cols 21-32 = plan_m
            cols 33-44 = meta_m            · cols 45-56 = real_m
          PROTEÇÃO: células real_m usam fórmulas dinâmicas (Excel 365 spill)
@@ -43759,12 +43502,11 @@ function parseAndApplyExcel(file) {
             if (!_sd) continue;
             /* Totais anuais — fórmulas simples, SheetJS lê corretamente */
             var _nh = _sn(_row[2]), _np = _sn(_row[3]), _nm4 = _sn(_row[4]);
-            var _nr = _sn(_row[5]), _nv = _sn(_row[8]);
+            var _nr = _sn(_row[5]);
             if (_nh) _sd.hist  = _nh;
             if (_np) _sd.plan  = _np;
             if (_nm4)_sd.meta  = _nm4;
             if (_nr) _sd.real  = _nr;
-            if (_nv) _sd.verba = _nv;
             /* Arrays mensais — estratégia preservação anti-fórmula-dinâmica:
                se SheetJS retornar 0 mas dashboard já tem valor → preservar. */
             var _fields = [
@@ -44149,12 +43891,12 @@ function saveDashboard() {
         parts.push('(function(){'
           +'var _nd='+ser(SELLIN_DATA.map(function(d){
               return {nome:d.nome,hist:d.hist,plan:d.plan,meta:d.meta,
-                      real:d.real,verba:d.verba,hist_per:d.hist_per||d.hist||0,
+                      real:d.real,hist_per:d.hist_per||d.hist||0,
                       hist_m:d.hist_m,plan_m:d.plan_m,meta_m:d.meta_m,real_m:d.real_m};
             }))+';'
           +'_nd.forEach(function(nd,i){'
           +'var d=SELLIN_DATA[i];if(!d)return;'
-          +'d.hist=nd.hist;d.plan=nd.plan;d.meta=nd.meta;d.real=nd.real;d.verba=nd.verba;d.hist_per=nd.hist_per||nd.hist||0;'
+          +'d.hist=nd.hist;d.plan=nd.plan;d.meta=nd.meta;d.real=nd.real;d.hist_per=nd.hist_per||nd.hist||0;'
           +'["hist_m","plan_m","meta_m","real_m"].forEach(function(k){'
           +'  d[k].splice(0,d[k].length);(nd[k]||[]).forEach(function(v){d[k].push(v);});'
           +'});'
@@ -44181,9 +43923,6 @@ function saveDashboard() {
         /* Restaurar ponteiros SELLIN_DATA/TOTAL para o FY correto */
         parts.push('SELLIN_DATA=(SELLIN_FY_ATUAL===\'FY26\'?SELLIN_DATA_FY26:SELLIN_DATA_FY27);');
         parts.push('SELLIN_TOTAL=(SELLIN_FY_ATUAL===\'FY26\'?SELLIN_TOTAL_FY26:SELLIN_TOTAL_FY27);');
-      }
-      if(typeof VERBAS_TOTAL!=='undefined'){
-        parts.push('VERBAS_TOTAL='+ser(VERBAS_TOTAL)+';');
       }
       /* ── KPIS_CONFIG (cards KPI — atualizado via Excel KPIs_Cards) ─ */
       if(typeof KPIS_CONFIG!=='undefined'){
