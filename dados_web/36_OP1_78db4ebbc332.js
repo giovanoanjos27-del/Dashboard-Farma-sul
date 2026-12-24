@@ -450,8 +450,8 @@ function op1CobCharts(S){
 /* ═══ fim OP1 cobertura por loja ═══ */
 /* mês parcial do Sell Out: fica fora das comparações e aparece à parte. Fecha sozinho: quando a data do parcial do cliente
    (ate / SO_PARCIAL_CLI) chega ao último dia do mês, SO_PARCIAL.mes = -1 e o mês entra como fechado. Mês novo: trocar mes e ate. */
-var SO_PARCIAL = {mes:11, ate:'22/12'};
-var SO_PARCIAL_CLI = {'clamed': '16/12', 'ddgaucha': '19/12', 'nissei': '21/12'}; /* data do parcial por cliente (valor do seletor do Sell Out) quando difere da geral */
+var SO_PARCIAL = {mes:11, ate:'23/12'};
+var SO_PARCIAL_CLI = {'ddriomed': '22/12', 'clamed': '16/12', 'ddgaucha': '19/12'}; /* data do parcial por cliente (valor do seletor do Sell Out) quando difere da geral */
 (function(){ if(typeof SO_PARCIAL==='undefined'||!SO_PARCIAL) return; var g=SO_PARCIAL.ate; /* SO_PARCIAL.ate = data do cliente selecionado; ateG = data geral */
   Object.defineProperty(SO_PARCIAL,'ateG',{value:g}); Object.defineProperty(SO_PARCIAL,'ate',{get:function(){ var s=document.getElementById('sellout-client-selector'), v=s&&s.value; return (v&&SO_PARCIAL_CLI[v])||g; }}); })();
 (function(){ if(typeof SO_PARCIAL==='undefined'||!SO_PARCIAL) return; var m0=SO_PARCIAL.mes; Object.defineProperty(SO_PARCIAL,'mesG',{value:m0});
