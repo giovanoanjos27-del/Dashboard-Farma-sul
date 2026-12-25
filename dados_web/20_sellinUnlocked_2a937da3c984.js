@@ -16,13 +16,13 @@ const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'
 const SJ_UNID = {
   '2024':[43212,53066,36071,34050,19204,11512,8246,11511,19553,28812,43999,49468],
   '2025':[57194,43733,31660,16858,11050,5776,5923,5092,7137,21121,41182,47485],
-  '2026':[36766,28539,24361,18774,11816,10597,13638,22184,19632,20517,97769,61183],
+  '2026':[36766,28539,24361,18774,11816,10597,13638,22184,19632,20517,97769,66631],
 };
 
 const SJ_REC = {
   '2024':[1121377,1593744,1015826,940450,517499,293263,206683,297604,509883,764421,1088977,1288007],
   '2025':[1388413.72,1093860.48,868299.86,538324.01,340818.34,145583.33,138853.92,147477.91,238418.66,630622.01,1087977.32,1480226.04],
-  '2026':[1149803.7,871695.94,731573.95,588860.1,285013.83,247603.88,315428.05,554511.1,517413.29,618274.1,2154248,1649276.06],
+  '2026':[1149803.7,871695.94,731573.95,588860.1,285013.83,247603.88,315428.05,554511.1,517413.29,618274.1,2154248,1803725.28],
 };
 
 const SJ_RANK = {
@@ -95,8 +95,8 @@ const SJ_LOJAS_SKU = [
 /* ═════════════════════════════════════════════ */
 const NS = {
   total: {
-    vol:{ '2024':[15867,27073,6980,14640,25713,5961,3566,4704,8417,15813,16980,19481], '2025':[11612,13659,9532,6014,4160,1854,2774,3575,5936,8598,17978,25497], '2026':[13253,12543,14655,9724,2628,1817,2074,6120,5358,4294,14991,17573] },
-    rec:{ '2024':[387279,737438,194592,458282,881746,183813,105919,144058,236598,412613,453962,557746], '2025':[385517.46,463370.5,343920.35,222814.98,143506.99,58676.06,79554.52,101077.45,180664.72,240714.34,475124.42,814118.61], '2026':[460506.77,409230.25,463039.03,315453.74,72504.36,35844.12,65140.74,166307.76,146739.16,157293.5,468181.03,523821.0] },
+    vol:{ '2024':[15867,27073,6980,14640,25713,5961,3566,4704,8417,15813,16980,19481], '2025':[11612,13659,9532,6014,4160,1854,2774,3575,5936,8598,17978,25497], '2026':[13253,12543,14655,9724,2628,1817,2074,6120,5358,4294,14991,19922] },
+    rec:{ '2024':[387279,737438,194592,458282,881746,183813,105919,144058,236598,412613,453962,557746], '2025':[385517.46,463370.5,343920.35,222814.98,143506.99,58676.06,79554.52,101077.45,180664.72,240714.34,475124.42,814118.61], '2026':[460506.77,409230.25,463039.03,315453.74,72504.36,35844.12,65140.74,166307.76,146739.16,157293.5,468181.03,592370.7] },
     rank:{
       '2024':[['OFF Spray Family 170ML',26960,'#3b82f6'],['OFF Kids LV200ML',25306,'#60a5fa'],['OFF Locao Family 200ML',23584,'#818cf8'],['OFF Aero 165ML',12229,'#2dd4bf'],['OFF Gel Toque Leve 100G',9336,'#c084fc'],['EXPOSIS Spray Extreme',7057,'#34d399'],['OFF Gel Baby 117G',6129,'#2dd4bf'],['EXPOSIS Infantil Gel',5951,'#fb923c'],['RAID Multi Base D\'Agua',4634,'#f472b6'],['OFF Locao Longa Dur.',4140,'#facc15']],
       '2025':[['OFF Spray Family 170ML',23182,'#3b82f6'],['OFF Locao Family 200ML',17096,'#60a5fa'],['OFF Aero 165ML',14255,'#818cf8'],['OFF Kids LV200ML',13976,'#2dd4bf'],['OFF Locao Longa Dur.',6172,'#c084fc'],['OFF Gel Toque Leve 100G',5789,'#34d399'],['OFF Gel Baby 117G',5480,'#2dd4bf'],['EXPOSIS Spray Extreme',4909,'#fb923c'],['EXPOSIS Infantil Gel',3263,'#f472b6'],['EXPOSIS Icaridina',2361,'#facc15']],
@@ -106,8 +106,8 @@ const NS = {
   },
   // COMPRADOR ANDRE (OFF + EXPOSIS)
   andre: {
-    vol:{ '2024':[11491,20443,2553,11263,22027,4656,2745,3843,7170,14223,14373,17200], '2025':[10455,12274,8986,5771,4031,1811,2725,3508,5738,8269,17151,23201], '2026':[11234,11004,13123,8131,2293,1515,1555,4361,3982,3260,13683,16582] },
-    rec:{ '2024':[304480,611663,105157,392296,804666,157284,90306,127313,209410,377861,399269,508328], '2025':[359115.86,432054.13,331338.36,217055.92,140401.44,57619.09,78449.97,99612.8,176213.7,231286.19,448776.31,740970.24], '2026':[406069.66,366294.82,418569.92,273295.94,64251.33,30741.72,56830.94,137351.91,126673.18,137652.55,441298.21,500162.85] },
+    vol:{ '2024':[11491,20443,2553,11263,22027,4656,2745,3843,7170,14223,14373,17200], '2025':[10455,12274,8986,5771,4031,1811,2725,3508,5738,8269,17151,23201], '2026':[11234,11004,13123,8131,2293,1515,1555,4361,3982,3260,13683,18873] },
+    rec:{ '2024':[304480,611663,105157,392296,804666,157284,90306,127313,209410,377861,399269,508328], '2025':[359115.86,432054.13,331338.36,217055.92,140401.44,57619.09,78449.97,99612.8,176213.7,231286.19,448776.31,740970.24], '2026':[406069.66,366294.82,418569.92,273295.94,64251.33,30741.72,56830.94,137351.91,126673.18,137652.55,441298.21,567178.57] },
     rank:{
       '2024':[['OFF Spray Family 170ML',26960,'#3b82f6'],['OFF Kids LV200ML',25306,'#60a5fa'],['OFF Locao Family 200ML',23584,'#818cf8'],['OFF Aero 165ML',12229,'#2dd4bf'],['OFF Gel Toque Leve 100G',9336,'#c084fc'],['EXPOSIS Spray Extreme',7057,'#34d399'],['OFF Gel Baby 117G',6129,'#2dd4bf'],['EXPOSIS Infantil Gel',5951,'#fb923c'],['OFF Locao Longa Dur.',4140,'#f472b6'],['EXPOSIS Gel 100ML',3200,'#facc15']],
       '2025':[['OFF Spray Family 170ML',23182,'#3b82f6'],['OFF Locao Family 200ML',17096,'#60a5fa'],['OFF Aero 165ML',14255,'#818cf8'],['OFF Kids LV200ML',13976,'#2dd4bf'],['OFF Locao Longa Dur.',6172,'#c084fc'],['OFF Gel Toque Leve 100G',5789,'#34d399'],['OFF Gel Baby 117G',5480,'#2dd4bf'],['EXPOSIS Spray Extreme',4909,'#fb923c'],['EXPOSIS Infantil Gel',3263,'#f472b6'],['EXPOSIS Icaridina',2361,'#facc15']],
@@ -117,8 +117,8 @@ const NS = {
   },
   // COMPRADOR EDMAR (RAID + Eletricos)
   edmar: {
-    vol:{ '2024':[4376,6630,4427,3377,3686,1305,821,861,1247,1590,2607,2281], '2025':[1157,1385,546,243,129,43,49,67,198,329,827,2296], '2026':[2019,1539,1532,1593,335,302,519,1759,1376,1034,1308,991] },
-    rec:{ '2024':[82799,125775,89435,65986,77080,26529,15613,16745,27188,34752,54693,49418], '2025':[26401.6,31316.37,12581.99,5759.06,3105.55,1056.97,1104.55,1464.65,4451.02,9428.15,26348.11,73148.37], '2026':[54437.11,42935.43,44469.11,42157.8,8253.03,5102.4,8309.8,28955.85,20065.98,19640.95,26882.82,23658.15] },
+    vol:{ '2024':[4376,6630,4427,3377,3686,1305,821,861,1247,1590,2607,2281], '2025':[1157,1385,546,243,129,43,49,67,198,329,827,2296], '2026':[2019,1539,1532,1593,335,302,519,1759,1376,1034,1308,1049] },
+    rec:{ '2024':[82799,125775,89435,65986,77080,26529,15613,16745,27188,34752,54693,49418], '2025':[26401.6,31316.37,12581.99,5759.06,3105.55,1056.97,1104.55,1464.65,4451.02,9428.15,26348.11,73148.37], '2026':[54437.11,42935.43,44469.11,42157.8,8253.03,5102.4,8309.8,28955.85,20065.98,19640.95,26882.82,25192.13] },
 rank:{
       '2024':[['RAID Multi Base D\'Agua',4634,'#3b82f6'],['RAID Elet Family Refil 45N',3200,'#60a5fa'],['RAID Aqua Protection',2800,'#818cf8'],['RAID Elet AP Refil 45N',2600,'#2dd4bf'],['RAID Elet Family 2un',2280,'#c084fc'],['RAID Multi Eucalipto',1900,'#34d399'],['EXPOSIS Elet Casa Refil',1800,'#2dd4bf'],['RAID Elet 2un',1600,'#fb923c'],['RAID Elet Refil 45N',1400,'#f472b6'],['EXPOSIS Elet AP Casa',1200,'#facc15']],
       '2025':[['RAID Multi Base D\'Agua',1197,'#3b82f6'],['RAID Multi Eucalipto',900,'#60a5fa'],['RAID Elet 2un',780,'#818cf8'],['RAID Elet Family 2un',640,'#2dd4bf'],['RAID Elet Family Refil',560,'#c084fc'],['RAID Elet AP Refil',480,'#34d399'],['RAID Aqua Protection',420,'#2dd4bf'],['EXPOSIS Elet Casa',380,'#fb923c'],['RAID Elet Refil',320,'#f472b6'],['EXPOSIS Elet AP Casa',260,'#facc15']],
@@ -145,7 +145,7 @@ const PV_REC = {
   '2024':[725090,1870498,1225374,1132881,1097262,311056,165551,176373,314552,457389,620751,681690],
   '2025':[792187,912184,728966,683376,440785.57,83428,88313,100145,206411,335650,742987,956121],
   // Jan–Abr/26: dados reais (planilha Abr/2026)
-  '2026':[780611,641756,636694,499628,114839.83,50284.45,127479.29,214148.73,174541.86,272247.38,963346.04,633313.17],
+  '2026':[780611,641756,636694,499628,114839.83,50284.45,127479.29,214148.73,174541.86,272247.38,963346.04,676471.09],
 };
 
 
@@ -156,7 +156,7 @@ const PV_VOL = {
   // 2024/2025: volumes estimados via receita ÷ ticket médio R$38,25
   '2024':[18956,48902,32034,29617,28687,8135,4331,4613,8224,11959,16228,17822],
   '2025':[20712,23851,19059,17872,11189,2181,2309,2619,5397,8775,19425,20598],
-  '2026':[20892,17449,17349,12017,2985,1310,3205,5861,3665,5911,28730,13855]
+  '2026':[20892,17449,17349,12017,2985,1310,3205,5861,3665,5911,28730,14769]
 };
 
 const PV_RANK = {
@@ -2106,28 +2106,28 @@ function renderCLLojas(){
 
 /* ═══════════ PANVEL ESTOQUE ═══════════ */
 const PV_ESTOQUE = [
-  {"sku": "OFF KIDS LOCAO LV 200ML PG 117ML", "marca": "OFF!", "estoque": 1596, "venda": 407, "venda_abr": 407, "dem": 407, "giro": 407, "vendaMar": 303, "vendaAbr": 608, "vendaJun": 407, "fev26": 303, "mar26": 608, "cob": 118, "dias": 118, "risco": "ok", "lojas": 1596, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF SPRAY OFERTA ESP 170 ML", "marca": "OFF!", "estoque": 2954, "venda": 524, "venda_abr": 524, "dem": 524, "giro": 524, "vendaMar": 387, "vendaAbr": 725, "vendaJun": 524, "fev26": 387, "mar26": 725, "cob": 169, "dias": 169, "risco": "ok", "lojas": 2954, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REP OFF GEL TOQUE LEVE 100G", "marca": "OFF!", "estoque": 3979, "venda": 77, "venda_abr": 77, "dem": 77, "giro": 77, "vendaMar": 89, "vendaAbr": 151, "vendaJun": 77, "fev26": 89, "mar26": 151, "cob": 1550, "dias": 1550, "risco": "ok", "lojas": 3979, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REP OFF FAMILY LOÇÃO 200ML OFERTA ESP", "marca": "OFF!", "estoque": 1369, "venda": 403, "venda_abr": 403, "dem": 403, "giro": 403, "vendaMar": 390, "vendaAbr": 808, "vendaJun": 403, "fev26": 390, "mar26": 808, "cob": 102, "dias": 102, "risco": "ok", "lojas": 1369, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS INFANTIL SPRAY 100ML", "marca": "EXPOSIS", "estoque": 1489, "venda": 229, "venda_abr": 229, "dem": 229, "giro": 229, "vendaMar": 243, "vendaAbr": 550, "vendaJun": 229, "fev26": 243, "mar26": 550, "cob": 195, "dias": 195, "risco": "ok", "lojas": 1489, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS GEL INFANTIL 100 ML", "marca": "EXPOSIS", "estoque": 2213, "venda": 144, "venda_abr": 144, "dem": 144, "giro": 144, "vendaMar": 131, "vendaAbr": 363, "vendaJun": 144, "fev26": 131, "mar26": 363, "cob": 461, "dias": 461, "risco": "ok", "lojas": 2213, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS ICARIDINA AERO 100ML", "marca": "EXPOSIS", "estoque": 2445, "venda": 102, "venda_abr": 102, "dem": 102, "giro": 102, "vendaMar": 138, "vendaAbr": 191, "vendaJun": 102, "fev26": 138, "mar26": 191, "cob": 719, "dias": 719, "risco": "ok", "lojas": 2445, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "OFF AEROSOL 165ML", "marca": "OFF!", "estoque": 1269, "venda": 385, "venda_abr": 385, "dem": 385, "giro": 385, "vendaMar": 281, "vendaAbr": 358, "vendaJun": 385, "fev26": 281, "mar26": 358, "cob": 99, "dias": 99, "risco": "ok", "lojas": 1269, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS EXTREME SPRAY 100ML", "marca": "EXPOSIS", "estoque": 2030, "venda": 202, "venda_abr": 202, "dem": 202, "giro": 202, "vendaMar": 303, "vendaAbr": 528, "vendaJun": 202, "fev26": 303, "mar26": 528, "cob": 301, "dias": 301, "risco": "ok", "lojas": 2030, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REP OFF TOQUE LEVE SPRAY 100ML", "marca": "OFF!", "estoque": 1782, "venda": 103, "venda_abr": 103, "dem": 103, "giro": 103, "vendaMar": 66, "vendaAbr": 94, "vendaJun": 103, "fev26": 66, "mar26": 94, "cob": 519, "dias": 519, "risco": "ok", "lojas": 1782, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS GEL 100ML", "marca": "EXPOSIS", "estoque": 2163, "venda": 76, "venda_abr": 76, "dem": 76, "giro": 76, "vendaMar": 115, "vendaAbr": 194, "vendaJun": 76, "fev26": 115, "mar26": 194, "cob": 854, "dias": 854, "risco": "ok", "lojas": 2163, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE ELETRI RAID APAR+RF 32,9ML", "marca": "RAID", "estoque": 1655, "venda": 68, "venda_abr": 68, "dem": 68, "giro": 68, "vendaMar": 41, "vendaAbr": 88, "vendaJun": 68, "fev26": 41, "mar26": 88, "cob": 730, "dias": 730, "risco": "ok", "lojas": 1655, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE ELETRI RAID FAMILY APARELHO", "marca": "RAID", "estoque": 1523, "venda": 78, "venda_abr": 78, "dem": 78, "giro": 78, "vendaMar": 71, "vendaAbr": 74, "vendaJun": 78, "fev26": 71, "mar26": 74, "cob": 586, "dias": 586, "risco": "ok", "lojas": 1523, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE ELETRICO RAID REFIL 32,9ML", "marca": "RAID", "estoque": 1658, "venda": 25, "venda_abr": 25, "dem": 25, "giro": 25, "vendaMar": 9, "vendaAbr": 25, "vendaJun": 25, "fev26": 9, "mar26": 25, "cob": 1990, "dias": 1990, "risco": "ok", "lojas": 1658, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF BABY LOÇÃO 117ML", "marca": "OFF!", "estoque": 425, "venda": 416, "venda_abr": 416, "dem": 416, "giro": 416, "vendaMar": 215, "vendaAbr": 568, "vendaJun": 416, "fev26": 215, "mar26": 568, "cob": 31, "dias": 31, "risco": "ok", "lojas": 425, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REFIL REP ELET RAID FAMILY 2UN 32,9ML", "marca": "RAID", "estoque": 1416, "venda": 50, "venda_abr": 50, "dem": 50, "giro": 50, "vendaMar": 57, "vendaAbr": 48, "vendaJun": 50, "fev26": 57, "mar26": 48, "cob": 850, "dias": 850, "risco": "ok", "lojas": 1416, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REP LC OFF ACTIVE LOTION 100ML", "marca": "OFF!", "estoque": 987, "venda": 34, "venda_abr": 34, "dem": 34, "giro": 34, "vendaMar": 38, "vendaAbr": 46, "vendaJun": 34, "fev26": 38, "mar26": 46, "cob": 871, "dias": 871, "risco": "ok", "lojas": 987, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPEL ELETR EXPOSIS AP + REF 32,9ML", "marca": "EXPOSIS", "estoque": 1275, "venda": 22, "venda_abr": 22, "dem": 22, "giro": 22, "vendaMar": 22, "vendaAbr": 29, "vendaJun": 22, "fev26": 22, "mar26": 29, "cob": 1739, "dias": 1739, "risco": "ok", "lojas": 1275, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REP EXPOSIS ULTRA SUAVE SPRAY 100ML", "marca": "EXPOSIS", "estoque": 1073, "venda": 38, "venda_abr": 38, "dem": 38, "giro": 38, "vendaMar": 56, "vendaAbr": 73, "vendaJun": 38, "fev26": 56, "mar26": 73, "cob": 847, "dias": 847, "risco": "ok", "lojas": 1073, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS GEL BEBÊ 117 ML", "marca": "EXPOSIS", "estoque": 804, "venda": 111, "venda_abr": 111, "dem": 111, "giro": 111, "vendaMar": 130, "vendaAbr": 117, "vendaJun": 111, "fev26": 130, "mar26": 117, "cob": 217, "dias": 217, "risco": "ok", "lojas": 804, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPE ELET EXPOSIS REF 32,9ML", "marca": "EXPOSIS", "estoque": 933, "venda": 23, "venda_abr": 23, "dem": 23, "giro": 23, "vendaMar": 9, "vendaAbr": 21, "vendaJun": 23, "fev26": 9, "mar26": 21, "cob": 1217, "dias": 1217, "risco": "ok", "lojas": 933, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPEL EXPOS SPRAY 150ML", "marca": "EXPOSIS", "estoque": 399, "venda": 23, "venda_abr": 23, "dem": 23, "giro": 23, "vendaMar": 30, "vendaAbr": 43, "vendaJun": 23, "fev26": 30, "mar26": 43, "cob": 520, "dias": 520, "risco": "ok", "lojas": 399, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
+  {"sku": "OFF KIDS LOCAO LV 200ML PG 117ML", "marca": "OFF!", "estoque": 5514, "venda": 407, "venda_abr": 407, "dem": 407, "giro": 407, "vendaMar": 303, "vendaAbr": 608, "vendaJun": 407, "fev26": 303, "mar26": 608, "cob": 406, "dias": 406, "risco": "ok", "lojas": 5514, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF SPRAY OFERTA ESP 170 ML", "marca": "OFF!", "estoque": 8829, "venda": 524, "venda_abr": 524, "dem": 524, "giro": 524, "vendaMar": 387, "vendaAbr": 725, "vendaJun": 524, "fev26": 387, "mar26": 725, "cob": 505, "dias": 505, "risco": "ok", "lojas": 8829, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REP OFF GEL TOQUE LEVE 100G", "marca": "OFF!", "estoque": 3940, "venda": 77, "venda_abr": 77, "dem": 77, "giro": 77, "vendaMar": 89, "vendaAbr": 151, "vendaJun": 77, "fev26": 89, "mar26": 151, "cob": 1535, "dias": 1535, "risco": "ok", "lojas": 3940, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REP OFF FAMILY LOÇÃO 200ML OFERTA ESP", "marca": "OFF!", "estoque": 3869, "venda": 403, "venda_abr": 403, "dem": 403, "giro": 403, "vendaMar": 390, "vendaAbr": 808, "vendaJun": 403, "fev26": 390, "mar26": 808, "cob": 288, "dias": 288, "risco": "ok", "lojas": 3869, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS INFANTIL SPRAY 100ML", "marca": "EXPOSIS", "estoque": 3039, "venda": 229, "venda_abr": 229, "dem": 229, "giro": 229, "vendaMar": 243, "vendaAbr": 550, "vendaJun": 229, "fev26": 243, "mar26": 550, "cob": 398, "dias": 398, "risco": "ok", "lojas": 3039, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS GEL INFANTIL 100 ML", "marca": "EXPOSIS", "estoque": 2972, "venda": 144, "venda_abr": 144, "dem": 144, "giro": 144, "vendaMar": 131, "vendaAbr": 363, "vendaJun": 144, "fev26": 131, "mar26": 363, "cob": 619, "dias": 619, "risco": "ok", "lojas": 2972, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS ICARIDINA AERO 100ML", "marca": "EXPOSIS", "estoque": 2516, "venda": 102, "venda_abr": 102, "dem": 102, "giro": 102, "vendaMar": 138, "vendaAbr": 191, "vendaJun": 102, "fev26": 138, "mar26": 191, "cob": 740, "dias": 740, "risco": "ok", "lojas": 2516, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "OFF AEROSOL 165ML", "marca": "OFF!", "estoque": 3204, "venda": 385, "venda_abr": 385, "dem": 385, "giro": 385, "vendaMar": 281, "vendaAbr": 358, "vendaJun": 385, "fev26": 281, "mar26": 358, "cob": 250, "dias": 250, "risco": "ok", "lojas": 3204, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS EXTREME SPRAY 100ML", "marca": "EXPOSIS", "estoque": 2893, "venda": 202, "venda_abr": 202, "dem": 202, "giro": 202, "vendaMar": 303, "vendaAbr": 528, "vendaJun": 202, "fev26": 303, "mar26": 528, "cob": 430, "dias": 430, "risco": "ok", "lojas": 2893, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REP OFF TOQUE LEVE SPRAY 100ML", "marca": "OFF!", "estoque": 2236, "venda": 103, "venda_abr": 103, "dem": 103, "giro": 103, "vendaMar": 66, "vendaAbr": 94, "vendaJun": 103, "fev26": 66, "mar26": 94, "cob": 651, "dias": 651, "risco": "ok", "lojas": 2236, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS GEL 100ML", "marca": "EXPOSIS", "estoque": 2368, "venda": 76, "venda_abr": 76, "dem": 76, "giro": 76, "vendaMar": 115, "vendaAbr": 194, "vendaJun": 76, "fev26": 115, "mar26": 194, "cob": 935, "dias": 935, "risco": "ok", "lojas": 2368, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE ELETRI RAID APAR+RF 32,9ML", "marca": "RAID", "estoque": 2024, "venda": 68, "venda_abr": 68, "dem": 68, "giro": 68, "vendaMar": 41, "vendaAbr": 88, "vendaJun": 68, "fev26": 41, "mar26": 88, "cob": 893, "dias": 893, "risco": "ok", "lojas": 2024, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE ELETRI RAID FAMILY APARELHO", "marca": "RAID", "estoque": 1964, "venda": 78, "venda_abr": 78, "dem": 78, "giro": 78, "vendaMar": 71, "vendaAbr": 74, "vendaJun": 78, "fev26": 71, "mar26": 74, "cob": 755, "dias": 755, "risco": "ok", "lojas": 1964, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE ELETRICO RAID REFIL 32,9ML", "marca": "RAID", "estoque": 1773, "venda": 25, "venda_abr": 25, "dem": 25, "giro": 25, "vendaMar": 9, "vendaAbr": 25, "vendaJun": 25, "fev26": 9, "mar26": 25, "cob": 2128, "dias": 2128, "risco": "ok", "lojas": 1773, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF BABY LOÇÃO 117ML", "marca": "OFF!", "estoque": 374, "venda": 416, "venda_abr": 416, "dem": 416, "giro": 416, "vendaMar": 215, "vendaAbr": 568, "vendaJun": 416, "fev26": 215, "mar26": 568, "cob": 27, "dias": 27, "risco": "atencao", "lojas": 374, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REFIL REP ELET RAID FAMILY 2UN 32,9ML", "marca": "RAID", "estoque": 1733, "venda": 50, "venda_abr": 50, "dem": 50, "giro": 50, "vendaMar": 57, "vendaAbr": 48, "vendaJun": 50, "fev26": 57, "mar26": 48, "cob": 1040, "dias": 1040, "risco": "ok", "lojas": 1733, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REP LC OFF ACTIVE LOTION 100ML", "marca": "OFF!", "estoque": 946, "venda": 34, "venda_abr": 34, "dem": 34, "giro": 34, "vendaMar": 38, "vendaAbr": 46, "vendaJun": 34, "fev26": 38, "mar26": 46, "cob": 835, "dias": 835, "risco": "ok", "lojas": 946, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPEL ELETR EXPOSIS AP + REF 32,9ML", "marca": "EXPOSIS", "estoque": 1361, "venda": 22, "venda_abr": 22, "dem": 22, "giro": 22, "vendaMar": 22, "vendaAbr": 29, "vendaJun": 22, "fev26": 22, "mar26": 29, "cob": 1856, "dias": 1856, "risco": "ok", "lojas": 1361, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REP EXPOSIS ULTRA SUAVE SPRAY 100ML", "marca": "EXPOSIS", "estoque": 1347, "venda": 38, "venda_abr": 38, "dem": 38, "giro": 38, "vendaMar": 56, "vendaAbr": 73, "vendaJun": 38, "fev26": 56, "mar26": 73, "cob": 1063, "dias": 1063, "risco": "ok", "lojas": 1347, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS GEL BEBÊ 117 ML", "marca": "EXPOSIS", "estoque": 770, "venda": 111, "venda_abr": 111, "dem": 111, "giro": 111, "vendaMar": 130, "vendaAbr": 117, "vendaJun": 111, "fev26": 130, "mar26": 117, "cob": 208, "dias": 208, "risco": "ok", "lojas": 770, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPE ELET EXPOSIS REF 32,9ML", "marca": "EXPOSIS", "estoque": 923, "venda": 23, "venda_abr": 23, "dem": 23, "giro": 23, "vendaMar": 9, "vendaAbr": 21, "vendaJun": 23, "fev26": 9, "mar26": 21, "cob": 1204, "dias": 1204, "risco": "ok", "lojas": 923, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPEL EXPOS SPRAY 150ML", "marca": "EXPOSIS", "estoque": 413, "venda": 23, "venda_abr": 23, "dem": 23, "giro": 23, "vendaMar": 30, "vendaAbr": 43, "vendaJun": 23, "fev26": 30, "mar26": 43, "cob": 539, "dias": 539, "risco": "ok", "lojas": 413, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
 ];
 
 var pvEstoqueView  = 'barras';
@@ -2246,7 +2246,7 @@ const GAM_ESTOQUE = [
     "lojas": 31975,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 1620,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2338,7 +2338,7 @@ const GAM_ESTOQUE = [
     "lojas": 3018,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 672,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2407,7 +2407,7 @@ const GAM_ESTOQUE = [
     "lojas": 2186,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 672,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2430,7 +2430,7 @@ const GAM_ESTOQUE = [
     "lojas": 1688,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 360,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2453,7 +2453,7 @@ const GAM_ESTOQUE = [
     "lojas": 1579,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 1800,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2476,7 +2476,7 @@ const GAM_ESTOQUE = [
     "lojas": 1547,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 96,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2499,7 +2499,7 @@ const GAM_ESTOQUE = [
     "lojas": 1442,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 96,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2522,7 +2522,7 @@ const GAM_ESTOQUE = [
     "lojas": 1420,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 96,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2568,7 +2568,7 @@ const GAM_ESTOQUE = [
     "lojas": 1009,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 120,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2614,7 +2614,7 @@ const GAM_ESTOQUE = [
     "lojas": 592,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 312,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2637,7 +2637,7 @@ const GAM_ESTOQUE = [
     "lojas": 572,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 120,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2660,7 +2660,7 @@ const GAM_ESTOQUE = [
     "lojas": 551,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 84,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2729,7 +2729,7 @@ const GAM_ESTOQUE = [
     "lojas": 32,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 792,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -2775,7 +2775,7 @@ const GAM_ESTOQUE = [
     "lojas": 1,
     "cdRS": 0,
     "cdPR": 0,
-    "pend": 0,
+    "pend": 48,
     "lojasCount": 0,
     "totalLojas": 0
   },
@@ -8321,7 +8321,7 @@ const SELLIN_DATA_FY27 = [
     real_m:[0,0,4407,0,0,0,0,0,0,0,0,0] }
 ];
 const SELLIN_TOTAL_FY27 = {hist:123785, plan:139143.13, meta:102034, real:100221, hist_per:81369, cres_hist:23.2, cres_meta:-1.8, cx_falt:-1813};
-var SELLIN_AFAT_FY27 = {"mes": 5, "ref": "24/12/2026", "c": {"São João": 125}};  /* gerado pelo cpfr_dados.py: caixas a faturar (E2E SCJ) por cliente */
+var SELLIN_AFAT_FY27 = {"mes": 5, "ref": "25/12/2026", "c": {"São João": 125}};  /* gerado pelo cpfr_dados.py: caixas a faturar (E2E SCJ) por cliente */
 
 const SELLIN_MONTHS = ['JUL','AGO','SET','OUT','NOV','DEZ','JAN','FEV','MAR','ABR','MAI','JUN'];
 /* ── FY ativo (troca via setSellinFY) ─────────────────────────────────────
@@ -14565,9 +14565,9 @@ function eletSetEmb(){
 const SJC_VOL_24 = [5374,5685,6648,5545,6504,6908,5650,6130,6308,5930,7101,6539]; // 2024
 const SJC_REC_24 = [118278,120628,142605,117509,143948,149552,129024,139437,139280,137956,151198,159192]; // 2024
 const SJC_VOL = [6321,5669,6498,4747,5750,5007,5189,3887,2771,4621,6628,4254]; // 2025
-const SJC_VOL_26 = [4897,4733,7316,9507,10125,9844,12692,19090,8451,9276,15903,9586]; // 2026
+const SJC_VOL_26 = [4897,4733,7316,9507,10125,9844,12692,19090,8451,9276,15903,9884]; // 2026
 const SJC_REC = [149927.3,131639.48,143669.41,126002.87,135926.04,114626.74,105827.39,90119.83,69674.88,101324.55,128339.04,110607.89]; // 2025
-const SJC_REC_26 = [130111.65,125865.22,173606.3,220285.16,222530.24,219795.6,266551.05,410499.2,198899.83,223225.31,315676,228774.92]; // 2026
+const SJC_REC_26 = [130111.65,125865.22,173606.3,220285.16,222530.24,219795.6,266551.05,410499.2,198899.83,223225.31,315676,237623.62]; // 2026
 const SJC_RANK = [
   {nome:'Det. Sanitário PATO 3UN Pastilha',  vol:5595, rec:53996,  color:'#fb923c'},
   {nome:'Desinfetante LYSOFORM 360ML Lav.',  vol:5235, rec:140456, color:'#3b82f6'},
@@ -14614,22 +14614,22 @@ const SJC_COBERTURA = [
    giro = demanda mensal estimada com base em SJC_CATS (vol. anual ÷ 12)
    e TOP7 São João. cob = estoque*30/giro (dias). */
 const SJC_ESTOQUE = [
-  {"sku": "DESINFETANTE LYSOFORM 1L ORIGINAL", "marca": "LYSOFORM", "estoque": 3703, "venda": 1252, "venda_abr": 1252, "dem": 1252, "giro": 1252, "vendaMar": 2543, "vendaAbr": 2853, "vendaJun": 1252, "fev26": 2543, "mar26": 2853, "cob": 89, "dias": 89, "risco": "ok", "lojas": 3703, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESINFETANTE LYSOFORM 1L CITRUS", "marca": "LYSOFORM", "estoque": 4007, "venda": 815, "venda_abr": 815, "dem": 815, "giro": 815, "vendaMar": 1924, "vendaAbr": 1988, "vendaJun": 815, "fev26": 1924, "mar26": 1988, "cob": 147, "dias": 147, "risco": "ok", "lojas": 4007, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "BLOQUEADOR ODORES SANI PATO BLOCK 60ML L", "marca": "PATO", "estoque": 4897, "venda": 520, "venda_abr": 520, "dem": 520, "giro": 520, "vendaMar": 751, "vendaAbr": 1764, "vendaJun": 520, "fev26": 751, "mar26": 1764, "cob": 283, "dias": 283, "risco": "ok", "lojas": 4897, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "ODORIZADOR GLADE 269ML LAVANDA E VANILLA", "marca": "GLADE", "estoque": 2743, "venda": 635, "venda_abr": 635, "dem": 635, "giro": 635, "vendaMar": 846, "vendaAbr": 1706, "vendaJun": 635, "fev26": 846, "mar26": 1706, "cob": 130, "dias": 130, "risco": "ok", "lojas": 2743, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "LENCOS UMED LYSOFORM DESINFETANTES 36UN", "marca": "LYSOFORM", "estoque": 5561, "venda": 564, "venda_abr": 564, "dem": 564, "giro": 564, "vendaMar": 622, "vendaAbr": 652, "vendaJun": 564, "fev26": 622, "mar26": 652, "cob": 296, "dias": 296, "risco": "ok", "lojas": 5561, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "APAR ODORIZADOR GLADE 269ML LAVANDA E VANILLA AUTOMATIC", "marca": "GLADE", "estoque": 3075, "venda": 440, "venda_abr": 440, "dem": 440, "giro": 440, "vendaMar": 729, "vendaAbr": 1592, "vendaJun": 440, "fev26": 729, "mar26": 1592, "cob": 210, "dias": 210, "risco": "ok", "lojas": 3075, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESODORIZADORES SANITARIO PATO GEL ADESIVO MA", "marca": "PATO", "estoque": 2925, "venda": 539, "venda_abr": 539, "dem": 539, "giro": 539, "vendaMar": 734, "vendaAbr": 1597, "vendaJun": 539, "fev26": 734, "mar26": 1597, "cob": 163, "dias": 163, "risco": "ok", "lojas": 2925, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DIFUSOR GLADE 100ML LAVANDA", "marca": "GLADE", "estoque": 2581, "venda": 452, "venda_abr": 452, "dem": 452, "giro": 452, "vendaMar": 584, "vendaAbr": 1202, "vendaJun": 452, "fev26": 584, "mar26": 1202, "cob": 171, "dias": 171, "risco": "ok", "lojas": 2581, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESINFETANTE PATO 750ML LAVANDA LIMPEZA PROFUNDA", "marca": "PATO", "estoque": 3322, "venda": 500, "venda_abr": 500, "dem": 500, "giro": 500, "vendaMar": 735, "vendaAbr": 1426, "vendaJun": 500, "fev26": 735, "mar26": 1426, "cob": 199, "dias": 199, "risco": "ok", "lojas": 3322, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESINFETANTE LYSOFORM 1L ORIGINAL", "marca": "LYSOFORM", "estoque": 3689, "venda": 1252, "venda_abr": 1252, "dem": 1252, "giro": 1252, "vendaMar": 2543, "vendaAbr": 2853, "vendaJun": 1252, "fev26": 2543, "mar26": 2853, "cob": 88, "dias": 88, "risco": "ok", "lojas": 3689, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESINFETANTE LYSOFORM 1L CITRUS", "marca": "LYSOFORM", "estoque": 4002, "venda": 815, "venda_abr": 815, "dem": 815, "giro": 815, "vendaMar": 1924, "vendaAbr": 1988, "vendaJun": 815, "fev26": 1924, "mar26": 1988, "cob": 147, "dias": 147, "risco": "ok", "lojas": 4002, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "BLOQUEADOR ODORES SANI PATO BLOCK 60ML L", "marca": "PATO", "estoque": 4875, "venda": 520, "venda_abr": 520, "dem": 520, "giro": 520, "vendaMar": 751, "vendaAbr": 1764, "vendaJun": 520, "fev26": 751, "mar26": 1764, "cob": 281, "dias": 281, "risco": "ok", "lojas": 4875, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "ODORIZADOR GLADE 269ML LAVANDA E VANILLA", "marca": "GLADE", "estoque": 2728, "venda": 635, "venda_abr": 635, "dem": 635, "giro": 635, "vendaMar": 846, "vendaAbr": 1706, "vendaJun": 635, "fev26": 846, "mar26": 1706, "cob": 129, "dias": 129, "risco": "ok", "lojas": 2728, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "LENCOS UMED LYSOFORM DESINFETANTES 36UN", "marca": "LYSOFORM", "estoque": 5565, "venda": 564, "venda_abr": 564, "dem": 564, "giro": 564, "vendaMar": 622, "vendaAbr": 652, "vendaJun": 564, "fev26": 622, "mar26": 652, "cob": 296, "dias": 296, "risco": "ok", "lojas": 5565, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "APAR ODORIZADOR GLADE 269ML LAVANDA E VANILLA AUTOMATIC", "marca": "GLADE", "estoque": 3085, "venda": 440, "venda_abr": 440, "dem": 440, "giro": 440, "vendaMar": 729, "vendaAbr": 1592, "vendaJun": 440, "fev26": 729, "mar26": 1592, "cob": 210, "dias": 210, "risco": "ok", "lojas": 3085, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESODORIZADORES SANITARIO PATO GEL ADESIVO MA", "marca": "PATO", "estoque": 2964, "venda": 539, "venda_abr": 539, "dem": 539, "giro": 539, "vendaMar": 734, "vendaAbr": 1597, "vendaJun": 539, "fev26": 734, "mar26": 1597, "cob": 165, "dias": 165, "risco": "ok", "lojas": 2964, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DIFUSOR GLADE 100ML LAVANDA", "marca": "GLADE", "estoque": 2571, "venda": 452, "venda_abr": 452, "dem": 452, "giro": 452, "vendaMar": 584, "vendaAbr": 1202, "vendaJun": 452, "fev26": 584, "mar26": 1202, "cob": 171, "dias": 171, "risco": "ok", "lojas": 2571, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESINFETANTE PATO 750ML LAVANDA LIMPEZA PROFUNDA", "marca": "PATO", "estoque": 3313, "venda": 500, "venda_abr": 500, "dem": 500, "giro": 500, "vendaMar": 735, "vendaAbr": 1426, "vendaJun": 500, "fev26": 735, "mar26": 1426, "cob": 199, "dias": 199, "risco": "ok", "lojas": 3313, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
   {"sku": "DESINFETANTE PATO 750ML MARINE LIMPEZA PROFUNDA", "marca": "PATO", "estoque": 2623, "venda": 464, "venda_abr": 464, "dem": 464, "giro": 464, "vendaMar": 643, "vendaAbr": 1229, "vendaJun": 464, "fev26": 643, "mar26": 1229, "cob": 170, "dias": 170, "risco": "ok", "lojas": 2623, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESODORIZADORES SANITARIO PATO PASTILHA 3UN", "marca": "PATO", "estoque": 2864, "venda": 563, "venda_abr": 563, "dem": 563, "giro": 563, "vendaMar": 559, "vendaAbr": 614, "vendaJun": 563, "fev26": 559, "mar26": 614, "cob": 153, "dias": 153, "risco": "ok", "lojas": 2864, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESODORIZADORES SANITARIO PATO BLOCO MARINE 2UN", "marca": "PATO", "estoque": 2592, "venda": 298, "venda_abr": 298, "dem": 298, "giro": 298, "vendaMar": 153, "vendaAbr": 434, "vendaJun": 298, "fev26": 153, "mar26": 434, "cob": 261, "dias": 261, "risco": "ok", "lojas": 2592, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESODORIZADORES SANITARIO PATO GEL 6 DISCOS 38G", "marca": "PATO", "estoque": 2132, "venda": 152, "venda_abr": 152, "dem": 152, "giro": 152, "vendaMar": 261, "vendaAbr": 289, "vendaJun": 152, "fev26": 261, "mar26": 289, "cob": 421, "dias": 421, "risco": "ok", "lojas": 2132, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "GLADE AERO 360ML LAVANDA OFERTA ESPECIAL", "marca": "GLADE", "estoque": 1929, "venda": 314, "venda_abr": 314, "dem": 314, "giro": 314, "vendaMar": 256, "vendaAbr": 299, "vendaJun": 314, "fev26": 256, "mar26": 299, "cob": 184, "dias": 184, "risco": "ok", "lojas": 1929, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESINFETANTE LYSOFORM 360ML AEROSSOL ORIGINAL", "marca": "LYSOFORM", "estoque": 2336, "venda": 573, "venda_abr": 573, "dem": 573, "giro": 573, "vendaMar": 625, "vendaAbr": 857, "vendaJun": 573, "fev26": 625, "mar26": 857, "cob": 122, "dias": 122, "risco": "ok", "lojas": 2336, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESINFETANTE LYSOFORM 360ML AEROSSOL LAVANDA", "marca": "LYSOFORM", "estoque": 1987, "venda": 336, "venda_abr": 336, "dem": 336, "giro": 336, "vendaMar": 661, "vendaAbr": 548, "vendaJun": 336, "fev26": 661, "mar26": 548, "cob": 177, "dias": 177, "risco": "ok", "lojas": 1987, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
+  {"sku": "DESODORIZADORES SANITARIO PATO PASTILHA 3UN", "marca": "PATO", "estoque": 2829, "venda": 563, "venda_abr": 563, "dem": 563, "giro": 563, "vendaMar": 559, "vendaAbr": 614, "vendaJun": 563, "fev26": 559, "mar26": 614, "cob": 151, "dias": 151, "risco": "ok", "lojas": 2829, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESODORIZADORES SANITARIO PATO BLOCO MARINE 2UN", "marca": "PATO", "estoque": 2546, "venda": 298, "venda_abr": 298, "dem": 298, "giro": 298, "vendaMar": 153, "vendaAbr": 434, "vendaJun": 298, "fev26": 153, "mar26": 434, "cob": 256, "dias": 256, "risco": "ok", "lojas": 2546, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESODORIZADORES SANITARIO PATO GEL 6 DISCOS 38G", "marca": "PATO", "estoque": 2122, "venda": 152, "venda_abr": 152, "dem": 152, "giro": 152, "vendaMar": 261, "vendaAbr": 289, "vendaJun": 152, "fev26": 261, "mar26": 289, "cob": 419, "dias": 419, "risco": "ok", "lojas": 2122, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "GLADE AERO 360ML LAVANDA OFERTA ESPECIAL", "marca": "GLADE", "estoque": 1924, "venda": 314, "venda_abr": 314, "dem": 314, "giro": 314, "vendaMar": 256, "vendaAbr": 299, "vendaJun": 314, "fev26": 256, "mar26": 299, "cob": 184, "dias": 184, "risco": "ok", "lojas": 1924, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESINFETANTE LYSOFORM 360ML AEROSSOL ORIGINAL", "marca": "LYSOFORM", "estoque": 2344, "venda": 573, "venda_abr": 573, "dem": 573, "giro": 573, "vendaMar": 625, "vendaAbr": 857, "vendaJun": 573, "fev26": 625, "mar26": 857, "cob": 123, "dias": 123, "risco": "ok", "lojas": 2344, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESINFETANTE LYSOFORM 360ML AEROSSOL LAVANDA", "marca": "LYSOFORM", "estoque": 1959, "venda": 336, "venda_abr": 336, "dem": 336, "giro": 336, "vendaMar": 661, "vendaAbr": 548, "vendaJun": 336, "fev26": 661, "mar26": 548, "cob": 175, "dias": 175, "risco": "ok", "lojas": 1959, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
 ];
 
 function setSJCEstoqueView(v, btn){
@@ -14865,30 +14865,30 @@ const SJ_COBERTURA = [
 ];
 
 const SJ_ESTOQUE = [
-  {"sku": "REPELENTE OFF 200ML FAMILY LOCAO OFERTA", "marca": "OFF!", "estoque": 22672, "venda": 2490, "venda_abr": 2490, "dem": 2490, "giro": 2490, "vendaMar": 54, "vendaAbr": 394, "vendaJun": 2490, "fev26": 54, "mar26": 394, "cob": 273, "dias": 273, "risco": "ok", "lojas": 22672, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF 170ML SPRAY FAMILY OFERTA ESPECIAL", "marca": "OFF!", "estoque": 23785, "venda": 2026, "venda_abr": 2026, "dem": 2026, "giro": 2026, "vendaMar": 37, "vendaAbr": 276, "vendaJun": 2026, "fev26": 37, "mar26": 276, "cob": 352, "dias": 352, "risco": "ok", "lojas": 23785, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF KIDS LV200ML PG117ML", "marca": "OFF!", "estoque": 22315, "venda": 2037, "venda_abr": 2037, "dem": 2037, "giro": 2037, "vendaMar": 29, "vendaAbr": 312, "vendaJun": 2037, "fev26": 29, "mar26": 312, "cob": 329, "dias": 329, "risco": "ok", "lojas": 22315, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF 165/170ML AERO", "marca": "OFF!", "estoque": 17982, "venda": 1133, "venda_abr": 1133, "dem": 1133, "giro": 1133, "vendaMar": 127, "vendaAbr": 353, "vendaJun": 1133, "fev26": 127, "mar26": 353, "cob": 476, "dias": 476, "risco": "ok", "lojas": 17982, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF 117G BABY GEL", "marca": "OFF!", "estoque": 8655, "venda": 974, "venda_abr": 974, "dem": 974, "giro": 974, "vendaMar": 16, "vendaAbr": 258, "vendaJun": 974, "fev26": 16, "mar26": 258, "cob": 267, "dias": 267, "risco": "ok", "lojas": 8655, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS 100ML INF GEL", "marca": "EXPOSIS", "estoque": 9953, "venda": 283, "venda_abr": 283, "dem": 283, "giro": 283, "vendaMar": 47, "vendaAbr": 110, "vendaJun": 283, "fev26": 47, "mar26": 110, "cob": 1055, "dias": 1055, "risco": "ok", "lojas": 9953, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE AEROSSOL OFF 100ML TOQUE LEVE S/PERFUME SPRAY", "marca": "OFF!", "estoque": 7104, "venda": 134, "venda_abr": 134, "dem": 134, "giro": 134, "vendaMar": 107, "vendaAbr": 232, "vendaJun": 134, "fev26": 107, "mar26": 232, "cob": 1590, "dias": 1590, "risco": "ok", "lojas": 7104, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS 100ML INF SPRAY", "marca": "EXPOSIS", "estoque": 4460, "venda": 168, "venda_abr": 168, "dem": 168, "giro": 168, "vendaMar": 57, "vendaAbr": 135, "vendaJun": 168, "fev26": 57, "mar26": 135, "cob": 796, "dias": 796, "risco": "ok", "lojas": 4460, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF 100G GEL TOQUE LEVE", "marca": "OFF!", "estoque": 5946, "venda": 43, "venda_abr": 43, "dem": 43, "giro": 43, "vendaMar": 47, "vendaAbr": 94, "vendaJun": 43, "fev26": 47, "mar26": 94, "cob": 4148, "dias": 4148, "risco": "ok", "lojas": 5946, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS 100ML ULTRA SUAVE S/PERFUME", "marca": "EXPOSIS", "estoque": 5111, "venda": 123, "venda_abr": 123, "dem": 123, "giro": 123, "vendaMar": 44, "vendaAbr": 86, "vendaJun": 123, "fev26": 44, "mar26": 86, "cob": 1247, "dias": 1247, "risco": "ok", "lojas": 5111, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS 100ML GEL", "marca": "EXPOSIS", "estoque": 4354, "venda": 69, "venda_abr": 69, "dem": 69, "giro": 69, "vendaMar": 44, "vendaAbr": 50, "vendaJun": 69, "fev26": 44, "mar26": 50, "cob": 1893, "dias": 1893, "risco": "ok", "lojas": 4354, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "RAID INSET LIQ 32,9ML RFL 45 NOITES FAMILY 50%DESC 2°UN", "marca": "RAID", "estoque": 2322, "venda": 139, "venda_abr": 139, "dem": 139, "giro": 139, "vendaMar": 16, "vendaAbr": 62, "vendaJun": 139, "fev26": 16, "mar26": 62, "cob": 501, "dias": 501, "risco": "ok", "lojas": 2322, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF 170ML SPRAY ACTIVE", "marca": "OFF!", "estoque": 5199, "venda": 207, "venda_abr": 207, "dem": 207, "giro": 207, "vendaMar": 41, "vendaAbr": 117, "vendaJun": 207, "fev26": 41, "mar26": 117, "cob": 753, "dias": 753, "risco": "ok", "lojas": 5199, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "RAID INSET LIQ REFIL 32,9ML 50%DESC 2°UN", "marca": "RAID", "estoque": 1898, "venda": 148, "venda_abr": 148, "dem": 148, "giro": 148, "vendaMar": 19, "vendaAbr": 61, "vendaJun": 148, "fev26": 19, "mar26": 61, "cob": 385, "dias": 385, "risco": "ok", "lojas": 1898, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS 117ML BEBE GEL", "marca": "EXPOSIS", "estoque": 4884, "venda": 201, "venda_abr": 201, "dem": 201, "giro": 201, "vendaMar": 38, "vendaAbr": 144, "vendaJun": 201, "fev26": 38, "mar26": 144, "cob": 729, "dias": 729, "risco": "ok", "lojas": 4884, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS 100ML AERO EXTREME", "marca": "EXPOSIS", "estoque": 3583, "venda": 92, "venda_abr": 92, "dem": 92, "giro": 92, "vendaMar": 39, "vendaAbr": 57, "vendaJun": 92, "fev26": 39, "mar26": 57, "cob": 1168, "dias": 1168, "risco": "ok", "lojas": 3583, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS 100ML EXTREME", "marca": "EXPOSIS", "estoque": 3402, "venda": 132, "venda_abr": 132, "dem": 132, "giro": 132, "vendaMar": 34, "vendaAbr": 48, "vendaJun": 132, "fev26": 34, "mar26": 48, "cob": 773, "dias": 773, "risco": "ok", "lojas": 3402, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "RAID MULTI AERO 420ML BASE AGUA LV+ PG-", "marca": "RAID", "estoque": 2557, "venda": 251, "venda_abr": 251, "dem": 251, "giro": 251, "vendaMar": 8, "vendaAbr": 13, "vendaJun": 251, "fev26": 8, "mar26": 13, "cob": 306, "dias": 306, "risco": "ok", "lojas": 2557, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "RAID INSET APAR ELET LIQ 45 NOITES + REFIL 32,9ML", "marca": "RAID", "estoque": 892, "venda": 39, "venda_abr": 39, "dem": 39, "giro": 39, "vendaMar": 6, "vendaAbr": 9, "vendaJun": 39, "fev26": 6, "mar26": 9, "cob": 686, "dias": 686, "risco": "ok", "lojas": 892, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF 200ML FAMILY LOCAO OFERTA", "marca": "OFF!", "estoque": 22813, "venda": 2490, "venda_abr": 2490, "dem": 2490, "giro": 2490, "vendaMar": 54, "vendaAbr": 394, "vendaJun": 2490, "fev26": 54, "mar26": 394, "cob": 275, "dias": 275, "risco": "ok", "lojas": 22813, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF 170ML SPRAY FAMILY OFERTA ESPECIAL", "marca": "OFF!", "estoque": 24078, "venda": 2026, "venda_abr": 2026, "dem": 2026, "giro": 2026, "vendaMar": 37, "vendaAbr": 276, "vendaJun": 2026, "fev26": 37, "mar26": 276, "cob": 357, "dias": 357, "risco": "ok", "lojas": 24078, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF KIDS LV200ML PG117ML", "marca": "OFF!", "estoque": 21824, "venda": 2037, "venda_abr": 2037, "dem": 2037, "giro": 2037, "vendaMar": 29, "vendaAbr": 312, "vendaJun": 2037, "fev26": 29, "mar26": 312, "cob": 321, "dias": 321, "risco": "ok", "lojas": 21824, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF 165/170ML AERO", "marca": "OFF!", "estoque": 18703, "venda": 1133, "venda_abr": 1133, "dem": 1133, "giro": 1133, "vendaMar": 127, "vendaAbr": 353, "vendaJun": 1133, "fev26": 127, "mar26": 353, "cob": 495, "dias": 495, "risco": "ok", "lojas": 18703, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF 117G BABY GEL", "marca": "OFF!", "estoque": 8317, "venda": 974, "venda_abr": 974, "dem": 974, "giro": 974, "vendaMar": 16, "vendaAbr": 258, "vendaJun": 974, "fev26": 16, "mar26": 258, "cob": 256, "dias": 256, "risco": "ok", "lojas": 8317, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS 100ML INF GEL", "marca": "EXPOSIS", "estoque": 9936, "venda": 283, "venda_abr": 283, "dem": 283, "giro": 283, "vendaMar": 47, "vendaAbr": 110, "vendaJun": 283, "fev26": 47, "mar26": 110, "cob": 1053, "dias": 1053, "risco": "ok", "lojas": 9936, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE AEROSSOL OFF 100ML TOQUE LEVE S/PERFUME SPRAY", "marca": "OFF!", "estoque": 7063, "venda": 134, "venda_abr": 134, "dem": 134, "giro": 134, "vendaMar": 107, "vendaAbr": 232, "vendaJun": 134, "fev26": 107, "mar26": 232, "cob": 1581, "dias": 1581, "risco": "ok", "lojas": 7063, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS 100ML INF SPRAY", "marca": "EXPOSIS", "estoque": 4454, "venda": 168, "venda_abr": 168, "dem": 168, "giro": 168, "vendaMar": 57, "vendaAbr": 135, "vendaJun": 168, "fev26": 57, "mar26": 135, "cob": 795, "dias": 795, "risco": "ok", "lojas": 4454, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF 100G GEL TOQUE LEVE", "marca": "OFF!", "estoque": 5925, "venda": 43, "venda_abr": 43, "dem": 43, "giro": 43, "vendaMar": 47, "vendaAbr": 94, "vendaJun": 43, "fev26": 47, "mar26": 94, "cob": 4134, "dias": 4134, "risco": "ok", "lojas": 5925, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS 100ML ULTRA SUAVE S/PERFUME", "marca": "EXPOSIS", "estoque": 5101, "venda": 123, "venda_abr": 123, "dem": 123, "giro": 123, "vendaMar": 44, "vendaAbr": 86, "vendaJun": 123, "fev26": 44, "mar26": 86, "cob": 1244, "dias": 1244, "risco": "ok", "lojas": 5101, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS 100ML GEL", "marca": "EXPOSIS", "estoque": 4357, "venda": 69, "venda_abr": 69, "dem": 69, "giro": 69, "vendaMar": 44, "vendaAbr": 50, "vendaJun": 69, "fev26": 44, "mar26": 50, "cob": 1894, "dias": 1894, "risco": "ok", "lojas": 4357, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "RAID INSET LIQ 32,9ML RFL 45 NOITES FAMILY 50%DESC 2°UN", "marca": "RAID", "estoque": 2340, "venda": 139, "venda_abr": 139, "dem": 139, "giro": 139, "vendaMar": 16, "vendaAbr": 62, "vendaJun": 139, "fev26": 16, "mar26": 62, "cob": 505, "dias": 505, "risco": "ok", "lojas": 2340, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF 170ML SPRAY ACTIVE", "marca": "OFF!", "estoque": 5104, "venda": 207, "venda_abr": 207, "dem": 207, "giro": 207, "vendaMar": 41, "vendaAbr": 117, "vendaJun": 207, "fev26": 41, "mar26": 117, "cob": 740, "dias": 740, "risco": "ok", "lojas": 5104, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "RAID INSET LIQ REFIL 32,9ML 50%DESC 2°UN", "marca": "RAID", "estoque": 1869, "venda": 148, "venda_abr": 148, "dem": 148, "giro": 148, "vendaMar": 19, "vendaAbr": 61, "vendaJun": 148, "fev26": 19, "mar26": 61, "cob": 379, "dias": 379, "risco": "ok", "lojas": 1869, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS 117ML BEBE GEL", "marca": "EXPOSIS", "estoque": 4857, "venda": 201, "venda_abr": 201, "dem": 201, "giro": 201, "vendaMar": 38, "vendaAbr": 144, "vendaJun": 201, "fev26": 38, "mar26": 144, "cob": 725, "dias": 725, "risco": "ok", "lojas": 4857, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS 100ML AERO EXTREME", "marca": "EXPOSIS", "estoque": 3575, "venda": 92, "venda_abr": 92, "dem": 92, "giro": 92, "vendaMar": 39, "vendaAbr": 57, "vendaJun": 92, "fev26": 39, "mar26": 57, "cob": 1166, "dias": 1166, "risco": "ok", "lojas": 3575, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS 100ML EXTREME", "marca": "EXPOSIS", "estoque": 3368, "venda": 132, "venda_abr": 132, "dem": 132, "giro": 132, "vendaMar": 34, "vendaAbr": 48, "vendaJun": 132, "fev26": 34, "mar26": 48, "cob": 765, "dias": 765, "risco": "ok", "lojas": 3368, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "RAID MULTI AERO 420ML BASE AGUA LV+ PG-", "marca": "RAID", "estoque": 2939, "venda": 251, "venda_abr": 251, "dem": 251, "giro": 251, "vendaMar": 8, "vendaAbr": 13, "vendaJun": 251, "fev26": 8, "mar26": 13, "cob": 351, "dias": 351, "risco": "ok", "lojas": 2939, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "RAID INSET APAR ELET LIQ 45 NOITES + REFIL 32,9ML", "marca": "RAID", "estoque": 903, "venda": 39, "venda_abr": 39, "dem": 39, "giro": 39, "vendaMar": 6, "vendaAbr": 9, "vendaJun": 39, "fev26": 6, "mar26": 9, "cob": 695, "dias": 695, "risco": "ok", "lojas": 903, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
   {"sku": "KIT REPELENTE LIQ EXPOSIS CASA 32,9ML E", "marca": "EXPOSIS", "estoque": 1864, "venda": 70, "venda_abr": 70, "dem": 70, "giro": 70, "vendaMar": 5, "vendaAbr": 41, "vendaJun": 70, "fev26": 5, "mar26": 41, "cob": 799, "dias": 799, "risco": "ok", "lojas": 1864, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF 100ML LOCAO LONGA DURACAO", "marca": "OFF!", "estoque": 3562, "venda": 66, "venda_abr": 66, "dem": 66, "giro": 66, "vendaMar": 23, "vendaAbr": 61, "vendaJun": 66, "fev26": 23, "mar26": 61, "cob": 1619, "dias": 1619, "risco": "ok", "lojas": 3562, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "RAID MULTI AERO 420ML AQUA PROTECTION ECONOMICA", "marca": "RAID", "estoque": 660, "venda": 17, "venda_abr": 17, "dem": 17, "giro": 17, "vendaMar": 18, "vendaAbr": 30, "vendaJun": 17, "fev26": 18, "mar26": 30, "cob": 1165, "dias": 1165, "risco": "ok", "lojas": 660, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "RAID INSET APAR ELET LIQ 45 NOITES + REFIL 32,9ML FAMILY", "marca": "RAID", "estoque": 389, "venda": 74, "venda_abr": 74, "dem": 74, "giro": 74, "vendaMar": 9, "vendaAbr": 18, "vendaJun": 74, "fev26": 9, "mar26": 18, "cob": 158, "dias": 158, "risco": "ok", "lojas": 389, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS 32,9ML ELETRICO CASA R", "marca": "EXPOSIS", "estoque": 412, "venda": 11, "venda_abr": 11, "dem": 11, "giro": 11, "vendaMar": 34, "vendaAbr": 40, "vendaJun": 11, "fev26": 34, "mar26": 40, "cob": 1124, "dias": 1124, "risco": "ok", "lojas": 412, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
+  {"sku": "REPELENTE OFF 100ML LOCAO LONGA DURACAO", "marca": "OFF!", "estoque": 3528, "venda": 66, "venda_abr": 66, "dem": 66, "giro": 66, "vendaMar": 23, "vendaAbr": 61, "vendaJun": 66, "fev26": 23, "mar26": 61, "cob": 1604, "dias": 1604, "risco": "ok", "lojas": 3528, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "RAID MULTI AERO 420ML AQUA PROTECTION ECONOMICA", "marca": "RAID", "estoque": 658, "venda": 17, "venda_abr": 17, "dem": 17, "giro": 17, "vendaMar": 18, "vendaAbr": 30, "vendaJun": 17, "fev26": 18, "mar26": 30, "cob": 1161, "dias": 1161, "risco": "ok", "lojas": 658, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "RAID INSET APAR ELET LIQ 45 NOITES + REFIL 32,9ML FAMILY", "marca": "RAID", "estoque": 395, "venda": 74, "venda_abr": 74, "dem": 74, "giro": 74, "vendaMar": 9, "vendaAbr": 18, "vendaJun": 74, "fev26": 9, "mar26": 18, "cob": 160, "dias": 160, "risco": "ok", "lojas": 395, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS 32,9ML ELETRICO CASA R", "marca": "EXPOSIS", "estoque": 409, "venda": 11, "venda_abr": 11, "dem": 11, "giro": 11, "vendaMar": 34, "vendaAbr": 40, "vendaJun": 11, "fev26": 34, "mar26": 40, "cob": 1115, "dias": 1115, "risco": "ok", "lojas": 409, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
 ];
 
 var sjEstoqueView = 'barras';
@@ -15959,33 +15959,33 @@ const SJ_TAMANHO_IMP = [
 ];
 
 const NS_ESTOQUE_HB = [
-  {"sku": "REPELENTE OFF LOCAO FAMILY 200ML", "marca": "OFF!", "estoque": 7575, "venda": 319, "venda_abr": 319, "dem": 319, "giro": 319, "vendaMar": 52, "vendaAbr": 251, "vendaJun": 319, "fev26": 52, "mar26": 251, "cob": 712, "dias": 712, "risco": "ok", "lojas": 7575, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF AERO 165ML", "marca": "OFF!", "estoque": 7417, "venda": 383, "venda_abr": 383, "dem": 383, "giro": 383, "vendaMar": 343, "vendaAbr": 762, "vendaJun": 383, "fev26": 343, "mar26": 762, "cob": 581, "dias": 581, "risco": "ok", "lojas": 7417, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF KIDS LV200ML PG117ML", "marca": "OFF!", "estoque": 6495, "venda": 350, "venda_abr": 350, "dem": 350, "giro": 350, "vendaMar": 122, "vendaAbr": 420, "vendaJun": 350, "fev26": 122, "mar26": 420, "cob": 557, "dias": 557, "risco": "ok", "lojas": 6495, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF GEL BABY 117G", "marca": "OFF!", "estoque": 4249, "venda": 298, "venda_abr": 298, "dem": 298, "giro": 298, "vendaMar": 174, "vendaAbr": 373, "vendaJun": 298, "fev26": 174, "mar26": 373, "cob": 428, "dias": 428, "risco": "ok", "lojas": 4249, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS AERO EXTREME 100ML", "marca": "EXPOSIS", "estoque": 1027, "venda": 245, "venda_abr": 245, "dem": 245, "giro": 245, "vendaMar": 90, "vendaAbr": 187, "vendaJun": 245, "fev26": 90, "mar26": 187, "cob": 126, "dias": 126, "risco": "ok", "lojas": 1027, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "KIT REPELENTE EXPOSIS EXTREME ICARIDINA 100ML+BEBE 117GR", "marca": "EXPOSIS", "estoque": 991, "venda": 129, "venda_abr": 129, "dem": 129, "giro": 129, "vendaMar": 8, "vendaAbr": 78, "vendaJun": 129, "fev26": 8, "mar26": 78, "cob": 230, "dias": 230, "risco": "ok", "lojas": 991, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS GEL 100ML (ESP)", "marca": "EXPOSIS", "estoque": 817, "venda": 121, "venda_abr": 121, "dem": 121, "giro": 121, "vendaMar": 68, "vendaAbr": 149, "vendaJun": 121, "fev26": 68, "mar26": 149, "cob": 203, "dias": 203, "risco": "ok", "lojas": 817, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS INFANTIL GEL SEM PERFUME 100ML", "marca": "EXPOSIS", "estoque": 651, "venda": 217, "venda_abr": 217, "dem": 217, "giro": 217, "vendaMar": 48, "vendaAbr": 212, "vendaJun": 217, "fev26": 48, "mar26": 212, "cob": 90, "dias": 90, "risco": "ok", "lojas": 651, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS SPRAY EXTREME 100ML", "marca": "EXPOSIS", "estoque": 618, "venda": 387, "venda_abr": 387, "dem": 387, "giro": 387, "vendaMar": 126, "vendaAbr": 228, "vendaJun": 387, "fev26": 126, "mar26": 228, "cob": 48, "dias": 48, "risco": "ok", "lojas": 618, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "KIT REPELENTE EXPOSIS GLICERINA ICARIDINA 100ML+INFANT 52ML", "marca": "EXPOSIS", "estoque": 475, "venda": 168, "venda_abr": 168, "dem": 168, "giro": 168, "vendaMar": 33, "vendaAbr": 192, "vendaJun": 168, "fev26": 33, "mar26": 192, "cob": 85, "dias": 85, "risco": "ok", "lojas": 475, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS ICARIDINA SPRAY 150ML", "marca": "EXPOSIS", "estoque": 427, "venda": 119, "venda_abr": 119, "dem": 119, "giro": 119, "vendaMar": 24, "vendaAbr": 77, "vendaJun": 119, "fev26": 24, "mar26": 77, "cob": 108, "dias": 108, "risco": "ok", "lojas": 427, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF GEL HIDRAT TOQUE LEVE 100G", "marca": "OFF!", "estoque": 364, "venda": 529, "venda_abr": 529, "dem": 529, "giro": 529, "vendaMar": 121, "vendaAbr": 564, "vendaJun": 529, "fev26": 121, "mar26": 564, "cob": 21, "dias": 21, "risco": "atencao", "lojas": 364, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "KIT REPELENTE EXPOSIS EXTREME 100ML+INFANT 52ML", "marca": "EXPOSIS", "estoque": 287, "venda": 233, "venda_abr": 233, "dem": 233, "giro": 233, "vendaMar": 39, "vendaAbr": 285, "vendaJun": 233, "fev26": 39, "mar26": 285, "cob": 37, "dias": 37, "risco": "ok", "lojas": 287, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS BEBE GEL SEM PERFUME 117GR", "marca": "EXPOSIS", "estoque": 164, "venda": 139, "venda_abr": 139, "dem": 139, "giro": 139, "vendaMar": 20, "vendaAbr": 160, "vendaJun": 139, "fev26": 20, "mar26": 160, "cob": 35, "dias": 35, "risco": "ok", "lojas": 164, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE EXPOSIS ULTRASSUAVE 100ML", "marca": "EXPOSIS", "estoque": 126, "venda": 72, "venda_abr": 72, "dem": 72, "giro": 72, "vendaMar": 8, "vendaAbr": 22, "vendaJun": 72, "fev26": 8, "mar26": 22, "cob": 52, "dias": 52, "risco": "ok", "lojas": 126, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE OFF LOCAO LONGA DURACAO 100ML", "marca": "OFF!", "estoque": 117, "venda": 163, "venda_abr": 163, "dem": 163, "giro": 163, "vendaMar": 185, "vendaAbr": 262, "vendaJun": 163, "fev26": 185, "mar26": 262, "cob": 22, "dias": 22, "risco": "atencao", "lojas": 117, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE GLICERINA ICARIDINA AGUA PURIFICADA 100ML", "marca": "OFF!", "estoque": 114, "venda": 74, "venda_abr": 74, "dem": 74, "giro": 74, "vendaMar": 26, "vendaAbr": 62, "vendaJun": 74, "fev26": 26, "mar26": 62, "cob": 46, "dias": 46, "risco": "ok", "lojas": 114, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF AERO 165ML", "marca": "OFF!", "estoque": 6968, "venda": 383, "venda_abr": 383, "dem": 383, "giro": 383, "vendaMar": 343, "vendaAbr": 762, "vendaJun": 383, "fev26": 343, "mar26": 762, "cob": 546, "dias": 546, "risco": "ok", "lojas": 6968, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF LOCAO FAMILY 200ML", "marca": "OFF!", "estoque": 6705, "venda": 319, "venda_abr": 319, "dem": 319, "giro": 319, "vendaMar": 52, "vendaAbr": 251, "vendaJun": 319, "fev26": 52, "mar26": 251, "cob": 631, "dias": 631, "risco": "ok", "lojas": 6705, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF KIDS LV200ML PG117ML", "marca": "OFF!", "estoque": 6025, "venda": 350, "venda_abr": 350, "dem": 350, "giro": 350, "vendaMar": 122, "vendaAbr": 420, "vendaJun": 350, "fev26": 122, "mar26": 420, "cob": 516, "dias": 516, "risco": "ok", "lojas": 6025, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF GEL BABY 117G", "marca": "OFF!", "estoque": 4042, "venda": 298, "venda_abr": 298, "dem": 298, "giro": 298, "vendaMar": 174, "vendaAbr": 373, "vendaJun": 298, "fev26": 174, "mar26": 373, "cob": 407, "dias": 407, "risco": "ok", "lojas": 4042, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS AERO EXTREME 100ML", "marca": "EXPOSIS", "estoque": 1009, "venda": 245, "venda_abr": 245, "dem": 245, "giro": 245, "vendaMar": 90, "vendaAbr": 187, "vendaJun": 245, "fev26": 90, "mar26": 187, "cob": 124, "dias": 124, "risco": "ok", "lojas": 1009, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "KIT REPELENTE EXPOSIS EXTREME ICARIDINA 100ML+BEBE 117GR", "marca": "EXPOSIS", "estoque": 981, "venda": 129, "venda_abr": 129, "dem": 129, "giro": 129, "vendaMar": 8, "vendaAbr": 78, "vendaJun": 129, "fev26": 8, "mar26": 78, "cob": 228, "dias": 228, "risco": "ok", "lojas": 981, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS GEL 100ML (ESP)", "marca": "EXPOSIS", "estoque": 808, "venda": 121, "venda_abr": 121, "dem": 121, "giro": 121, "vendaMar": 68, "vendaAbr": 149, "vendaJun": 121, "fev26": 68, "mar26": 149, "cob": 200, "dias": 200, "risco": "ok", "lojas": 808, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS INFANTIL GEL SEM PERFUME 100ML", "marca": "EXPOSIS", "estoque": 645, "venda": 217, "venda_abr": 217, "dem": 217, "giro": 217, "vendaMar": 48, "vendaAbr": 212, "vendaJun": 217, "fev26": 48, "mar26": 212, "cob": 89, "dias": 89, "risco": "ok", "lojas": 645, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS SPRAY EXTREME 100ML", "marca": "EXPOSIS", "estoque": 598, "venda": 387, "venda_abr": 387, "dem": 387, "giro": 387, "vendaMar": 126, "vendaAbr": 228, "vendaJun": 387, "fev26": 126, "mar26": 228, "cob": 46, "dias": 46, "risco": "ok", "lojas": 598, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "KIT REPELENTE EXPOSIS GLICERINA ICARIDINA 100ML+INFANT 52ML", "marca": "EXPOSIS", "estoque": 466, "venda": 168, "venda_abr": 168, "dem": 168, "giro": 168, "vendaMar": 33, "vendaAbr": 192, "vendaJun": 168, "fev26": 33, "mar26": 192, "cob": 83, "dias": 83, "risco": "ok", "lojas": 466, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS ICARIDINA SPRAY 150ML", "marca": "EXPOSIS", "estoque": 419, "venda": 119, "venda_abr": 119, "dem": 119, "giro": 119, "vendaMar": 24, "vendaAbr": 77, "vendaJun": 119, "fev26": 24, "mar26": 77, "cob": 106, "dias": 106, "risco": "ok", "lojas": 419, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF GEL HIDRAT TOQUE LEVE 100G", "marca": "OFF!", "estoque": 356, "venda": 529, "venda_abr": 529, "dem": 529, "giro": 529, "vendaMar": 121, "vendaAbr": 564, "vendaJun": 529, "fev26": 121, "mar26": 564, "cob": 20, "dias": 20, "risco": "atencao", "lojas": 356, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "KIT REPELENTE EXPOSIS EXTREME 100ML+INFANT 52ML", "marca": "EXPOSIS", "estoque": 283, "venda": 233, "venda_abr": 233, "dem": 233, "giro": 233, "vendaMar": 39, "vendaAbr": 285, "vendaJun": 233, "fev26": 39, "mar26": 285, "cob": 36, "dias": 36, "risco": "ok", "lojas": 283, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS BEBE GEL SEM PERFUME 117GR", "marca": "EXPOSIS", "estoque": 162, "venda": 139, "venda_abr": 139, "dem": 139, "giro": 139, "vendaMar": 20, "vendaAbr": 160, "vendaJun": 139, "fev26": 20, "mar26": 160, "cob": 35, "dias": 35, "risco": "ok", "lojas": 162, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE EXPOSIS ULTRASSUAVE 100ML", "marca": "EXPOSIS", "estoque": 125, "venda": 72, "venda_abr": 72, "dem": 72, "giro": 72, "vendaMar": 8, "vendaAbr": 22, "vendaJun": 72, "fev26": 8, "mar26": 22, "cob": 52, "dias": 52, "risco": "ok", "lojas": 125, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE OFF LOCAO LONGA DURACAO 100ML", "marca": "OFF!", "estoque": 116, "venda": 163, "venda_abr": 163, "dem": 163, "giro": 163, "vendaMar": 185, "vendaAbr": 262, "vendaJun": 163, "fev26": 185, "mar26": 262, "cob": 21, "dias": 21, "risco": "atencao", "lojas": 116, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE GLICERINA ICARIDINA AGUA PURIFICADA 100ML", "marca": "OFF!", "estoque": 113, "venda": 74, "venda_abr": 74, "dem": 74, "giro": 74, "vendaMar": 26, "vendaAbr": 62, "vendaJun": 74, "fev26": 26, "mar26": 62, "cob": 46, "dias": 46, "risco": "ok", "lojas": 113, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
   {"sku": "REPELENTE EXPOSIS ICARIDINA SPRAY INFANTIL 100ML", "marca": "EXPOSIS", "estoque": 54, "venda": 29, "venda_abr": 29, "dem": 29, "giro": 29, "vendaMar": 6, "vendaAbr": 47, "vendaJun": 29, "fev26": 6, "mar26": 47, "cob": 56, "dias": 56, "risco": "ok", "lojas": 54, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
 ];
 const NS_ESTOQUE_ED = [
-  {"sku": "INSETICIDA RAID MULTI INSETOS OLEO CITRONELA 420ML", "marca": "RAID", "estoque": 437, "venda": 235, "venda_abr": 235, "dem": 235, "giro": 235, "vendaMar": 180, "vendaAbr": 235, "vendaJun": 235, "fev26": 180, "mar26": 235, "cob": 56, "dias": 56, "risco": "ok", "lojas": 437, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "INSETICIDA RAID MULTI BASE DAGUA LV420ML PG300ML", "marca": "RAID", "estoque": 421, "venda": 558, "venda_abr": 558, "dem": 558, "giro": 558, "vendaMar": 60, "vendaAbr": 548, "vendaJun": 558, "fev26": 60, "mar26": 548, "cob": 23, "dias": 23, "risco": "atencao", "lojas": 421, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE RAID ELETRICO 45 NOITES 2UN 32,9ML CADA", "marca": "RAID", "estoque": 273, "venda": 151, "venda_abr": 151, "dem": 151, "giro": 151, "vendaMar": 51, "vendaAbr": 194, "vendaJun": 151, "fev26": 51, "mar26": 194, "cob": 54, "dias": 54, "risco": "ok", "lojas": 273, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "INSETICIDA  MULTI INSETOS RAID 420ML", "marca": "RAID", "estoque": 196, "venda": 83, "venda_abr": 83, "dem": 83, "giro": 83, "vendaMar": 54, "vendaAbr": 165, "vendaJun": 83, "fev26": 54, "mar26": 165, "cob": 71, "dias": 71, "risco": "ok", "lojas": 196, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE RAID ELETRICO FAMILY 45 NOITES 2UN 32,9ML CADA", "marca": "RAID", "estoque": 190, "venda": 42, "venda_abr": 42, "dem": 42, "giro": 42, "vendaMar": 26, "vendaAbr": 83, "vendaJun": 42, "fev26": 26, "mar26": 83, "cob": 136, "dias": 136, "risco": "ok", "lojas": 190, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "DESINFETANTE AERO LYSOFORM ORIGINAL 55ML", "marca": "LYSOFORM", "estoque": 116, "venda": 71, "venda_abr": 71, "dem": 71, "giro": 71, "vendaMar": 79, "vendaAbr": 76, "vendaJun": 71, "fev26": 79, "mar26": 76, "cob": 49, "dias": 49, "risco": "ok", "lojas": 116, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
-  {"sku": "REPELENTE RAID LIQ ELET REFIL 45 NOITES 32,9ML", "marca": "RAID", "estoque": 98, "venda": 49, "venda_abr": 49, "dem": 49, "giro": 49, "vendaMar": 5, "vendaAbr": 58, "vendaJun": 49, "fev26": 5, "mar26": 58, "cob": 60, "dias": 60, "risco": "ok", "lojas": 98, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
+  {"sku": "INSETICIDA RAID MULTI INSETOS OLEO CITRONELA 420ML", "marca": "RAID", "estoque": 429, "venda": 235, "venda_abr": 235, "dem": 235, "giro": 235, "vendaMar": 180, "vendaAbr": 235, "vendaJun": 235, "fev26": 180, "mar26": 235, "cob": 55, "dias": 55, "risco": "ok", "lojas": 429, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "INSETICIDA RAID MULTI BASE DAGUA LV420ML PG300ML", "marca": "RAID", "estoque": 397, "venda": 558, "venda_abr": 558, "dem": 558, "giro": 558, "vendaMar": 60, "vendaAbr": 548, "vendaJun": 558, "fev26": 60, "mar26": 548, "cob": 21, "dias": 21, "risco": "atencao", "lojas": 397, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE RAID ELETRICO 45 NOITES 2UN 32,9ML CADA", "marca": "RAID", "estoque": 261, "venda": 151, "venda_abr": 151, "dem": 151, "giro": 151, "vendaMar": 51, "vendaAbr": 194, "vendaJun": 151, "fev26": 51, "mar26": 194, "cob": 52, "dias": 52, "risco": "ok", "lojas": 261, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "INSETICIDA  MULTI INSETOS RAID 420ML", "marca": "RAID", "estoque": 192, "venda": 83, "venda_abr": 83, "dem": 83, "giro": 83, "vendaMar": 54, "vendaAbr": 165, "vendaJun": 83, "fev26": 54, "mar26": 165, "cob": 69, "dias": 69, "risco": "ok", "lojas": 192, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE RAID ELETRICO FAMILY 45 NOITES 2UN 32,9ML CADA", "marca": "RAID", "estoque": 185, "venda": 42, "venda_abr": 42, "dem": 42, "giro": 42, "vendaMar": 26, "vendaAbr": 83, "vendaJun": 42, "fev26": 26, "mar26": 83, "cob": 132, "dias": 132, "risco": "ok", "lojas": 185, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "DESINFETANTE AERO LYSOFORM ORIGINAL 55ML", "marca": "LYSOFORM", "estoque": 115, "venda": 71, "venda_abr": 71, "dem": 71, "giro": 71, "vendaMar": 79, "vendaAbr": 76, "vendaJun": 71, "fev26": 79, "mar26": 76, "cob": 49, "dias": 49, "risco": "ok", "lojas": 115, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0},
+  {"sku": "REPELENTE RAID LIQ ELET REFIL 45 NOITES 32,9ML", "marca": "RAID", "estoque": 96, "venda": 49, "venda_abr": 49, "dem": 49, "giro": 49, "vendaMar": 5, "vendaAbr": 58, "vendaJun": 49, "fev26": 5, "mar26": 58, "cob": 59, "dias": 59, "risco": "ok", "lojas": 96, "cdRS": 0, "cdPR": 0, "pend": 0, "lojasCount": 0, "totalLojas": 0}
 ];
 /* ── Dados de Cobertura por SKU — NISSEI (HB + ED combinados) ── */
 const NS_COBERTURA = [
