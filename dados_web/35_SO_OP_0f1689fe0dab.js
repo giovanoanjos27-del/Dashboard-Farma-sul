@@ -173,22 +173,22 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 var OP_MES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 function opKpiSrc(){
   var g=function(n){ try{ return eval(n); }catch(e){ return undefined; } };
-  var yd=function(a,b,c){ return (a&&b&&c)?{'2024':a,'2025':b,'2026':c}:null; };
+  var yd=function(a,b,c,d){ return (a&&b&&c)?{'2024':a,'2025':b,'2026':c,'2027':d||null}:null; };
   var NSx=g('NS');
   return {
     'sj-kpis':{vol:g('SJ_UNID'),rec:g('SJ_REC')},
-    'sj-caroline-kpis':{vol:yd(g('SJC_VOL_24'),g('SJC_VOL'),g('SJC_VOL_26')),rec:yd(g('SJC_REC_24'),g('SJC_REC'),g('SJC_REC_26'))},
+    'sj-caroline-kpis':{vol:yd(g('SJC_VOL_24'),g('SJC_VOL'),g('SJC_VOL_26'),g('SJC_VOL_27')),rec:yd(g('SJC_REC_24'),g('SJC_REC'),g('SJC_REC_26'),g('SJC_REC_27'))},
     'ns-kpis':{vol:NSx&&NSx.total?NSx.total.vol:null,rec:NSx&&NSx.total?NSx.total.rec:null},
-    'cl-kpis':{vol:yd(g('CL_VOL_2024'),g('CL_VOL_2025'),g('CL_VOL_2026')),rec:yd(g('CL_REC_2024'),g('CL_REC_2025'),g('CL_REC_2026'))},
+    'cl-kpis':{vol:yd(g('CL_VOL_2024'),g('CL_VOL_2025'),g('CL_VOL_2026'),g('CL_VOL_2027')),rec:yd(g('CL_REC_2024'),g('CL_REC_2025'),g('CL_REC_2026'),g('CL_REC_2027'))},
     'pv-kpis':{vol:g('PV_VOL'),rec:g('PV_REC')},
     'gam-kpis':{vol:g('GAM_VOL'),rec:g('GAM_REC')},
     'gch-kpis':{vol:g('GAUCHA_VOL'),rec:g('GAUCHA_REC')},
-    'rio-kpis':{vol:yd(g('RIOMED_VOL_2024'),g('RIOMED_VOL_2025'),g('RIOMED_VOL_2026')),rec:yd(g('RIOMED_REC_2024'),g('RIOMED_REC_2025'),g('RIOMED_REC_2026'))},
-    'ara-kpis':{vol:yd(araSerie('vol','2024'),araSerie('vol','2025'),araSerie('vol','2026')),rec:yd(araSerie('rec','2024'),araSerie('rec','2025'),araSerie('rec','2026')),
+    'rio-kpis':{vol:yd(g('RIOMED_VOL_2024'),g('RIOMED_VOL_2025'),g('RIOMED_VOL_2026'),g('RIOMED_VOL_2027')),rec:yd(g('RIOMED_REC_2024'),g('RIOMED_REC_2025'),g('RIOMED_REC_2026'),g('RIOMED_REC_2027'))},
+    'ara-kpis':{vol:yd(araSerie('vol','2024'),araSerie('vol','2025'),araSerie('vol','2026'),araSerie('vol','2027')),rec:yd(araSerie('rec','2024'),araSerie('rec','2025'),araSerie('rec','2026'),araSerie('rec','2027')),
       base25:{vol:araSerie('vol','2023'),rec:araSerie('rec','2023'),ano:'2023'}, nota24:'pico dengue Fev–Mai/24'},
-    'ind-kpis':{vol:yd(g('INDIANA_VOL_2024'),g('INDIANA_VOL_2025'),g('INDIANA_VOL_2026')),rec:yd(g('INDIANA_REC_2024'),g('INDIANA_REC_2025'),g('INDIANA_REC_2026'))},
-    'gma-kpis':{vol:yd(g('GAMA_VOL_2024'),g('GAMA_VOL_2025'),g('GAMA_VOL_2026')),rec:yd(g('GAMA_REC_2024'),g('GAMA_REC_2025'),g('GAMA_REC_2026'))},
-    'dtm-kpis':{vol:yd(g('DISTRIMED_VOL_2024'),g('DISTRIMED_VOL_2025'),g('DISTRIMED_VOL_2026')),rec:yd(g('DISTRIMED_REC_2024'),g('DISTRIMED_REC_2025'),g('DISTRIMED_REC_2026'))}
+    'ind-kpis':{vol:yd(g('INDIANA_VOL_2024'),g('INDIANA_VOL_2025'),g('INDIANA_VOL_2026'),g('INDIANA_VOL_2027')),rec:yd(g('INDIANA_REC_2024'),g('INDIANA_REC_2025'),g('INDIANA_REC_2026'),g('INDIANA_REC_2027'))},
+    'gma-kpis':{vol:yd(g('GAMA_VOL_2024'),g('GAMA_VOL_2025'),g('GAMA_VOL_2026'),g('GAMA_VOL_2027')),rec:yd(g('GAMA_REC_2024'),g('GAMA_REC_2025'),g('GAMA_REC_2026'),g('GAMA_REC_2027'))},
+    'dtm-kpis':{vol:yd(g('DISTRIMED_VOL_2024'),g('DISTRIMED_VOL_2025'),g('DISTRIMED_VOL_2026'),g('DISTRIMED_VOL_2027')),rec:yd(g('DISTRIMED_REC_2024'),g('DISTRIMED_REC_2025'),g('DISTRIMED_REC_2026'),g('DISTRIMED_REC_2027'))}
   };
 }
 function opPer(arr){ var m=[]; (arr||[]).forEach(function(v,i){ if(v!=null&&v!==0) m.push(i); }); if(!m.length) return {n:0,lbl:'sem dados',f:-1,l:-1}; var f=m[0], l=m[m.length-1]; return {n:l-f+1,f:f,l:l,lbl:(f===0&&l===11)?'Total anual':(OP_MES[f]+'–'+OP_MES[l]+(f>0?' (parcial)':' parcial'))}; }
@@ -204,15 +204,16 @@ function opKpis(only){
     var items=[];
     [['vol','Volume'],['rec','Receita']].forEach(function(kd){
       var D=s[kd[0]], isR=kd[0]==='rec', col=['#3b82f6','#2dd4bf','#34d399'];
-      var p26=opPer(D['2026']), last=p26.l;
-      ['2024','2025','2026'].forEach(function(y,yi){
+      var t27=SO_TEM27(D['2027']), Y=t27?['2025','2026','2027']:['2024','2025','2026'], U=Y[2], A1=Y[1], A0=Y[0];   /* janela de 3 anos */
+      var p26=opPer(D[U]), last=p26.l;
+      Y.forEach(function(y,yi){
         var a=D[y]||[], per=opPer(a), tot=opSum(a);
         var it={label:kd[1]+' '+y, val:isR?opMoney(tot):Math.round(tot).toLocaleString('pt-BR'), sub:per.lbl, color:col[yi], spark:a};
-        if(y==='2025'){ var _b=s.base25; if(_b && _b[kd[0]]) Object.assign(it, opDelta(tot, opSum(_b[kd[0]]), 'vs '+_b.ano)); else Object.assign(it, opDelta(tot, opSum(D['2024']), 'vs 2024')); }
+        if(y===A1){ var _b=t27?null:s.base25; if(_b && _b[kd[0]]) Object.assign(it, opDelta(tot, opSum(_b[kd[0]]), 'vs '+_b.ano)); else Object.assign(it, opDelta(tot, opSum(D[A0]), 'vs '+A0)); }
         if(y==='2024' && s.nota24) it.sub = per.lbl+' · '+s.nota24;
-        var _pc = y==='2026' ? soParcialDe(D['2026']) : null, _rf = _pc ? _pc.i-1 : last;
-        if(y==='2026' && _pc){ it.sub = OP_MES[p26.f]+'–'+OP_MES[_pc.i-1]+' + '+OP_MES[_pc.i]+' parcial até '+SO_PARCIAL.ate; }
-        if(y==='2026' && _rf>=0) Object.assign(it, opDelta(_pc ? opSum(a,_rf) : tot, opSum(D['2025'],_rf), (_pc?OP_MES[p26.f]+'–'+OP_MES[_rf]+' ':'')+'vs '+OP_MES[p26.f]+'–'+OP_MES[_rf]+'/25'));
+        var _pc = y===U ? (t27?soParcial27(D[U]):soParcialDe(D[U])) : null, _rf = _pc ? _pc.i-1 : last;
+        if(y===U && _pc){ it.sub = (_pc.i>p26.f ? OP_MES[p26.f]+'–'+OP_MES[_pc.i-1]+' + ' : '')+OP_MES[_pc.i]+' parcial até '+SO_PARCIAL.ate; }
+        if(y===U && _rf>=0) Object.assign(it, opDelta(_pc ? opSum(a,_rf) : tot, opSum(D[A1],_rf), (_pc?OP_MES[p26.f]+'–'+OP_MES[_rf]+' ':'')+'vs '+OP_MES[p26.f]+'–'+OP_MES[_rf]+'/'+A1.slice(2)));
         items.push(it);
       });
     });

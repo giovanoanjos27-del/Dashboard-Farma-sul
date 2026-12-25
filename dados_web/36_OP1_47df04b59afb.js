@@ -455,8 +455,14 @@ var SO_PARCIAL_CLI = {'ddriomed': '22/12', 'clamed': '16/12', 'ddgaucha': '19/12
 (function(){ if(typeof SO_PARCIAL==='undefined'||!SO_PARCIAL) return; var g=SO_PARCIAL.ate; /* SO_PARCIAL.ate = data do cliente selecionado; ateG = data geral */
   Object.defineProperty(SO_PARCIAL,'ateG',{value:g}); Object.defineProperty(SO_PARCIAL,'ate',{get:function(){ var s=document.getElementById('sellout-client-selector'), v=s&&s.value; return (v&&SO_PARCIAL_CLI[v])||g; }}); })();
 (function(){ if(typeof SO_PARCIAL==='undefined'||!SO_PARCIAL) return; var m0=SO_PARCIAL.mes; Object.defineProperty(SO_PARCIAL,'mesG',{value:m0});
-  Object.defineProperty(SO_PARCIAL,'mes',{get:function(){ var p=String(SO_PARCIAL.ate||'').split('/'), d=+p[0], mm=(+p[1]||(m0+1))-1, an=SO_PARCIAL.ano||2026;
-    return (mm>m0 || (mm===m0 && d>=new Date(an,m0+1,0).getDate())) ? -1 : m0; }}); })();
+  /* ano: SO_PARCIAL.ano (sem ele = 2026). Cliente que ainda está em Out–Dez quando o geral já virou o ano pertence ao ano anterior. */
+  function corte(){ var A=SO_PARCIAL.ano||2026, p=String(SO_PARCIAL.ate||'').split('/'), d=+p[0], mm=(+p[1]||(m0+1))-1; return {d:d, mm:mm, an:(mm-m0>6)?A-1:A, A:A}; }
+  function doAno(y){ var c=corte(), alvo=(c.an===c.A)?m0:c.mm; if(c.an!==y) return -1;
+    return (c.mm>alvo || (c.mm===alvo && c.d>=new Date(c.an,alvo+1,0).getDate())) ? -1 : alvo; }
+  Object.defineProperty(SO_PARCIAL,'mes',{get:function(){ return doAno(2026); }});     /* mês em andamento nas séries de 2026 (−1 = todos fechados) */
+  Object.defineProperty(SO_PARCIAL,'mes27',{get:function(){ return doAno(2027); }}); })();
+function SO_TEM27(a){ return (a||[]).some(function(v){ return v!=null && v!==0; }); }   /* só abre a janela 2025·2026·2027 quando existe venda de 2027 */
+function soParcial27(a){ var l=-1; (a||[]).forEach(function(v,i){ if(v!=null && v!==0) l=i; }); return (typeof SO_PARCIAL!=='undefined' && SO_PARCIAL && l>=0 && l===SO_PARCIAL.mes27) ? {i:l, v:a[l]} : null; }
 function soParcialDe(a){ var l=-1; (a||[]).forEach(function(v,i){ if(v!=null && v!==0) l=i; }); return (typeof SO_PARCIAL!=='undefined' && SO_PARCIAL && l===SO_PARCIAL.mes) ? {i:l, v:a[l]} : null; }
 function op1Render(){
   var host = document.getElementById('so-op1'); if(!host) return;

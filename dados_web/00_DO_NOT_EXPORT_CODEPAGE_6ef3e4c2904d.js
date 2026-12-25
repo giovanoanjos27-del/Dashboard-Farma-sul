@@ -47,12 +47,12 @@ var _cmpData = {
          rec: function(y){ return y==='2024'?RIOMED_REC_2024:(y==='2025'?RIOMED_REC_2025:RIOMED_REC_2026); } },
   ara: { vol: function(y){ return araSerie('vol',y); },
          rec: function(y){ return araSerie('rec',y); } },
-  ind: { vol: function(y){ return {'2024':INDIANA_VOL_2024,'2025':INDIANA_VOL_2025,'2026':INDIANA_VOL_2026}[y]; },
-         rec: function(y){ return {'2024':INDIANA_REC_2024,'2025':INDIANA_REC_2025,'2026':INDIANA_REC_2026}[y]; } },
-  gma: { vol: function(y){ return {'2024':GAMA_VOL_2024,'2025':GAMA_VOL_2025,'2026':GAMA_VOL_2026}[y]; },
-         rec: function(y){ return {'2024':GAMA_REC_2024,'2025':GAMA_REC_2025,'2026':GAMA_REC_2026}[y]; } },
-  dtm: { vol: function(y){ return {'2024':DISTRIMED_VOL_2024,'2025':DISTRIMED_VOL_2025,'2026':DISTRIMED_VOL_2026}[y]; },
-         rec: function(y){ return {'2024':DISTRIMED_REC_2024,'2025':DISTRIMED_REC_2025,'2026':DISTRIMED_REC_2026}[y]; } },
+  ind: { vol: function(y){ return {'2024':INDIANA_VOL_2024,'2025':INDIANA_VOL_2025,'2026':INDIANA_VOL_2026,'2027':INDIANA_VOL_2027}[y]; },
+         rec: function(y){ return {'2024':INDIANA_REC_2024,'2025':INDIANA_REC_2025,'2026':INDIANA_REC_2026,'2027':INDIANA_REC_2027}[y]; } },
+  gma: { vol: function(y){ return {'2024':GAMA_VOL_2024,'2025':GAMA_VOL_2025,'2026':GAMA_VOL_2026,'2027':GAMA_VOL_2027}[y]; },
+         rec: function(y){ return {'2024':GAMA_REC_2024,'2025':GAMA_REC_2025,'2026':GAMA_REC_2026,'2027':GAMA_REC_2027}[y]; } },
+  dtm: { vol: function(y){ return {'2024':DISTRIMED_VOL_2024,'2025':DISTRIMED_VOL_2025,'2026':DISTRIMED_VOL_2026,'2027':DISTRIMED_VOL_2027}[y]; },
+         rec: function(y){ return {'2024':DISTRIMED_REC_2024,'2025':DISTRIMED_REC_2025,'2026':DISTRIMED_REC_2026,'2027':DISTRIMED_REC_2027}[y]; } },
 };
 
 function _cmpRender(pfx) {
@@ -61,6 +61,7 @@ function _cmpRender(pfx) {
   var yrs = ['2024', '2025', '2026'];
   var volDs = yrs.map(function(y){ return { label: y, data: d.vol(y) }; });
   var recDs = yrs.map(function(y){ return { label: y, data: d.rec(y) }; });
+  Object.keys(CLIENTES_SO).forEach(function(k){ var c=CLIENTES_SO[k]; if(c.pre!==pfx) return; var v=c.vol('2027'), r=c.rec('2027'); if(SO_TEM27(v)) volDs.push({label:'2027',data:v}); if(SO_TEM27(r)) recDs.push({label:'2027',data:r}); });
   renderLineChart(pfx + '-cmp-vol', volDs, pfx + '-cmp-vol-legend', true);
   renderLineChart(pfx + '-cmp-rec', recDs, pfx + '-cmp-rec-legend', false);
 }
