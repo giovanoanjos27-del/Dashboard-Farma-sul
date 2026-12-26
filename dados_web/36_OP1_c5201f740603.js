@@ -106,7 +106,7 @@ var ARAUJO_SETOR = {"perfumaria":{"rec":{"2024":[1683777.08,6350458.22,3505112.1
 var SJ_JBP = {"isadora":[1362335.0,1058443.0,797093.0,453553.0,225382.0,34052.0,36329.0,63094.0,185618.0,395049.0,1149191.0,1600169.0],"caroline":[226485.76,198859.5,217032.36,190344.63,205334.94,173159.42,159866.8,136138.37,105253.47,153064.64,193873.73,167088.4],"total":[1588820.76,1257302.5,1014125.36,643897.63,430716.94,207211.42,196195.8,199232.37,290871.47,548113.64,1343064.73,1767257.4]};
 var SJ_JBP_FONTE = {isadora:'target 2026 (+10% vs 2025) da revisão de negócios Isadora 05/11/26', caroline:'meta JBP 2026 R$ 2.126.502 da revisão Caroline, distribuída pelo perfil de 2025', total:'Isadora (target +10%) + Caroline (JBP R$ 2,13MM)'};
 /* metas dos clientes MG novos (27/11/26) */
-var MG_JBP = {"indiana":[796739.28,553738.01,462060.06,466510.72,383456.88,305273.03,277363.9,248035.26,327318.88,339352.16,470749.51,738476.51],"gama":[386000.0,310000.0,303500.0,247700.0,241800.0,185000.0,213000.0,239800.0,452000.0,413500.0,301000.0,0]};
+var MG_JBP = {"indiana":[796739.28,553738.01,462060.06,466510.72,383456.88,305273.03,277363.9,248035.26,327318.88,339352.16,470749.51,738476.51],"gama":[386000.0,310000.0,303500.0,247700.0,241800.0,185000.0,213000.0,239800.0,452000.0,413500.0,301000.0,405600.0]};
 var MG_JBP_FONTE = {indiana:'JBP 2026 da Indiana (base one page Indiana, aba Resultados JBP INDIANA GERAL)', gama:'Meta 2026 da Gama (Ellevti · Metas)'};
 var ARAUJO_JBP = {"perfumaria":[1160680.9,902066.0,642638.52,456011.2,271854.1,136801.04,150109.99,177441.93,325980.7,459474.68,566070.83,1037674.62],"conveniencia":[432990.52,297682.16,279642.41,256775.04,258137.26,149847.59,147532.56,174802.5,288571.1,418180.0,391109.54,532081.42],"fonte":{"perfumaria":"JBP oficial – planilha Template One Page JBP Perfumaria (aba Resultados JBP)","conveniencia":"JBP oficial – planilha Template One Page JBP Conveniência (aba Resultados JBP)"}};
 /* Araujo › Conveniência por loja (base de lojas 25-26, lojas físicas): Top 20, diagnóstico RAID e Pato Block */
@@ -450,8 +450,8 @@ function op1CobCharts(S){
 /* ═══ fim OP1 cobertura por loja ═══ */
 /* mês parcial do Sell Out: fica fora das comparações e aparece à parte. Fecha sozinho: quando a data do parcial do cliente
    (ate / SO_PARCIAL_CLI) chega ao último dia do mês, SO_PARCIAL.mes = -1 e o mês entra como fechado. Mês novo: trocar mes e ate. */
-var SO_PARCIAL = {mes:11, ate:'24/12'};
-var SO_PARCIAL_CLI = {'ddriomed': '22/12', 'clamed': '16/12', 'ddgaucha': '19/12'}; /* data do parcial por cliente (valor do seletor do Sell Out) quando difere da geral */
+var SO_PARCIAL = {mes:11, ate:'25/12'};
+var SO_PARCIAL_CLI = {'ddriomed': '22/12', 'clamed': '16/12', 'ddgaucha': '19/12', 'ddgam': '24/12'}; /* data do parcial por cliente (valor do seletor do Sell Out) quando difere da geral */
 (function(){ if(typeof SO_PARCIAL==='undefined'||!SO_PARCIAL) return; var g=SO_PARCIAL.ate; /* SO_PARCIAL.ate = data do cliente selecionado; ateG = data geral */
   Object.defineProperty(SO_PARCIAL,'ateG',{value:g}); Object.defineProperty(SO_PARCIAL,'ate',{get:function(){ var s=document.getElementById('sellout-client-selector'), v=s&&s.value; return (v&&SO_PARCIAL_CLI[v])||g; }}); })();
 (function(){ if(typeof SO_PARCIAL==='undefined'||!SO_PARCIAL) return; var m0=SO_PARCIAL.mes; Object.defineProperty(SO_PARCIAL,'mesG',{value:m0});
