@@ -6444,7 +6444,6 @@ window.NF.axisVol  = function(v){ return v>=1000?(v/1000).toFixed(0)+'M':v+'K'; 
 #cpfr .cf-tabs .gt{align-self:center;width:96px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8FD0E0!important}
 #cpfr .cf-tabs button.gt{padding:9px 0;text-align:left;font-family:inherit}
 #cpfr .cf-kpis .kpi .s .g{color:#15803D;font-weight:700} #cpfr .cf-kpis .kpi .s .r{color:#C2261C;font-weight:700} #cpfr .cf-kpis .kpi .s .d{font-weight:700;color:#475569}
-#cpfr .cf-tabs .br{flex-basis:100%;height:0;border-top:1px solid rgba(255,255,255,.16)}
 #cpfr .m-pg{background:#EEF1F4;border-radius:14px;padding:12px;margin-bottom:14px}
 #cpfr .m-tt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;background:#0B6578;color:#fff;border-radius:10px;padding:11px 16px;margin-bottom:12px}
 #cpfr .m-tt b{font-size:17px;font-weight:800;color:#fff} #cpfr .m-tt span{font-size:11.5px;color:#D5EBF0}
@@ -6456,6 +6455,11 @@ window.NF.axisVol  = function(v){ return v>=1000?(v/1000).toFixed(0)+'M':v+'K'; 
 #cpfr .m-k .s{font-size:11px;color:#64748B;margin-top:4px;line-height:1.35} #cpfr .m-k .g{color:#15803D} #cpfr .m-k .r{color:#C2261C}
 #cpfr .m-g{display:grid;gap:12px;margin-bottom:12px} #cpfr .m-g.c2{grid-template-columns:repeat(2,minmax(0,1fr))} #cpfr .m-g.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1100px){#cpfr .m-g.c2,#cpfr .m-g.c3{grid-template-columns:1fr}}
+#cpfr .dg{margin-bottom:12px} #cpfr .dg .dg-h{font-size:14px;line-height:1.5;color:#1F2937;margin:6px 0 12px;max-width:110ch}
+#cpfr .dg-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+#cpfr .dg-b{background:#F6F9FA;border-top:3px solid #0B6578;border-radius:8px;padding:11px 13px;min-width:0} #cpfr .dg-t{font-size:12px;font-weight:700;color:#475569} #cpfr .dg-n{font-size:19px;font-weight:800;color:#111827;margin:2px 0 4px}
+#cpfr .dg-b p{font-size:12px;line-height:1.45;color:#334155;margin:0 0 6px} #cpfr .dg-b ul{list-style:none;margin:0 0 6px;padding:0} #cpfr .dg-b li{display:flex;gap:10px;justify-content:space-between;font-size:12px;color:#1F2937;padding:4px 0;border-top:1px solid #DDE6E9}
+#cpfr .dg-b li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #cpfr .dg-b li b{white-space:nowrap;color:#111827} #cpfr .dg-b p.dg-o{color:#64748B;margin:0} #cpfr .dg-f{font-size:11px;color:#64748B;margin-top:9px}
 #cpfr .m-b{background:#fff;border-radius:12px;padding:13px 14px;min-width:0;box-shadow:0 1px 3px rgba(15,23,42,.10)}
 #cpfr .m-b h4{margin:0;font-size:13.5px;font-weight:800;color:#1F2937} #cpfr .m-b .sub{font-size:11px;color:#64748B;margin:2px 0 9px;line-height:1.4}
 #cpfr .m-b .sc{max-height:262px;overflow:auto} #cpfr .m-b .rk .t{height:14px;border-radius:3px} #cpfr .m-b .rk .t i{border-radius:3px}
@@ -6466,6 +6470,10 @@ window.NF.axisVol  = function(v){ return v>=1000?(v/1000).toFixed(0)+'M':v+'K'; 
 #cpfr .m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center;font-size:11.5px;color:#475569}
 #cpfr .m-chips button{border:1px solid #B8CCD2!important;background:#fff!important;color:#0B6578!important;border-radius:999px;padding:4px 11px;font:700 11.5px inherit;cursor:pointer}
 #cpfr .m-chips button.on{background:#0B6578!important;color:#fff!important}
+/* loja escolhida e avisos ficam entre o título e as abas: mesma faixa azul do cabeçalho, sem quebra branca (28/12/2026) */
+:root:root:root:root body #cf-lqinfo:not(:empty),:root:root:root:root body #cf-aviso:not(:empty){background:linear-gradient(118deg,rgb(16,47,82) 0%,rgb(20,58,98) 60%,rgb(26,72,116) 100%) fixed!important;margin:0 -24px!important;padding:2px 24px 8px!important}
+:root:root:root:root body #cf-lqinfo .aviso,:root:root:root:root body #cf-aviso .aviso{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.22)!important;color:#E6EEF6!important;margin:0!important}
+:root:root:root:root body #cf-lqinfo .aviso *{color:inherit!important;border-color:rgba(255,255,255,.14)!important} :root:root:root:root body #cf-lqinfo .aviso>div:last-child{border-bottom:0!important} #cpfr #cf-lqinfo .cf-btn{background:rgba(255,255,255,.12)!important}
 </style>
 <div id="cpfr">
   <div class="cf-bar">
@@ -6483,13 +6491,13 @@ window.NF.axisVol  = function(v){ return v>=1000?(v/1000).toFixed(0)+'M':v+'K'; 
   </div>
   <div id="cf-lqinfo"></div>
   <div id="cf-aviso"></div>
-  <div class="cf-tabs" id="cf-tabs"><button type="button" class="gt" data-ir="m1" title="abrir a Visão geral">Painel SCJ</button><button data-t="m1" class="on">Visão geral</button><button data-t="m2">Ruptura</button><button data-t="m3">Giro</button><button data-t="m4">Sell out</button><button data-t="m5">DOH</button><button data-t="m6">Projeção</button><button data-t="m7">Pareto &amp; CD</button><span class="br"></span><button type="button" class="gt" data-ir="ov" title="abrir o Resumo">Detalhes</button><button data-t="ov">Resumo</button><button data-t="gr" title="Onde atacar primeiro: ruptura × meta, ruptura com estoque no CD, venda perdida e baixo giro (modelo dos dashboards gerenciais Assaí)">Gerencial</button><button data-t="rp">Análise de ruptura</button><button data-t="vb" title="Estoque da loja × VB (estoque mínimo do cadastro de mix) por cluster de loja">VB &amp; Cluster</button><button data-t="cb">Cobertura &amp; DOH</button><button data-t="vt">Estoque virtual</button><button data-t="tb">SKU × Loja</button></div>
+  <div class="cf-tabs" id="cf-tabs"><button type="button" class="gt" data-ir="m1" title="abrir a Visão geral">Painel SCJ</button><button data-t="m1" class="on">Visão geral</button><button data-t="m2">Ruptura</button><button data-t="m3">Giro</button><button data-t="m4">Sell out</button><button data-t="m5">DOH</button><button data-t="m6">Projeção</button><button data-t="m7">Pareto &amp; CD</button><button data-t="rp">Análise de ruptura</button><button data-t="vb" title="Estoque da loja × VB (estoque mínimo do cadastro de mix) por cluster de loja">VB &amp; Cluster</button><button data-t="cb">Cobertura &amp; DOH</button><button data-t="vt">Estoque virtual</button><button data-t="tb">SKU × Loja</button></div>
   <div id="cf-out"></div>
   <div class="nota" id="cf-fonte"></div>
 </div>
-<script src="dados_web/09_S_f1a81594d759.js" data-web-leve=""></script>
+<script src="dados_web/09_S_e5cf9ed9f9da.js" data-web-leve=""></script>
 
-<script src="dados_web/10_CPFR_DATA_73743abc914d.js" data-web-leve="%20id%3D%22cpfr-data%22"></script>
+<script src="dados_web/10_CPFR_DATA_cd1411f9875a.js" data-web-leve="%20id%3D%22cpfr-data%22"></script>
 <!--CPFR_FIM-->
   </div>
 </div>
@@ -9858,7 +9866,7 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 
 <script src="dados_web/19_nsMetaMetric_42eb96ddc802.js" data-web-leve=""></script>
-<script src="dados_web/20_sellinUnlocked_3d87181319a5.js" data-web-leve=""></script>
+<script src="dados_web/20_sellinUnlocked_f53baaf5fe1b.js" data-web-leve=""></script>
 
 <!-- ═══ SELL IN PASSWORD MODAL ═══ -->
 <div id="sellin-pwd-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">

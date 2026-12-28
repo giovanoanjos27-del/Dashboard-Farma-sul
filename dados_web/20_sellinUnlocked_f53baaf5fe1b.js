@@ -8456,7 +8456,7 @@ function renderSellinResumoTable(){
     var realMes  = (d.real_m && d.real_m[mIdx] != null && d.real_m[mIdx] > 0) ? d.real_m[mIdx] : null;
     var realMesStr = realMes != null ? realMes.toLocaleString('pt-BR') : '—';
     var afMes = (typeof SELLIN_AFAT_FY27!=='undefined' && SELLIN_AFAT_FY27.mes===mIdx) ? sellinAfat(d.nome) : 0;
-    var afStr = afMes>0 ? '<div style="font-size:9px;color:#67e8f9;font-weight:600;margin-top:2px;" title="pedidos SCJ ainda sem NF no E2E de '+SELLIN_AFAT_FY27.ref+'">+'+afMes.toLocaleString('pt-BR')+' a faturar → tend. '+((realMes||0)+afMes).toLocaleString('pt-BR')+'</div>' : '';
+    var afStr = afMes>0 ? '<div style="font-size:9px;color:#000;font-weight:600;margin-top:2px;" title="pedidos SCJ ainda sem NF no E2E de '+SELLIN_AFAT_FY27.ref+'">+'+afMes.toLocaleString('pt-BR')+' a faturar → tend. '+((realMes||0)+afMes).toLocaleString('pt-BR')+'</div>' : '';
     var cRM = realMes != null ? '#34d399' : '#64748B';
     var atMes = (metaMes > 0 && realMes != null)
                 ? '<span style="font-size:9px;color:'+(realMes>=metaMes?'#34d399':'#ef4444')+';margin-left:4px;">'
@@ -8500,7 +8500,7 @@ function _sellinResumoTotal(mIdx, SEP){
   var pc=function(a,b){ if(!(b>0)) return {t:'—',c:'#64748B'}; var v=(a/b-1)*100; return {t:(v>=0?'+':'')+v.toFixed(1)+'%',c:v>=0?'#34d399':'#ef4444'}; };
   var at=meta>0?real/meta*100:0, vp=pc(real,plan), vh=pc(real,hist);
   var td='padding:10px 8px;text-align:right;font-weight:800;';
-  var afStr = af>0 ? '<div style="font-size:9px;color:#67e8f9;font-weight:600;margin-top:2px;">+'+af.toLocaleString('pt-BR')+' a faturar → tend. '+(rMes+af).toLocaleString('pt-BR')+'</div>' : '';
+  var afStr = af>0 ? '<div style="font-size:9px;color:#000;font-weight:600;margin-top:2px;">+'+af.toLocaleString('pt-BR')+' a faturar → tend. '+(rMes+af).toLocaleString('pt-BR')+'</div>' : '';
   return '<tfoot><tr style="border-top:2px solid rgba(94,153,208,0.35);background:rgba(94,153,208,0.08);">'
     +'<td style="padding:10px 8px;font-weight:800;">TOTAL</td>'
     +'<td style="padding:10px 8px;"></td>'
