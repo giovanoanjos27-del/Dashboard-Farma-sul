@@ -2329,7 +2329,7 @@ const GAM_ESTOQUE = [
   {
     "sku": "REPELENTE OFF FAMILY AEROSOL 170ML",
     "marca": "OFF!",
-    "estoque": 18187,
+    "estoque": 18186,
     "venda": 3478,
     "venda_abr": 3478,
     "dem": 3478,
@@ -2342,7 +2342,7 @@ const GAM_ESTOQUE = [
     "cob": 157,
     "dias": 157,
     "risco": "ok",
-    "lojas": 18187,
+    "lojas": 18186,
     "cdRS": 0,
     "cdPR": 0,
     "pend": 0,
