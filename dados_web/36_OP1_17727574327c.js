@@ -84,9 +84,11 @@ function op1Chart(id,cfg){ if(OP1.charts[id]){ try{OP1.charts[id].destroy();}cat
 var op1LinePlugin = {id:'op1line', afterDatasetsDraw:function(ch){
   var o = ch.options.plugins.op1line; if(!o) return;
   var ctx = ch.ctx, meta = ch.getDatasetMeta(o.ds); ctx.save(); ctx.font = '700 10px Inter, Arial'; ctx.textAlign = 'center';
-  (o.labels||[]).forEach(function(t,i){ if(t==null || ch.data.datasets[o.ds].data[i]==null) return; var p = meta.data[i]; if(!p || isNaN(p.y)) return; ctx.fillStyle = t.c; ctx.fillText(t.t, p.x, p.y-9); });
+  (o.labels||[]).forEach(function(t,i){ if(t==null || !t.t || ch.data.datasets[o.ds].data[i]==null) return; var p = meta.data[i]; if(!p || isNaN(p.y)) return; ctx.fillStyle = t.c; ctx.fillText(t.t, p.x, p.y-9); });
   if(o.v25 && OP1.fmtK && ch.isDatasetVisible(0)){ var m0 = ch.getDatasetMeta(0); ctx.font = '600 9px Inter, Arial'; ctx.fillStyle = OP1_C.y25;   /* valores de 2025 (pedido 10/12) */
-    (ch.data.datasets[0].data||[]).forEach(function(v,i){ var p = m0.data[i]; if(v==null || !p || isNaN(p.y)) return; ctx.fillText(OP1.fmtK(v), p.x, Math.min(p.y+14, ch.chartArea.bottom-3)); }); }
+    (ch.data.datasets[0].data||[]).forEach(function(v,i){ var p = m0.data[i]; if(v==null || !p || isNaN(p.y)) return; ctx.textAlign = i===11 ? 'right' : 'center'; ctx.fillText(OP1.fmtK(v), i===11 ? p.x+8 : p.x, Math.min(p.y+14, ch.chartArea.bottom-3)); }); }
+  if(o.parc){ var _q = o.parc.i, _a = meta.data[_q], _b = ch.getDatasetMeta(2).data[_q]; ctx.font = '700 10px Inter, Arial'; ctx.fillStyle = OP1_C.y26; ctx.textAlign = _q===11 ? 'right' : 'center'; var _dx = _q===11 ? 8 : 0;
+    if(_a && !isNaN(_a.y) && ch.isDatasetVisible(o.ds)) ctx.fillText(o.parc.t, _a.x+_dx, _a.y+15); if(_b && !isNaN(_b.y) && ch.isDatasetVisible(2)) { var _c = o.v25 && ch.isDatasetVisible(0) && ch.getDatasetMeta(0).data[_q], _yp = _b.y-9; if(_c && !isNaN(_c.y) && Math.abs(_yp-(_c.y+14))<11) _yp = _b.y+15;   /* desvia do valor de 2025 */ ctx.fillText(o.parc.p, _b.x+_dx, _yp); } }
   ctx.restore();
 }, beforeDatasetsDraw:function(ch){
   var o = ch.options.plugins.op1line; if(!o || o.from==null) return;
@@ -489,6 +491,9 @@ function op1Render(){
   var g = ytd25>0 ? ytd26/ytd25-1 : null;
   var gP = (X.cli==='araujo' && last>=1 && (a25[last]+a25[last-1])>0) ? (a26[last]+a26[last-1])/(a25[last]+a25[last-1])-1 : g;   /* Araujo: ritmo dos 2 últimos meses, como nos slides SCJ */
   var proj = a25.map(function(v,i){ return i<last ? null : i===last ? a26[i] : v*(1+(gP||0)); });
+  /* mês em andamento (28/12/2026): com 10 dias ou mais, a projeção do mês = venda até a data ÷ dias × dias do mês; antes disso, ritmo do ano, nunca abaixo do já vendido */
+  var ritmoMes = false; if(parc){ var _pd = +String(SO_PARCIAL.ate).split('/')[0], _pt = new Date(2026,parc.i+1,0).getDate(); if(_pd>=10){ ritmoMes = true; proj[parc.i] = parc.v/Math.min(_pd,_pt)*_pt; } else proj[parc.i] = Math.max(proj[parc.i]||0, parc.v); }
+  var pjLbl = (gP!==g?'ritmo de '+OP1_MES[Math.max(0,last-1)].toLowerCase()+'/'+OP1_MES[last].toLowerCase():'ritmo do YTD'); if(ritmoMes) pjLbl = parc.i===11 ? 'Dez no ritmo do mês' : OP1_MES[parc.i]+' no ritmo do mês + '+pjLbl;
   var tot25 = a25.reduce(function(s,v){return s+v;},0), projRest = 0; for(var j=last+1;j<12;j++) projRest += proj[j];
   var ano26 = ytd26 + projRest, gAno = tot25>0 ? ano26/tot25-1 : null;
   var mRef = last, gMes = a25[mRef]>0 ? a26[mRef]/a25[mRef]-1 : null;
@@ -508,7 +513,7 @@ function op1Render(){
      + '<div class="card op1-card"><div style="position:relative;height:280px;"><canvas id="op1-tot"></canvas></div></div>'
      + '<div class="card op1-card"><div style="position:relative;height:200px;"><canvas id="op1-ano"></canvas></div>'
        + '<div class="op1-mini"><div class="op1-mb"><div class="op1-ml">YTD vs 2025</div><div class="op1-mv" style="color:'+op1Cor(g)+'">'+op1Pct(g)+'</div><div class="op1-ms">'+ytdLbl+'</div></div>'
-       + '<div class="op1-mb"><div class="op1-ml">Ano proj. vs 2025</div><div class="op1-mv" style="color:'+op1Cor(gAno)+'">'+op1Pct(gAno)+'</div><div class="op1-ms">'+(gP!==g?'ritmo de '+OP1_MES[last-1].toLowerCase()+'/'+OP1_MES[last].toLowerCase():'ritmo do YTD')+'</div></div>'
+       + '<div class="op1-mb"><div class="op1-ml">Ano proj. vs 2025</div><div class="op1-mv" style="color:'+op1Cor(gAno)+'">'+op1Pct(gAno)+'</div><div class="op1-ms">'+pjLbl+'</div></div>'
        + (X.jbp ? '<div class="op1-mb"><div class="op1-ml">Ano proj. vs JBP</div><div class="op1-mv" style="color:'+op1Cor(jAnoP)+'">'+op1Pct(jAnoP)+'</div><div class="op1-ms">meta ano '+op1Val(X.metric,jAno)+'</div></div>' : '')
        + (X.jbp ? '<div class="op1-mb"><div class="op1-ml">vs Meta JBP YTD</div><div class="op1-mv" style="color:'+op1Cor(gJ)+'">'+op1Pct(gJ)+'</div><div class="op1-ms">meta '+op1Val(X.metric,jY)+'</div></div>' : '')
        + '</div></div>'
@@ -517,7 +522,7 @@ function op1Render(){
     + (g==null?'variação n/d':(g<0?'queda de <b style="color:'+OP1_C.neg+'">'+op1Pct(g)+'</b>':'crescimento de <b style="color:'+OP1_C.pos+'">'+op1Pct(g)+'</b>'))+' vs. LYTD ('+(ytd26-ytd25<0?'gap de ':'ganho de ')+'<b>'+op1Val(X.metric,ytd26-ytd25)+'</b>). '
     + 'Em '+OP1_MESX[mRef]+', '+(gMes==null?'sem base de comparação':(gMes<0?'queda de <b style="color:'+OP1_C.neg+'">'+op1Pct(gMes,0)+'</b>':'crescimento de <b style="color:'+OP1_C.pos+'">'+op1Pct(gMes,0)+'</b>'))+' vs. '+OP1_MES[mRef]+'/25'
     + (g3!=null?'; nos últimos 3 meses, <b style="color:'+op1Cor(g3)+'">'+op1Pct(g3,0)+'</b>':'')+'. '
-    + (gP!==g ? 'Mantido o ritmo de '+OP1_MES[last-1].toLowerCase()+'/'+OP1_MES[last].toLowerCase()+' (<b>'+op1Pct(gP)+'</b>)' : 'Mantido o ritmo do YTD')+', o ano fecha em <b>'+op1Val(X.metric,ano26)+'</b> (<b style="color:'+op1Cor(gAno)+'">'+op1Pct(gAno)+'</b> vs. 2025, que fechou em '+op1Val(X.metric,tot25)+').';
+    + (ritmoMes&&parc.i===11 ? 'Com Dezembro fechando no ritmo do mês (<b>'+op1Val(X.metric,proj[11])+'</b>)' : gP!==g ? 'Mantido o ritmo de '+OP1_MES[last-1].toLowerCase()+'/'+OP1_MES[last].toLowerCase()+' (<b>'+op1Pct(gP)+'</b>)' : 'Mantido o ritmo do YTD')+', o ano fecha em <b>'+op1Val(X.metric,ano26)+'</b> (<b style="color:'+op1Cor(gAno)+'">'+op1Pct(gAno)+'</b> vs. 2025, que fechou em '+op1Val(X.metric,tot25)+').';
   if(X.jbp) tTxt += ' Frente ao <b>target JBP</b>, a variação no YTD é de <b style="color:'+op1Cor(gJ)+'">'+op1Pct(gJ)+'</b> ('+(ytd26-jY<0?'gap de ':'acima em ')+'<b>'+op1Val(X.metric,ytd26-jY)+'</b>)'+(gJm!=null?'; em '+OP1_MESX[mRef]+', <b style="color:'+op1Cor(gJm)+'">'+op1Pct(gJm,0)+'</b> vs JBP':'')+'. Projeção do ano = <b>'+op1Num(ano26/X.jbp.reduce(function(s,v){return s+(v||0);},0)*100,1)+'% do JBP</b> (meta '+op1Val(X.metric,X.jbp.reduce(function(s,v){return s+(v||0);},0))+'). <span style="color:#94A3B8;font-size:10px;">Meta: '+(X.jbpFonte||'')+'.</span>';
   if(parc){ var _p25 = a25[parc.i]; tTxt += ' <b style="color:#B45309;">'+OP1_MESX[parc.i]+' parcial (até '+SO_PARCIAL.ate+'):</b> '+op1Val(X.metric,parc.v)+(_p25>0?' = '+op1Num(parc.v/_p25*100,0)+'% de '+OP1_MES[parc.i]+'/25 inteiro':'')+' (fica fora das comparações até o mês fechar).'; }
   h += op1Box(tTxt);
@@ -608,15 +613,16 @@ function op1Render(){
   var fmtAx = function(v){ return X.metric==='val' ? (Math.abs(v)>=1e6?'R$'+op1Num(v/1e6,1)+'MM':'R$'+op1Num(v/1e3,0)+'k') : op1Num(v); };
   var fmtK = function(v){ return X.metric==='val' ? (Math.abs(v)>=1e6?'R$'+op1Num(v/1e6,2)+'MM':'R$'+op1Num(v/1e3,0)+'k') : op1Num(Math.round(v)); };
   OP1.fmtK = fmtK;
+  var a26g = a26.map(function(v,i){ return parc && i===parc.i ? parc.v : v; });   /* linha do gráfico: inclui a venda parcial do mês */
   var lbls = a26.map(function(v,i){ if(v==null || !a25[i]) return null; var p=v/a25[i]-1; return {t:op1Pct(p,0), c:p<0?OP1_C.neg:OP1_C.pos}; });
   op1Chart('op1-tot', {type:'line', data:{labels:OP1_MES, datasets:[
       {label:'2025', data:a25, borderColor:OP1_C.y25, backgroundColor:OP1_C.y25, borderWidth:2.5, pointRadius:3, pointBackgroundColor:OP1_C.y25, tension:0.35},
-      {label:'2026', data:a26, borderColor:OP1_C.y26, backgroundColor:OP1_C.y26, borderWidth:3, pointRadius:4, pointBackgroundColor:OP1_C.y26, tension:0.35},
+      {label:'2026'+(parc?' ('+OP1_MES[parc.i]+' até '+SO_PARCIAL.ate+')':''), data:a26g, borderColor:OP1_C.y26, backgroundColor:OP1_C.y26, borderWidth:3, pointRadius:4, pointBackgroundColor:OP1_C.y26, tension:0.35},
       {label:'Projeção 2026', data:proj, borderColor:OP1_C.y26, borderDash:[6,5], borderWidth:2.5, pointRadius:function(c){return c.dataIndex>last?4:0;}, pointBackgroundColor:'#fff', pointBorderColor:OP1_C.y26, tension:0.35}
-    ].concat(X.jbp ? [{label:'JBP', data:X.jbp, borderColor:'#F59E0B', backgroundColor:'#F59E0B', borderDash:[2,3], borderWidth:2.5, pointRadius:0, tension:0.35}] : []).concat(parc ? [{label:OP1_MES[parc.i]+'/26 parcial (até '+SO_PARCIAL.ate+')', data:OP1_MES.map(function(m,i){ return i===parc.i ? parc.v : null; }), borderColor:'#F59E0B', backgroundColor:'#F59E0B', pointStyle:'rectRot', pointRadius:7, showLine:false}] : [])}, options:{responsive:true, maintainAspectRatio:false, animation:false, layout:{padding:{top:14}},
-      plugins:{legend:{position:'bottom', labels:{boxWidth:22, font:{size:10}, color:'#475569'}}, op1line:{ds:1, labels:lbls, v25:true, from:last<11?last+1:null, rotulo:(gP!==g?'projeção (ritmo de '+OP1_MES[last-1].toLowerCase()+'/'+OP1_MES[last].toLowerCase()+')':'projeção (ritmo do YTD)')},
+    ].concat(X.jbp ? [{label:'JBP', data:X.jbp, borderColor:'#F59E0B', backgroundColor:'#F59E0B', borderDash:[2,3], borderWidth:2.5, pointRadius:0, tension:0.35}] : [])}, options:{responsive:true, maintainAspectRatio:false, animation:false, layout:{padding:{top:14}},
+      plugins:{legend:{position:'bottom', labels:{boxWidth:22, font:{size:10}, color:'#475569'}}, op1line:{ds:1, labels:lbls, v25:true, from:last<11?last+1:null, rotulo:'projeção ('+pjLbl+')', parc:parc?{i:parc.i, t:fmtK(parc.v), p:'proj. '+fmtK(proj[parc.i])}:null},
         tooltip:{callbacks:{label:function(c){ return c.dataset.label+': '+op1Val(X.metric,c.raw); }}}},
-      scales:{x:{grid:{display:false}, ticks:{color:'#475569', font:{size:10}}}, y:{beginAtZero:true, grid:{color:OP1_C.grid}, ticks:{color:'#64748B', font:{size:9}, callback:fmtAx}}}},
+      scales:{x:{grid:{display:false}, ticks:{color:'#475569', font:{size:10}}}, y:{beginAtZero:true, suggestedMax:parc?Math.max.apply(null,a26g.concat(proj,a25,X.jbp||[]).map(function(v){return v||0;}))*1.14:undefined, grid:{color:OP1_C.grid}, ticks:{color:'#64748B', font:{size:9}, callback:fmtAx}}}},
     plugins:[op1LinePlugin]});
   if(X.jbp){ var _vl={id:'op1anoV', afterDatasetsDraw:function(ch){ var c=ch.ctx, m=ch.getDatasetMeta(0); c.save(); c.font='800 10px system-ui,sans-serif'; c.fillStyle='#fff'; c.textAlign='center';
       m.data.forEach(function(b,i){ var v=ch.data.datasets[0].data[i]; c.save(); c.translate(b.x, b.base-8); c.rotate(-Math.PI/2); c.textAlign='left'; c.textBaseline='middle'; c.fillText(Math.round(v).toLocaleString('pt-BR'), 0, 0); c.restore(); }); c.restore(); }};
