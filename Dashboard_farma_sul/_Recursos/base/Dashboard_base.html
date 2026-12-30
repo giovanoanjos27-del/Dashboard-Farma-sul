@@ -4891,6 +4891,8 @@ const ESTOQUE_DATA = {
     ]
   }
 };
+/* Bloqueador de odores Pato Block = marca PATO BLOCK em todos os clientes (nas bases de SJ, GAM e Riomed vem como PATO) · Giovano 30/12/2026 */
+Object.keys(ESTOQUE_DATA).forEach(function(k){ (ESTOQUE_DATA[k].skus||[]).forEach(function(s){ if(s.marca==='PATO' && /BLOCK|BLOQ/i.test(s.sku)) s.marca='PATO BLOCK'; }); });
 
 const ESTOQUE_CLIENT_COLORS = {
   "São João": "#60a5fa",
@@ -51919,7 +51921,6 @@ function op1CobAcao(x, modo){
   if(modo==='dsv' && x.dsv!=null && x.dsv>120) return ['Parado em loja ('+op1Num(x.dsv)+' dias sem venda): ação de sell-out', '#B45309'];
   return ['OK', OP1_C.pos];
 }
-function op1CobMarca(m){ OP1.cobMarca = m; op1Render(); }
 /* mapa de ação: 4 quadros com os SKUs agrupados pelo que fazer */
 function op1CobGrupo(x, modo){
   if(x.pct<50) return 'pos';
@@ -51957,10 +51958,9 @@ function op1CobMapa(A, S){
     + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">'+box('pos')+box('amp')+box('exc')+box('ok')+'</div></div>';
 }
 function op1CobHtml(X, S){
-  var marcas = []; S.it.forEach(function(x){ if(x.m && marcas.indexOf(x.m)<0) marcas.push(x.m); });
-  if(OP1.cobMarca && marcas.indexOf(OP1.cobMarca)<0) OP1.cobMarca = null;
-  var A = S.it.filter(function(x){ return x.ativo && (!OP1.cobMarca || x.m===OP1.cobMarca); });
-  var fora = S.it.filter(function(x){ return !x.ativo && (!OP1.cobMarca || x.m===OP1.cobMarca); });
+  var EM = window.estMarcaOp1 ? window.estMarcaOp1(X, S.it) : {html:'', nome:'', ok:function(){ return true; }};   /* filtro de marca que soma, igual ao CPFR (bloco EST_MARCA) */
+  var A = S.it.filter(function(x){ return x.ativo && EM.ok(x); });
+  var fora = S.it.filter(function(x){ return !x.ativo && EM.ok(x); });
   A.sort(function(a,b){ return (b.g||0)-(a.g||0) || b.est-a.est; });
   var tLoj = A.reduce(function(s,x){ return s+x.lojas; },0), dsvM = tLoj ? A.reduce(function(s,x){ return s+(x.dsv||0)*x.lojas; },0)/tLoj : null;
   S.A = A;
@@ -51971,10 +51971,8 @@ function op1CobHtml(X, S){
   var tE = A.reduce(function(s,x){ return s+x.est; },0), tCD = A.reduce(function(s,x){ return s+x.cd; },0);
   var dohL = sg>0 ? tE/(sg/30) : null, dohC = sg>0 ? (tE+tCD)/(sg/30) : null;
   var corPct = function(p){ return p>=90 ? OP1_C.pos : p>=50 ? OP1_C.or : OP1_C.neg; };
-  var chip = function(lbl, val, on){ return '<button onclick="op1CobMarca('+(val?'\''+val+'\'':'null')+')" style="border:1px solid '+(on?'rgba(29,78,216,0.6)':'rgba(148,163,184,0.45)')+';background:'+(on?'rgba(29,78,216,0.10)':'#fff')+';color:'+(on?'#1D4ED8':'#475569')+';border-radius:14px;padding:3px 11px;font-size:10px;font-weight:700;cursor:pointer;">'+lbl+'</button>'; };
   var h = op1Sec('Estoque e Cobertura por loja – posição '+S.ref);
-  h += '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:-2px 0 10px;"><span style="font-size:10px;font-weight:700;color:#64748B;letter-spacing:0.05em;">MARCA</span>'
-     + chip('Todas', null, !OP1.cobMarca) + marcas.map(function(m){ return chip(m, m, OP1.cobMarca===m); }).join('') + '</div>';
+  h += EM.html;
   var tile = function(l, v, c, s){ return '<div class="op1-mb"><div class="op1-ml">'+l+'</div><div class="op1-mv" style="color:'+c+'">'+v+'</div><div class="op1-ms">'+s+'</div></div>'; };
   h += '<div class="op1-row" style="grid-template-columns:repeat(5,1fr);">'
      + tile('Cobertura média', cobPond==null?'n/d':op1Num(cobPond,1)+'%', cobPond==null?OP1_C.mut:corPct(cobPond), 'das lojas com estoque · '+(sg>0?'ponderada pela '+S.vendaLbl:'média dos SKUs ativos'))
@@ -52010,7 +52008,7 @@ function op1CobHtml(X, S){
   if(S.modo!=='doh') pos = n50.slice().sort(function(a,b){ return b.est-a.est; }).slice(0,3);
   var exc = S.modo==='dsv' ? A.filter(function(x){ return x.pct>=90 && x.dsv!=null && x.dsv>120; }).sort(function(a,b){ return b.dsv-a.dsv; }).slice(0,3)
           : A.filter(function(x){ return x.pct>=90 && x.doh!=null && x.doh>180; }).sort(function(a,b){ return b.doh-a.doh; }).slice(0,3);
-  h += op1Box('Cobertura média de <b style="color:'+(cobPond==null?OP1_C.mut:corPct(cobPond))+'">'+(cobPond==null?'n/d':op1Num(cobPond,1)+'%')+'</b> das lojas ('+(sg>0?'ponderada pela venda':'média dos SKUs')+') em '+A.length+' SKUs ativos'+(OP1.cobMarca?' de '+OP1.cobMarca:'')+'; <b>'+n90+'</b> estão em 90% ou mais das lojas. '
+  h += op1Box('Cobertura média de <b style="color:'+(cobPond==null?OP1_C.mut:corPct(cobPond))+'">'+(cobPond==null?'n/d':op1Num(cobPond,1)+'%')+'</b> das lojas ('+(sg>0?'ponderada pela venda':'média dos SKUs')+') em '+A.length+' SKUs ativos'+(EM.nome?' de '+EM.nome:'')+'; <b>'+n90+'</b> estão em 90% ou mais das lojas. '
     + (pos.length ? '<b style="color:'+OP1_C.neg+'">Positivar primeiro</b> (abaixo de 50% das lojas, maior '+(S.modo==='doh'?'venda':'estoque')+'): '+pos.map(function(x){ return '<b>'+x.n+'</b> ('+op1Num(x.pct,0)+'% · '+op1Num(x.sem)+' lojas sem'+(x.cd>0?' · '+op1Num(x.cd)+' un no CD':' · CD zerado')+')'; }).join(', ')+'. ' : 'Nenhum SKU ativo abaixo de 50% das lojas. ')
     + 'São <b>'+op1Num(vagas)+'</b> vagas SKU × loja sem produto. '
     + (dohL!=null ? 'O estoque em loja cobre <b>'+op1Num(dohL)+' dias</b> de venda (<b>'+op1Num(dohC)+'</b> com o CD). ' : '')
@@ -52181,13 +52179,14 @@ function op1Render(){
   /* 5 · Estoque e Cobertura por loja (clientes com relatório de cobertura) ou DOH e Ruptura */
   var COB = op1CobSrc(X);
   if(COB){ h += op1CobHtml(X, COB); } else {
-  var E = (X.est||[]).slice(), tEst=0, tQ=0, rupt=[], comDoh=[];
+  var EM = window.estMarcaOp1 ? window.estMarcaOp1(X, X.est||[]) : {html:'', nome:'', ok:function(){ return true; }};
+  var E = (X.est||[]).filter(EM.ok), tEst=0, tQ=0, rupt=[], comDoh=[];
   E.forEach(function(e){ tEst+=e.est||0; tQ+=e.q||0; if((e.est||0)<=0 && (e.q3||0)>0) rupt.push(e); if(e.doh!=null) comDoh.push(e); });
   var nSku = E.filter(function(e){ return (e.q3||0)>0 || (e.est||0)>0; }).length;
   var dohT = tQ>0 ? Math.round(tEst/(tQ/30)) : null, rP = nSku ? rupt.length/nSku : null;
   comDoh.sort(function(a,b){ return b.doh-a.doh; }); var top = comDoh.slice(0,10);
   var mesRefE = X.estRef || (bM!==mRef ? bMesRef : mesRef);
-  h += op1Sec('DOH e Ruptura – posição '+mesRefE);
+  h += op1Sec('DOH e Ruptura – posição '+mesRefE) + EM.html;
   h += '<div class="op1-row" style="grid-template-columns:1fr 2.6fr;">'
      + '<div class="card op1-card"><div class="op1-tiles">'
        + '<div class="op1-mb"><div class="op1-ml">Ruptura (SKUs)</div><div class="op1-mv" style="color:'+(rP>0.1?OP1_C.neg:rP>0?OP1_C.or:OP1_C.pos)+'">'+(rP==null?'n/d':op1Num(rP*100,0)+'%')+'</div><div class="op1-ms">'+rupt.length+' de '+nSku+' SKUs sem estoque e com venda</div></div>'
@@ -52197,7 +52196,7 @@ function op1Render(){
      + '<div class="card op1-card"><div class="op1-ct">DOH por SKU <span>(10 maiores · dias)</span></div><div style="position:relative;height:250px;"><canvas id="op1-doh"></canvas></div></div>'
      + '</div>';
   var t3 = top.slice(0,3).map(function(e){ return '<b>'+e.n+'</b> ('+op1Num(e.doh)+' dias)'; });
-  h += op1Box('Posição de estoque da planilha de sell out ('+mesRefE+'): <b>'+op1Num(tEst)+' un</b> e DOH total de <b>'+(dohT==null?'n/d':op1Num(dohT)+' dias')+'</b>. '
+  h += op1Box('Posição de estoque da planilha de sell out ('+mesRefE+(EM.nome?' · '+EM.nome:'')+'): <b>'+op1Num(tEst)+' un</b> e DOH total de <b>'+(dohT==null?'n/d':op1Num(dohT)+' dias')+'</b>. '
     + (rupt.length?'<b style="color:'+OP1_C.neg+'">'+rupt.length+' SKUs em ruptura</b> (sem estoque e com venda nos últimos 3 meses): '+rupt.slice(0,5).map(function(e){return e.n;}).join(', ')+(rupt.length>5?'…':'')+'. ':'Nenhum SKU em ruptura. ')
     + (t3.length?'Maiores dias de estoque: '+t3.join(', ')+'. ':'')+'DOH = estoque ÷ venda média diária do mês de referência.');
   h += '<div class="op1-fonte">Fonte: Planilha de Sell Out Clientes Farma (dados do dashboard) · referência '+mesRef+' · projeção = meses restantes de 2025 × crescimento do YTD.</div>';
@@ -52439,6 +52438,145 @@ var gamEstoqueCD = '';
 })();
 </script>
 <!-- </GAM_CD> -->
+<!-- <EST_MARCA> -->
+<style>
+.em-f{position:relative;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#334155;white-space:nowrap}
+.em-f .em-b{font:600 12px Inter,system-ui,sans-serif;color:#0f172a!important;background:#fff!important;border:1px solid #93bbeb!important;border-radius:8px;padding:6px 26px 6px 10px;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;text-align:left;position:relative}
+.em-f .em-b::after{content:'▾';position:absolute;right:9px;top:50%;transform:translateY(-50%);color:#1D4ED8}
+.em-f .em-b.on{border-color:#1D4ED8!important;color:#1D4ED8!important}
+.em-pop{position:absolute;top:calc(100% + 6px);right:0;z-index:60;width:280px;background:#fff;border:1px solid #CBD5E1;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.25);padding:10px;white-space:normal;color:#0D1B2E}
+.em-pop .at{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+.em-pop .at button{font:600 11px Inter,system-ui,sans-serif;padding:4px 9px;border-radius:6px;border:1px solid #CBD5E1!important;background:#F1F5F9!important;color:#0D1B2E!important;cursor:pointer}
+.em-pop .at button.on{background:#DBEAFE!important;border-color:#1D4ED8!important;color:#1D4ED8!important}
+.em-pop .ck{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+.em-pop label{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:600;color:#0D1B2E;white-space:nowrap}
+.em-pop input{width:15px;height:15px;margin:0;accent-color:#1D4ED8}
+.em-pop .nt{margin-top:9px;font-size:10.5px;font-weight:500;color:#64748B}
+.em-op1{margin:-2px 0 10px}.em-op1 .em-pop{right:auto;left:42px}
+@media(max-width:700px){.em-pop{right:auto;left:0}}
+</style>
+<script>
+/* Filtro de MARCA nos cards de estoque de cada cliente (Sell Out › visão detalhada), no modelo do CPFR (Giovano 30/12/2026).
+   As funções que já existem recebem as listas só com as marcas marcadas durante a execução (emCom) e as listas voltam ao normal em seguida:
+   Salvar Dashboard e os outros módulos nunca veem o recorte. Vale na Visão detalhada (Estoque por SKU) e na seção de estoque do One Page (estMarcaOp1). */
+(function(){
+  var PRI = ['OFF!','EXPOSIS','RAID'], SEL = {}, DENTRO = {};
+  var CLI = { sj:{op:'saojoao', a:['SJ_ESTOQUE','SJ_COBERTURA'], b:'renderSJEstoqueBarras'}, sjc:{op:'caroline', a:['SJC_ESTOQUE','SJC_COBERTURA'], b:'renderSJCEstoqueBarras'},
+    ns:{op:'nissei', a:['NS_ESTOQUE_HB','NS_ESTOQUE_ED','NS_COBERTURA'], b:'renderNsEstoqueBarras'}, cl:{op:'clamed', a:['CL_ESTOQUE','CL_COBERTURA'], b:'renderClEstoqueBarras'},
+    pv:{op:'panvel', a:['PV_ESTOQUE','PV_COBERTURA'], b:'renderPVEstoqueBarras'}, gam:{op:'ddgam', a:['GAM_ESTOQUE'], b:'renderGAMEstoqueBarras'},
+    gch:{op:'ddgaucha', a:['GCH_ESTOQUE'], b:'renderGCHEstoqueBarras'}, rio:{op:'ddriomed', a:['RIO_ESTOQUE'], b:'renderRIOEstoqueBarras'},
+    ara:{op:'araujo', a:['ARA_ESTOQUE'], b:'renderARAEstoqueBarras', k:1}, ind:{op:'indiana', a:['IND_ESTOQUE'], b:'renderINDEstoqueBarras', k:1},
+    gma:{op:'gama', a:['GMA_ESTOQUE'], b:'renderGMAEstoqueBarras', k:1}, dtm:{op:'distrimed', a:['DTM_ESTOQUE'], b:'renderDTMEstoqueBarras', k:1} };
+  function lista(n){ try{ return eval(n) || []; }catch(e){ return []; } }
+  function marcaDe(x){ var n = String(x.sku || x.n || '').toUpperCase(), m = String(x.marca || '').toUpperCase();
+    if(/PATO/.test(m+n) && /BLOCK|BLOQ/.test(n)) return 'PATO BLOCK';
+    if(m === 'OFF') return 'OFF!'; if(m) return m;
+    return /EXPOSIS|ICARIDINA/.test(n) ? 'EXPOSIS' : /OFF/.test(n) ? 'OFF!' : /RAID/.test(n) ? 'RAID' : /GLADE/.test(n) ? 'GLADE' : /LYSOFORM/.test(n) ? 'LYSOFORM' : /PATO/.test(n) ? 'PATO' : 'OUTROS'; }
+  function ok(p, x){ var s = SEL[p]; return !s || !s.length || s.indexOf(marcaDe(x)) >= 0; }
+  function est(p){ var c = typeof SO_OP !== 'undefined' && SO_OP.clientes[CLI[p].op]; return c && c.est ? c : null; }
+  function marcas(p){ var o = {}; CLI[p].a.forEach(function(n){ if(/ESTOQUE/.test(n)) lista(n).forEach(function(x){ o[marcaDe(x)] = 1; }); }); if(est(p)) est(p).est.forEach(function(x){ o[marcaDe(x)] = 1; });
+    return Object.keys(o).sort(function(a,b){ var i = PRI.indexOf(a), j = PRI.indexOf(b); return (i<0?9:i)-(j<0?9:j) || a.localeCompare(b); }); }
+  /* executa fn com as listas do cliente recortadas nas marcas marcadas */
+  function emCom(p, fn){
+    if(!SEL[p] || !SEL[p].length || DENTRO[p]) return fn();
+    var volta = []; DENTRO[p] = 1;
+    try{
+      CLI[p].a.forEach(function(n){ var v = lista(n), t = v.slice(); volta.push(function(){ v.splice.apply(v, [0, v.length].concat(t)); }); v.splice.apply(v, [0, v.length].concat(t.filter(function(x){ return ok(p, x); }))); });
+      var e = est(p); if(e){ var te = e.est; volta.push(function(){ e.est = te; }); e.est = te.filter(function(x){ return ok(p, x); }); }
+      if(p === 'gam' && typeof GAM_ESTOQUE_CD !== 'undefined'){ var it = GAM_ESTOQUE_CD.itens, f = {}, mk = {}; volta.push(function(){ GAM_ESTOQUE_CD.itens = it; });
+        Object.keys(it).forEach(function(k){ if(ok(p, {sku:k, marca:marcaGam(k)})) f[k] = it[k]; }); GAM_ESTOQUE_CD.itens = f; }
+      return fn();
+    } finally { volta.reverse().forEach(function(v){ v(); }); DENTRO[p] = 0; }
+  }
+  var MG = null;
+  function marcaGam(k){ if(!MG){ MG = {}; } return MG[k] || ''; }
+  function gamMarcas(){ var nz = function(s){ return String(s).replace(/\s+/g,' ').trim().toUpperCase(); }; MG = {}; lista('GAM_ESTOQUE').forEach(function(x){ MG[nz(x.sku)] = x.marca; }); }
+  function todos(fn){ return Object.keys(CLI).reduce(function(f, p){ return function(){ return emCom(p, f); }; }, fn)(); }
+  function liga(n, qual){ var f = window[n]; if(typeof f !== 'function' || f._em) return; var w = function(){ var t = this, a = arguments, p = qual(a); return p === '*' ? todos(function(){ return f.apply(t, a); }) : CLI[p] ? emCom(p, function(){ return f.apply(t, a); }) : f.apply(t, a); }; w._em = 1; w._ed = f._ed; window[n] = w; }
+  Object.keys(CLI).forEach(function(p){ liga(CLI[p].b, function(){ return p; }); });
+  [['setSJEstoqueView','sj'],['setSJCEstoqueView','sjc'],['setNsEstoqueView','ns'],['setNsEstoqueTab','ns'],['updateNsEstoqueKPIs','ns'],['setClEstoqueView','cl'],['setPvEstoqueView','pv'],['setGamEstoqueView','gam'],['setGchEstoqueView','gch'],['setRioEstoqueView','rio']].forEach(function(x){ liga(x[0], function(){ return x[1]; }); });
+  liga('setEstoqueTend', function(a){ return a[0]; }); liga('estDetKpis', function(){ return '*'; });
+  liga('opRenderEst', function(a){ return Object.keys(CLI).filter(function(p){ return CLI[p].op === a[0]; })[0]; });
+
+  /* Araujo, Indiana, Gama e Distrimed: quadros do topo (nos outros o estDetKpis já refaz) */
+  var ORIG = {};
+  function quadros(p){
+    var id = function(s){ return document.getElementById(p+'-kpi-'+s); }, dv = id('dias') && (id('dias').children[1] || id('dias'));
+    var E = {est:id('est'), s:id('est-s'), crit:id('crit'), vnd:id('vnd'), dias:dv};
+    if(!ORIG[p]){ if(!SEL[p] || !SEL[p].length) return; ORIG[p] = {}; Object.keys(E).forEach(function(k){ if(E[k]) ORIG[p][k] = E[k].textContent; }); }
+    if(!SEL[p] || !SEL[p].length){ Object.keys(E).forEach(function(k){ if(E[k]) E[k].textContent = ORIG[p][k]; }); ORIG[p] = null; return; }
+    var T = lista(CLI[p].a[0]), L = T.filter(function(x){ return ok(p, x); }), sm = function(A, k){ return A.reduce(function(t, x){ return t+(+x[k]||0); }, 0); }, f = function(v){ return Math.round(v).toLocaleString('pt-BR'); };
+    var dig = function(t){ return +String(t||'').replace(/\D/g,'')||0; }, C = ['vendaMar','vendaOut','vendaNov','vendaAbr','venda_abr','venda','vendaDez'], vd = function(A){ return A.reduce(function(t, x){ return t+(+(x.venda_abr||x.vendaAbr||x.vendaMar)||0); }, 0); };
+    var kv = C.filter(function(k){ return sm(T,k) > 0 && Math.round(sm(T,k)) === dig(ORIG[p].vnd); })[0];
+    if(E.est) E.est.textContent = f(sm(L,'estoque')); if(E.s) E.s.textContent = L.length+' SKUs · '+SEL[p].join(' + ');
+    if(E.crit) E.crit.textContent = f(L.filter(function(x){ return x.risco === 'critico'; }).length);
+    if(E.vnd) E.vnd.textContent = kv ? f(sm(L,kv))+(/un/.test(ORIG[p].vnd)?' un':'') : '—';
+    if(E.dias) E.dias.textContent = vd(L) > 0 ? f(sm(L,'estoque')/vd(L)*30)+' dias' : '—';
+  }
+
+  /* abrir a tela refaz os quadros sem filtro: repõe o recorte */
+  [['initGama','gma'],['initAraujo','ara'],['initIndiana','ind'],['initDistrimed','dtm']].forEach(function(x){ var f = window[x[0]]; if(typeof f !== 'function') return;
+    window[x[0]] = function(){ var r = f.apply(this, arguments); ORIG[x[1]] = null; try{ quadros(x[1]); }catch(e){} return r; }; });
+
+  function cards(p){ var A = [], b = document.getElementById(p+'-estoque-bars'), k = document.getElementById('op-'+CLI[p].op+'-ekpi'); if(k) A.push(k.closest('.card')); if(b) A.push(b.closest('.card')); return A.filter(Boolean); }
+  function ordem(o){ return Object.keys(o).sort(function(a,b){ var i = PRI.indexOf(a), j = PRI.indexOf(b); return (i<0?9:i)-(j<0?9:j) || a.localeCompare(b); }); }
+  function miolo(L, s){
+    var pr = L.filter(function(m){ return PRI.indexOf(m) >= 0; }), ou = L.filter(function(m){ return PRI.indexOf(m) < 0; });
+    var ig = function(a){ return a.length === s.length && a.every(function(m){ return s.indexOf(m) >= 0; }); };
+    var at = function(a, t){ return a.length && a.length < L.length ? '<button type="button" data-em="'+a.join('|')+'"'+(s.length && ig(a) ? ' class="on"' : '')+'>'+t+'</button>' : ''; };
+    return '<div class="at">'+at(pr, pr.map(function(m){ return m === 'OFF!' ? 'OFF' : m.charAt(0)+m.slice(1).toLowerCase(); }).join(' + '))+at(ou, 'Outras marcas')+'<button type="button" data-em="">Limpar</button></div><div class="ck">'+
+      L.map(function(m){ return '<label><input type="checkbox" value="'+m+'"'+(s.indexOf(m) >= 0 ? ' checked' : '')+'><span>'+m+'</span></label>'; }).join('')+'</div><div class="nt">'+(s.length > 1 ? 'Somando '+s.length+' marcas.' : s.length ? 'Só '+s[0]+'.' : 'Nenhuma marcada = todas as marcas.')+'</div>';
+  }
+  function nome(L, s){ return L.filter(function(m){ return s.indexOf(m) >= 0; }).join(' + '); }
+  function pinta(p){
+    if(!CLI[p]) return; var L = marcas(p), s = SEL[p] || [], t = nome(L, s) || 'Todas as marcas';
+    document.querySelectorAll('.em-f[data-p="'+p+'"]:not([data-op1])').forEach(function(w){ var b = w.querySelector('.em-b'); b.textContent = t; b.title = t; b.classList.toggle('on', !!s.length); w.querySelector('.em-pop').innerHTML = miolo(L, s); });
+  }
+  /* seção de estoque do One Page: é redesenhada a cada clique, por isso o filtro vem pronto (e aberto, se estava aberto) */
+  var ABERTO = null;
+  window.estMarcaOp1 = function(X, itens){
+    var p = X.cli === 'saojoao' ? (X.sub === 'caroline' ? 'sjc' : X.sub === 'isadora' ? 'sj' : 'sjT') : Object.keys(CLI).filter(function(k){ return CLI[k].op === X.cli; })[0] || X.cli, o = {};
+    itens.forEach(function(x){ o[marcaDe({n:x.n, marca:x.m || x.marca})] = 1; });
+    var L = ordem(o), s = (SEL[p] || []).filter(function(m){ return o[m]; }), t = nome(L, s);
+    return {nome:t, ok:function(x){ return !s.length || s.indexOf(marcaDe({n:x.n, marca:x.m || x.marca})) >= 0; },
+      html: L.length < 2 ? '' : '<div class="em-f em-op1" data-op1="'+L.join('|')+'" data-p="'+p+'">Marca <button type="button" class="em-b'+(s.length?' on':'')+'" aria-haspopup="true" aria-expanded="'+(ABERTO===p)+'">'+(t || 'Todas as marcas')+'</button><div class="em-pop" style="display:'+(ABERTO===p?'block':'none')+'">'+miolo(L, s)+'</div></div>'};
+  };
+  function aplica(p){
+    if(p === 'gam') gamMarcas();
+    if(!CLI[p]){ if(typeof op1Render === 'function') op1Render(); return; }
+    pinta(p);
+    if(p === 'ns' && SEL.ns && SEL.ns.length){ var o = nsEstoqueTab === 'hb' ? 'ed' : 'hb', tem = function(t){ return lista(t === 'hb' ? 'NS_ESTOQUE_HB' : 'NS_ESTOQUE_ED').some(function(x){ return ok('ns', x); }); }; /* marca do outro comprador: troca a aba */
+      if(!tem(nsEstoqueTab) && tem(o)){ var bt = document.getElementById('ns-est-tab-'+o); if(bt) bt.click(); } }
+    var tenta = function(f){ try{ f(); }catch(e){ console.warn('[filtro de marca]', p, e); } };
+    tenta(function(){ window[CLI[p].b](); }); tenta(function(){ window.estDetKpis(); }); if(CLI[p].k) tenta(function(){ quadros(p); });
+    tenta(function(){ if(document.getElementById('op-'+CLI[p].op+'-ekpi')) window.opRenderEst(CLI[p].op); });
+    var c = document.getElementById(p+'-estoque-bars'); c = c && c.closest('.card');
+    var a = c && c.querySelector('.card-header .toggle-group .tgl.active'); if(a && !/^Barras/.test(a.textContent.trim())) tenta(function(){ a.click(); });
+    if(typeof OP1 !== 'undefined' && OP1.mode === 'op') tenta(op1Render);
+  }
+  function fecha(menos){ if(!menos) ABERTO = null; document.querySelectorAll('.em-pop').forEach(function(x){ if(x !== menos){ x.style.display = 'none'; x.parentNode.querySelector('.em-b').setAttribute('aria-expanded','false'); } }); }
+  function monta(){
+    Object.keys(CLI).forEach(function(p){ if(marcas(p).length < 2) return;
+      cards(p).forEach(function(card){ var h = card.querySelector('.card-header'); if(!h || h.querySelector('.em-f')) return;
+        var w = document.createElement('div'); w.className = 'em-f'; w.setAttribute('data-p', p);
+        w.innerHTML = 'Marca <button type="button" class="em-b" aria-haspopup="true" aria-expanded="false">Todas as marcas</button><div class="em-pop" style="display:none"></div>';
+        var d = h.children[1]; if(d){ d.style.flexWrap = 'wrap'; d.insertBefore(w, d.firstChild); } else h.appendChild(w); });
+      pinta(p); });
+  }
+  document.addEventListener('click', function(e){
+    var w = e.target.closest && e.target.closest('.em-f'); if(!w){ fecha(); return; }
+    var p = w.getAttribute('data-p'), pop = w.querySelector('.em-pop'), b = e.target.closest('.em-b'), a = e.target.closest('[data-em]');
+    if(b){ var abre = pop.style.display === 'none'; fecha(pop); ABERTO = abre && w.hasAttribute('data-op1') ? p : null; pop.style.display = abre ? 'block' : 'none'; b.setAttribute('aria-expanded', abre ? 'true' : 'false'); }
+    else if(a){ SEL[p] = a.getAttribute('data-em') ? a.getAttribute('data-em').split('|') : []; aplica(p); }
+  });
+  document.addEventListener('change', function(e){ var w = e.target.closest && e.target.closest('.em-pop'); if(!w) return; var p = w.parentNode.getAttribute('data-p'), vl = w.parentNode.getAttribute('data-op1'), s = (SEL[p] || []).filter(function(m){ return !vl || vl.split('|').indexOf(m) >= 0; }), i = s.indexOf(e.target.value);
+    if(i >= 0) s.splice(i, 1); else s.push(e.target.value); SEL[p] = s; aplica(p); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fecha(); });
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(monta, 1200); }); else setTimeout(monta, 1200);
+  window.estMarcaFiltro = function(p, m){ SEL[p] = m || []; aplica(p); };
+})();
+</script>
+<!-- </EST_MARCA> -->
 <!-- <ACUM_FY27> -->
 <script>
 /* ═══ EVOLUÇÃO ACUMULADA FY26 vs FY27 (substitui o renderer FY25 vs FY26 dos cards card-acum-<cliente>) ═══
