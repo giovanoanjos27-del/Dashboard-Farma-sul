@@ -625,7 +625,14 @@ function filtros(){var c=C(),ufs={},mk={};c.lojas.forEach(function(l){if(l[2])uf
   [].forEach.call($('cf-tabs').children,function(b){b.classList.toggle('on',b.dataset.t===S.tab);});}
 function selCli(){var cs=document.getElementById('cpfr-client-selector');if(!cs)return;var ks=Object.keys(CPFR_DATA.clientes),PN=(CPFR_DATA.ped_linhas||{}).nome||{},ex=window._cfModo==='en'?Object.keys(PN).filter(function(k){return !CPFR_DATA.clientes[k];}):[];
   if(cs._sig!==ks.concat(ex).join()){cs._sig=ks.concat(ex).join();cs.innerHTML=ks.map(function(k){return '<option value="'+k+'">'+NOMEC[k]+'</option>';}).join('')+(ex.length?'<optgroup label="Só pedidos (sem estoque por loja)">'+ex.map(function(k){return '<option value="'+k+'">'+esc(PN[k])+'</option>';}).join('')+'</optgroup>':'');}cs.value=S.c;}
-function render(){render0();if(typeof CPFR_DATA!=='undefined'){mTopo();mEvis();}}
+/* Venda diária + Mesmo período no começo da Visão geral (30/12/2026): os mesmos cards do Sell Out, no total do cliente */
+var VDC={sj:['saojoao','São João'],pv:['panvel','Panvel'],ns:['nissei','Nissei']},VD=null;
+function mVenda(){var o=$('cf-out'),c=VDC[S.c];if(!o||!c||S.tab!=='m1'||window._cfModo==='en'||!o.firstChild||typeof sdDesenha!=='function'||typeof mpDesenha!=='function')return;
+  if(!VD){VD=document.createElement('div');VD.id='cf-venda';VD.innerHTML='<div id="cf-vd-nt" class="aviso"></div><div id="cf-diario"></div><div id="cf-mesmoper"></div>';VD.addEventListener('click',function(e){e.stopPropagation();});}
+  var K=o.querySelector(':scope > .cf-kpis');o.insertBefore(VD,K?K.nextSibling:o.firstChild);
+  var f=S.uf||S.clu||S.loja!==''||S.marca||S.q||S.lq||S.lid||S.tipo!=='L',n=VD.firstChild;n.style.display=f?'':'none';n.textContent=f?'Venda diária e Mesmo período mostram o total de '+c[1]+': os filtros de estado, cluster, loja, marca e SKU valem para os cards de baixo.':'';
+  sdDesenha(VD.children[1],c[0],c[1]);mpDesenha(VD.children[2],c[0],false);}
+function render(){render0();if(typeof CPFR_DATA!=='undefined'){mTopo();mEvis();mVenda();}}
 /* Entregas (28/12/2026): a aba abre em "Pedidos de ..." e os outros cards só aparecem pelos botões ao lado do cliente (pode marcar mais de um).
    S.ev vazio = Pedidos; ['*'] = tudo. Os botões saem dos cards que o cliente tem (data-ev); cliente sem pedido no E2E (Nissei) abre com tudo. */
 var EVN=[['sem','Entregas por semana'],['rup','Ruptura hoje e projetada'],['rsk','Ruptura por produto'],['par','Pareto dos cortes por produto'],['prd','Entregas por produto'],['atd','Atendido e cortes'],['nf','Notas em aberto'],['dis','Clientes do distrito'],['ecd','Estoque do CD'],['abs','Abastecimento por produto']];
