@@ -280,7 +280,7 @@ function iqShareMontar(){
 }
 /* share só no One Page: iqShareMontar não é mais chamado na visão detalhada */
 var OP1_COB_CLIS = ['saojoao','nissei','panvel','clamed','araujo'];
-var OP1_COB_FONTE = {saojoao:{arr:['SJ_COBERTURA'], car:['SJC_COBERTURA'], ref:'01/11/26'}, nissei:{arr:['NS_COBERTURA'], ref:'12/11/26'}, panvel:{arr:['PV_COBERTURA'], ref:'30/10/26'}, clamed:{arr:['CL_COBERTURA'], ref:'Dez/26 até 16/12'}, araujo:{arr:['ARA_COBERTURA'], ref:'29/05/26 (venda Mai/26)'}};
+var OP1_COB_FONTE = {saojoao:{arr:['SJ_COBERTURA'], car:['SJC_COBERTURA'], ref:'31/12/26'}, nissei:{arr:['NS_COBERTURA'], ref:'31/12/26'}, panvel:{arr:['PV_COBERTURA'], ref:'29/12/26'}, clamed:{arr:['CL_COBERTURA'], ref:'Dez/26 até 16/12'}, araujo:{arr:['ARA_COBERTURA'], ref:'29/05/26 (venda Mai/26)'}};
 var OP1_COB_COR = {'OFF!':'#1D4ED8', 'EXPOSIS':'#14B8A6', 'RAID':'#F59E0B', 'GLADE':'#A855F7', 'LYSOFORM':'#EC4899', 'PATO':'#84CC16'};
 function op1CobSrc(X){
   if(OP1_COB_CLIS.indexOf(X.cli)<0) return null;
@@ -298,9 +298,9 @@ function op1CobSrc(X){
             doh:dd>0?est/dd:null, dohCD:dd>0?(est+cd)/dd:null, dsv:c.diasSemVendaMed!=null?+c.diasSemVendaMed:null, ativo:(g>0)||lojas>=20};
   });
   if(X.cli==='araujo' && X.sub && X.sub!=='total'){ it = it.filter(function(x){ var p = x.m==='OFF!' || x.m==='EXPOSIS'; return X.sub==='perfumaria' ? p : !p; }); }
-  if(X.cli==='nissei' && X.sub && X.sub!=='total'){ var kp = X.sub==='andre' ? ['OFF!','EXPOSIS'] : X.sub==='edmar' ? ['RAID'] : null; if(kp) it = it.filter(function(x){ return kp.indexOf(x.m)>=0; }); }
+  if(X.cli==='nissei' && X.sub && X.sub!=='total'){ var kp = X.sub==='andre' ? ['OFF!','EXPOSIS'] : X.sub==='edmar' ? ['RAID','LYSOFORM'] : null; if(kp) it = it.filter(function(x){ return kp.indexOf(x.m)>=0; }); }
   var temGiro = it.some(function(x){ return x.g!=null; }), temDsv = it.some(function(x){ return x.dsv!=null; });
-  return {it:it, ref:F.ref, temGiro:temGiro, modo: temGiro ? 'doh' : temDsv ? 'dsv' : 'unl', vendaLbl: X.cli==='nissei' ? 'venda do mês de ref.' : 'venda 30d'};
+  return {it:it, ref:F.ref, temGiro:temGiro, modo: temGiro ? 'doh' : temDsv ? 'dsv' : 'unl', vendaLbl:'venda 30d'};
 }
 function op1CobAcao(x, modo){
   if(!x.ativo) return ['Sem giro: avaliar descontinuar', OP1_C.mut];

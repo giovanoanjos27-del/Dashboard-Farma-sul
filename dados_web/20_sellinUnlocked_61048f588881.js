@@ -11988,22 +11988,22 @@ var sjcRankMode = 'vol';
 
 /* ═══════════ CAROLINE ESTOQUE ═══════════ */
 const SJC_COBERTURA = [
-  {"sku": "ODORIZADOR GLADE 269ML LAVANDA E VANILLA REFIL AUTOMATIC", "lojas": 1004, "total": 1250, "pct": 80.3, "estoque": 2255, "estoqueCD": 2516, "giro30": 687, "risco": "ok", "marca": "GLADE"},
-  {"sku": "APAR ODORIZADOR GLADE 269ML LAVANDA E VANILLA AUTOMATIC", "lojas": 977, "total": 1250, "pct": 78.2, "estoque": 2225, "estoqueCD": 2505, "giro30": 617, "risco": "atencao", "marca": "GLADE"},
-  {"sku": "DIFUSOR GLADE 100ML LAVANDA", "lojas": 916, "total": 1250, "pct": 73.3, "estoque": 2252, "estoqueCD": 1746, "giro30": 457, "risco": "atencao", "marca": "GLADE"},
-  {"sku": "GLADE AERO 360ML LAVANDA OFERTA ESPECIAL", "lojas": 861, "total": 1250, "pct": 68.9, "estoque": 1566, "estoqueCD": 513, "giro30": 270, "risco": "atencao", "marca": "GLADE"},
-  {"sku": "DESINFETANTE LYSOFORM 1L CITRUS", "lojas": 1119, "total": 1250, "pct": 89.5, "estoque": 2466, "estoqueCD": 3811, "giro30": 823, "risco": "ok", "marca": "LYSOFORM"},
-  {"sku": "DESINFETANTE LYSOFORM 1L ORIGINAL", "lojas": 1112, "total": 1250, "pct": 89.0, "estoque": 2489, "estoqueCD": 4690, "giro30": 1314, "risco": "ok", "marca": "LYSOFORM"},
-  {"sku": "LENCOS UMED LYSOFORM DESINFETANTES 36UN", "lojas": 790, "total": 1250, "pct": 63.2, "estoque": 4697, "estoqueCD": 954, "giro30": 552, "risco": "atencao", "marca": "LYSOFORM"},
-  {"sku": "DESINFETANTE LYSOFORM 360ML AEROSSOL ORIGINAL", "lojas": 746, "total": 1250, "pct": 59.7, "estoque": 2279, "estoqueCD": 1646, "giro30": 447, "risco": "atencao", "marca": "LYSOFORM"},
-  {"sku": "DESINFETANTE LYSOFORM 360ML AEROSSOL LAVANDA", "lojas": 506, "total": 1250, "pct": 40.5, "estoque": 1177, "estoqueCD": 1570, "giro30": 469, "risco": "critico", "marca": "LYSOFORM"},
-  {"sku": "BLOQUEADOR ODORES SANI PATO BLOCK 60ML L", "lojas": 1177, "total": 1250, "pct": 94.2, "estoque": 3624, "estoqueCD": 2072, "giro30": 600, "risco": "ok", "marca": "PATO"},
-  {"sku": "DESINFETANTE PATO 750ML LAVANDA LIMPEZA PROFUNDA", "lojas": 1152, "total": 1250, "pct": 92.2, "estoque": 2507, "estoqueCD": 1261, "giro30": 806, "risco": "ok", "marca": "PATO"},
-  {"sku": "DESODORIZADORES SANITARIO PATO GEL ADESIVO MA", "lojas": 1150, "total": 1250, "pct": 92.0, "estoque": 2855, "estoqueCD": 1731, "giro30": 606, "risco": "ok", "marca": "PATO"},
-  {"sku": "DESODORIZADORES SANITARIO PATO PASTILHA 3UN", "lojas": 933, "total": 1250, "pct": 74.6, "estoque": 2048, "estoqueCD": 875, "giro30": 638, "risco": "atencao", "marca": "PATO"},
-  {"sku": "DESINFETANTE PATO 750ML MARINE LIMPEZA PROFUNDA", "lojas": 915, "total": 1250, "pct": 73.2, "estoque": 2145, "estoqueCD": 1769, "giro30": 485, "risco": "atencao", "marca": "PATO"},
-  {"sku": "DESODORIZADORES SANITARIO PATO BLOCO MARINE 2UN", "lojas": 881, "total": 1250, "pct": 70.5, "estoque": 1940, "estoqueCD": 172, "giro30": 398, "risco": "atencao", "marca": "PATO"},
-  {"sku": "DESODORIZADORES SANITARIO PATO GEL 6 DISCOS 38G", "lojas": 858, "total": 1250, "pct": 68.6, "estoque": 1950, "estoqueCD": 196, "giro30": 152, "risco": "atencao", "marca": "PATO"}
+  {"sku": "ODORIZADOR GLADE 269ML LAVANDA E VANILLA REFIL AUTOMATIC", "lojas": 1039, "total": 1265, "pct": 82.1, "estoque": 2272, "estoqueCD": 331, "giro30": 1072, "risco": "ok", "marca": "GLADE"},
+  {"sku": "APAR ODORIZADOR GLADE 269ML LAVANDA E VANILLA AUTOMATIC", "lojas": 1015, "total": 1265, "pct": 80.2, "estoque": 2238, "estoqueCD": 747, "giro30": 759, "risco": "ok", "marca": "GLADE"},
+  {"sku": "DIFUSOR GLADE 100ML LAVANDA", "lojas": 956, "total": 1265, "pct": 75.6, "estoque": 2309, "estoqueCD": 219, "giro30": 511, "risco": "atencao", "marca": "GLADE"},
+  {"sku": "GLADE AERO 360ML LAVANDA OFERTA ESPECIAL", "lojas": 862, "total": 1265, "pct": 68.1, "estoque": 1554, "estoqueCD": 279, "giro30": 324, "risco": "atencao", "marca": "GLADE"},
+  {"sku": "DESINFETANTE LYSOFORM 1L CITRUS", "lojas": 1117, "total": 1265, "pct": 88.3, "estoque": 3596, "estoqueCD": 117, "giro30": 1134, "risco": "ok", "marca": "LYSOFORM"},
+  {"sku": "DESINFETANTE LYSOFORM 1L ORIGINAL", "lojas": 1070, "total": 1265, "pct": 84.6, "estoque": 3180, "estoqueCD": 69, "giro30": 1718, "risco": "ok", "marca": "LYSOFORM"},
+  {"sku": "DESINFETANTE LYSOFORM 360ML AEROSSOL LAVANDA", "lojas": 905, "total": 1265, "pct": 71.5, "estoque": 1789, "estoqueCD": 1, "giro30": 958, "risco": "atencao", "marca": "LYSOFORM"},
+  {"sku": "LENCOS UMED LYSOFORM DESINFETANTES 36UN", "lojas": 829, "total": 1265, "pct": 65.5, "estoque": 4788, "estoqueCD": 607, "giro30": 639, "risco": "atencao", "marca": "LYSOFORM"},
+  {"sku": "DESINFETANTE LYSOFORM 360ML AEROSSOL ORIGINAL", "lojas": 791, "total": 1265, "pct": 62.5, "estoque": 2166, "estoqueCD": 28, "giro30": 849, "risco": "atencao", "marca": "LYSOFORM"},
+  {"sku": "BLOQUEADOR ODORES SANI PATO BLOCK 60ML L", "lojas": 1175, "total": 1265, "pct": 92.9, "estoque": 3463, "estoqueCD": 1211, "giro30": 758, "risco": "ok", "marca": "PATO"},
+  {"sku": "DESODORIZADORES SANITARIO PATO GEL ADESIVO MA", "lojas": 1159, "total": 1265, "pct": 91.6, "estoque": 2573, "estoqueCD": 342, "giro30": 776, "risco": "ok", "marca": "PATO"},
+  {"sku": "DESINFETANTE PATO 750ML LAVANDA LIMPEZA PROFUNDA", "lojas": 1150, "total": 1265, "pct": 90.9, "estoque": 2047, "estoqueCD": 1213, "giro30": 708, "risco": "ok", "marca": "PATO"},
+  {"sku": "DESINFETANTE PATO 750ML MARINE LIMPEZA PROFUNDA", "lojas": 941, "total": 1265, "pct": 74.4, "estoque": 2196, "estoqueCD": 371, "giro30": 573, "risco": "atencao", "marca": "PATO"},
+  {"sku": "DESODORIZADORES SANITARIO PATO PASTILHA 3UN", "lojas": 925, "total": 1265, "pct": 73.1, "estoque": 1925, "estoqueCD": 708, "giro30": 856, "risco": "atencao", "marca": "PATO"},
+  {"sku": "DESODORIZADORES SANITARIO PATO BLOCO MARINE 2UN", "lojas": 911, "total": 1265, "pct": 72.0, "estoque": 2096, "estoqueCD": 376, "giro30": 196, "risco": "atencao", "marca": "PATO"},
+  {"sku": "DESODORIZADORES SANITARIO PATO GEL 6 DISCOS 38G", "lojas": 874, "total": 1265, "pct": 69.1, "estoque": 1967, "estoqueCD": 101, "giro30": 207, "risco": "atencao", "marca": "PATO"}
 ];
 
 /* SJC_ESTOQUE — Caroline · Conveniência (Lysoform / Glade / Pato)
@@ -12234,30 +12234,30 @@ function setSJCRankMode(m,btn){
 /* ═ SÃO JOÃO — COBERTURA & ESTOQUE ═ */
 /* ══════════════════════════════════ */
 const SJ_COBERTURA = [
-  {"sku": "Exposis 100ml Ultra Suave S/Perfume", "lojas": 1247, "total": 1250, "pct": 99.8, "estoque": 3433, "estoqueCD": 1505, "giro30": 86, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "Exposis 100ml Inf Spray", "lojas": 1248, "total": 1250, "pct": 99.8, "estoque": 3807, "estoqueCD": 1154, "giro30": 193, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "Exposis 117ml Bebe Gel", "lojas": 1243, "total": 1250, "pct": 99.4, "estoque": 2744, "estoqueCD": 1448, "giro30": 168, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "Exposis 100ml Gel", "lojas": 1242, "total": 1250, "pct": 99.4, "estoque": 2890, "estoqueCD": 1237, "giro30": 55, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "Exposis 100ml Inf Gel", "lojas": 1241, "total": 1250, "pct": 99.3, "estoque": 3903, "estoqueCD": 4576, "giro30": 136, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "Exposis 100ml Aero Extreme", "lojas": 1240, "total": 1250, "pct": 99.2, "estoque": 2612, "estoqueCD": 542, "giro30": 52, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "Exposis 100ml Extreme", "lojas": 1239, "total": 1250, "pct": 99.1, "estoque": 2565, "estoqueCD": 1028, "giro30": 105, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "Kit Exposis Casa 32,9ml Eletrico Aparelho + Refil", "lojas": 865, "total": 1250, "pct": 69.2, "estoque": 1853, "estoqueCD": 7, "giro30": 54, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "Exposis 32,9ml Eletrico Casa Refil", "lojas": 317, "total": 1250, "pct": 25.4, "estoque": 488, "estoqueCD": 1, "giro30": 6, "risco": "critico", "marca": "EXPOSIS"},
-  {"sku": "Off 200ml Family Locao Oferta Especial", "lojas": 1249, "total": 1250, "pct": 99.9, "estoque": 19707, "estoqueCD": 12808, "giro30": 1987, "risco": "ok", "marca": "OFF"},
-  {"sku": "Off 170ml Spray Family Oferta Especial", "lojas": 1248, "total": 1250, "pct": 99.8, "estoque": 18828, "estoqueCD": 14537, "giro30": 1466, "risco": "ok", "marca": "OFF"},
-  {"sku": "Off Kids Lv200ml Pg117ml", "lojas": 1248, "total": 1250, "pct": 99.8, "estoque": 13001, "estoqueCD": 9285, "giro30": 1447, "risco": "ok", "marca": "OFF"},
-  {"sku": "Off 165/170ml Aero", "lojas": 1244, "total": 1250, "pct": 99.5, "estoque": 9475, "estoqueCD": 12510, "giro30": 1144, "risco": "ok", "marca": "OFF"},
-  {"sku": "Aerossol Off 100ml Toque Leve S/Perfume Spray", "lojas": 1244, "total": 1250, "pct": 99.5, "estoque": 5857, "estoqueCD": 405, "giro30": 124, "risco": "ok", "marca": "OFF"},
-  {"sku": "Off 100G Gel Toque Leve", "lojas": 1239, "total": 1250, "pct": 99.1, "estoque": 5204, "estoqueCD": 651, "giro30": 53, "risco": "ok", "marca": "OFF"},
-  {"sku": "Off 117G Baby Gel", "lojas": 1238, "total": 1250, "pct": 99.0, "estoque": 7431, "estoqueCD": 6050, "giro30": 1149, "risco": "ok", "marca": "OFF"},
-  {"sku": "Off 170ml Spray Active", "lojas": 1200, "total": 1250, "pct": 96.0, "estoque": 4483, "estoqueCD": 157, "giro30": 260, "risco": "ok", "marca": "OFF"},
-  {"sku": "Off 100ml Locao Longa Duracao", "lojas": 1110, "total": 1250, "pct": 88.8, "estoque": 3238, "estoqueCD": 222, "giro30": 120, "risco": "ok", "marca": "OFF"},
-  {"sku": "Raid 32,9ml Rfl 45 Noites Family 50%Desc 2°Un", "lojas": 1209, "total": 1250, "pct": 96.7, "estoque": 2465, "estoqueCD": 1048, "giro30": 214, "risco": "ok", "marca": "RAID"},
-  {"sku": "Raid Refil 32,9ml 50%Desc 2°Un", "lojas": 1207, "total": 1250, "pct": 96.6, "estoque": 2464, "estoqueCD": 787, "giro30": 228, "risco": "ok", "marca": "RAID"},
-  {"sku": "Raid Multi Aero 420ml Base Agua Lv+ Pg", "lojas": 1086, "total": 1250, "pct": 86.9, "estoque": 2172, "estoqueCD": 1018, "giro30": 342, "risco": "ok", "marca": "RAID"},
-  {"sku": "Raid Apar 45 Noites + Refil 32,9ml", "lojas": 381, "total": 1250, "pct": 30.5, "estoque": 704, "estoqueCD": 691, "giro30": 95, "risco": "critico", "marca": "RAID"},
-  {"sku": "Raid Apar 45 Noites + Refil 32,9ml Family", "lojas": 360, "total": 1250, "pct": 28.8, "estoque": 664, "estoqueCD": 302, "giro30": 104, "risco": "critico", "marca": "RAID"},
-  {"sku": "Raid Multi Aero 420ml Aqua Protection Ec", "lojas": 194, "total": 1250, "pct": 15.5, "estoque": 331, "estoqueCD": 484, "giro30": 21, "risco": "critico", "marca": "RAID"}
+  {"sku": "Exposis 100ml Ultra Suave S/Perfume", "lojas": 1258, "total": 1265, "pct": 99.4, "estoque": 3456, "estoqueCD": 1544, "giro30": 296, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "Exposis 100ml Inf Gel", "lojas": 1256, "total": 1265, "pct": 99.3, "estoque": 4730, "estoqueCD": 5001, "giro30": 653, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "Exposis 117ml Bebe Gel", "lojas": 1253, "total": 1265, "pct": 99.1, "estoque": 3357, "estoqueCD": 1268, "giro30": 738, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "Exposis 100ml Gel", "lojas": 1252, "total": 1265, "pct": 99.0, "estoque": 3244, "estoqueCD": 998, "giro30": 276, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "Exposis 100ml Aero Extreme", "lojas": 1250, "total": 1265, "pct": 98.8, "estoque": 2763, "estoqueCD": 698, "giro30": 213, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "Exposis 100ml Inf Spray", "lojas": 1228, "total": 1265, "pct": 97.1, "estoque": 4513, "estoqueCD": 22, "giro30": 1928, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "Exposis 100ml Extreme", "lojas": 1226, "total": 1265, "pct": 96.9, "estoque": 2715, "estoqueCD": 518, "giro30": 480, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "Kit Exposis Casa 32,9ml Eletrico Aparelho + Refil", "lojas": 830, "total": 1265, "pct": 65.6, "estoque": 1666, "estoqueCD": 24, "giro30": 371, "risco": "atencao", "marca": "EXPOSIS"},
+  {"sku": "Exposis 32,9ml Eletrico Casa Refil", "lojas": 265, "total": 1265, "pct": 20.9, "estoque": 397, "estoqueCD": 1, "giro30": 42, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "Off 200ml Family Locao Oferta Especial", "lojas": 1262, "total": 1265, "pct": 99.8, "estoque": 20086, "estoqueCD": 244, "giro30": 20601, "risco": "ok", "marca": "OFF"},
+  {"sku": "Off 170ml Spray Family Oferta Especial", "lojas": 1261, "total": 1265, "pct": 99.7, "estoque": 18208, "estoqueCD": 3347, "giro30": 15231, "risco": "ok", "marca": "OFF"},
+  {"sku": "Off Kids Lv200ml Pg117ml", "lojas": 1257, "total": 1265, "pct": 99.4, "estoque": 14007, "estoqueCD": 5460, "giro30": 11913, "risco": "ok", "marca": "OFF"},
+  {"sku": "Aerossol Off 100ml Toque Leve S/Perfume Spray", "lojas": 1252, "total": 1265, "pct": 99.0, "estoque": 5480, "estoqueCD": 1412, "giro30": 492, "risco": "ok", "marca": "OFF"},
+  {"sku": "Off 100G Gel Toque Leve", "lojas": 1252, "total": 1265, "pct": 99.0, "estoque": 4951, "estoqueCD": 827, "giro30": 369, "risco": "ok", "marca": "OFF"},
+  {"sku": "Off 165/170ml Aero", "lojas": 1251, "total": 1265, "pct": 98.9, "estoque": 17849, "estoqueCD": 119, "giro30": 9457, "risco": "ok", "marca": "OFF"},
+  {"sku": "Off 117G Baby Gel", "lojas": 1233, "total": 1265, "pct": 97.5, "estoque": 6718, "estoqueCD": 51, "giro30": 5897, "risco": "ok", "marca": "OFF"},
+  {"sku": "Off 170ml Spray Active", "lojas": 1166, "total": 1265, "pct": 92.2, "estoque": 4195, "estoqueCD": 333, "giro30": 1799, "risco": "ok", "marca": "OFF"},
+  {"sku": "Off 100ml Locao Longa Duracao", "lojas": 1089, "total": 1265, "pct": 86.1, "estoque": 3128, "estoqueCD": 120, "giro30": 828, "risco": "ok", "marca": "OFF"},
+  {"sku": "Raid 32,9ml Rfl 45 Noites Family 50%Desc 2°Un", "lojas": 1058, "total": 1265, "pct": 83.6, "estoque": 2135, "estoqueCD": 265, "giro30": 976, "risco": "ok", "marca": "RAID"},
+  {"sku": "Raid Refil 32,9ml 50%Desc 2°Un", "lojas": 973, "total": 1265, "pct": 76.9, "estoque": 1687, "estoqueCD": 20, "giro30": 875, "risco": "atencao", "marca": "RAID"},
+  {"sku": "Raid Multi Aero 420ml Base Agua Lv+ Pg", "lojas": 958, "total": 1265, "pct": 75.7, "estoque": 2405, "estoqueCD": 119, "giro30": 1468, "risco": "atencao", "marca": "RAID"},
+  {"sku": "Raid Apar 45 Noites + Refil 32,9ml", "lojas": 332, "total": 1265, "pct": 26.2, "estoque": 782, "estoqueCD": 35, "giro30": 507, "risco": "critico", "marca": "RAID"},
+  {"sku": "Raid Multi Aero 420ml Aqua Protection Ec", "lojas": 202, "total": 1265, "pct": 16.0, "estoque": 404, "estoqueCD": 207, "giro30": 138, "risco": "critico", "marca": "RAID"},
+  {"sku": "Raid Apar 45 Noites + Refil 32,9ml Family", "lojas": 192, "total": 1265, "pct": 15.2, "estoque": 336, "estoqueCD": 91, "giro30": 365, "risco": "critico", "marca": "RAID"}
 ];
 
 const SJ_ESTOQUE = [
@@ -12303,7 +12303,7 @@ function renderSJEstoqueBarras(){
 }
 
 
-function setSJEstoqueView(view, btn){ sjEstoqueView = view; estVisao('sj', view, btn, {cobertura:function(){ renderCoberturaSKUBarsUnified('sj-cob-table', SJ_COBERTURA, 'São João (01/11/26)'); }, importancia:function(){ renderSJImpCluster(); }}); }
+function setSJEstoqueView(view, btn){ sjEstoqueView = view; estVisao('sj', view, btn, {cobertura:function(){ renderCoberturaSKUBarsUnified('sj-cob-table', SJ_COBERTURA, 'São João (31/12/26)'); }, importancia:function(){ renderSJImpCluster(); }}); }
 
 /* ═══════════ ACOMPANHAMENTO OLs ═══════════ */
 const OL_DATA = {
@@ -12543,7 +12543,7 @@ function updateNsEstoqueKPIs(){
 function nsEstoqueCobertura(){
     var fsec = document.getElementById('ns-filial-section');
     if(fsec) fsec.style.display = 'none'; // reset filial view
-    renderCoberturaSKUBarsUnified('ns-cob-table', NS_COBERTURA, 'Nissei (12/11/26)');
+    renderCoberturaSKUBarsUnified('ns-cob-table', NS_COBERTURA, 'Nissei (31/12/26)');
     // Add "Ver detalhes por filial" toggle below the SKU table
     var el = document.getElementById('ns-cob-table');
     if(el){
@@ -12567,7 +12567,7 @@ function setNsEstoqueView(view, btn){ nsEstoqueView = view; estVisao('ns', view,
 function setClEstoqueView(view, btn){ clEstoqueView = view; estVisao('cl', view, btn, {cobertura:function(){ renderCoberturaSKUBarsUnified('cl-cob-table', CL_COBERTURA, 'Clamed (Dez/26 até 16/12)'); }, outra:renderClEstoqueBarras}); }
 
 function setPvEstoqueView(view, btn){ pvEstoqueView = view; estVisao('pv', view, btn, {barras:renderPVEstoqueBarras,
-  cobertura:function(){ renderCoberturaSKUBarsUnified('pv-cob-table', PV_COBERTURA, 'Panvel (30/10/26)'); }, importancia:function(){ renderPVImpPublico(); renderPVImpEquip(); }}); }
+  cobertura:function(){ renderCoberturaSKUBarsUnified('pv-cob-table', PV_COBERTURA, 'Panvel (29/12/26)'); }, importancia:function(){ renderPVImpPublico(); renderPVImpEquip(); }}); }
 
 var PV_TIPO_PUBLICO = [
   {tipo:'MISTO TOP', fat_fev:438303.33, fat_mar:343537.10, vol_fev:11301, vol_mar:8002, lojas:366, var_pct:-21.6},
@@ -13378,57 +13378,57 @@ const NS_ESTOQUE_ED = [
 ];
 /* ── Dados de Cobertura por SKU — NISSEI (HB + ED combinados) ── */
 const NS_COBERTURA = [
-  {"sku": "REPELENTE EXPOSIS SPRAY EXTREME 100ML", "lojas": 372, "total": 466, "pct": 79.8, "estoque": 1838, "estoqueCD": 0, "lojasDemanda": 206, "vendaRef": 387, "vendaMesAtual": 119, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS INFANTIL GEL SEM PERFUME 100ML", "lojas": 356, "total": 466, "pct": 76.4, "estoque": 1526, "estoqueCD": 27, "lojasDemanda": 176, "vendaRef": 217, "vendaMesAtual": 69, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "KIT REPELENTE EXPOSIS EXTREME ICARIDINA 100ML+BEBE 117GR", "lojas": 364, "total": 466, "pct": 78.1, "estoque": 1668, "estoqueCD": 0, "lojasDemanda": 97, "vendaRef": 129, "vendaMesAtual": 40, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "KIT REPELENTE EXPOSIS GLICERINA ICARIDINA 100ML+INFANT 52ML", "lojas": 309, "total": 466, "pct": 66.3, "estoque": 1061, "estoqueCD": 0, "lojasDemanda": 142, "vendaRef": 168, "vendaMesAtual": 151, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS AERO EXTREME 100ML", "lojas": 323, "total": 466, "pct": 69.3, "estoque": 1843, "estoqueCD": 4, "lojasDemanda": 129, "vendaRef": 245, "vendaMesAtual": 88, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS GEL 100ML (ESP)", "lojas": 308, "total": 466, "pct": 66.1, "estoque": 1430, "estoqueCD": 17, "lojasDemanda": 144, "vendaRef": 121, "vendaMesAtual": 55, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "KIT REPELENTE EXPOSIS EXTREME 100ML+INFANT 52ML", "lojas": 242, "total": 466, "pct": 51.9, "estoque": 700, "estoqueCD": 20, "lojasDemanda": 166, "vendaRef": 233, "vendaMesAtual": 188, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS ICARIDINA SPRAY 150ML", "lojas": 244, "total": 466, "pct": 52.4, "estoque": 876, "estoqueCD": 49, "lojasDemanda": 108, "vendaRef": 119, "vendaMesAtual": 45, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS BEBE GEL SEM PERFUME 117GR", "lojas": 172, "total": 466, "pct": 36.9, "estoque": 430, "estoqueCD": 10, "lojasDemanda": 86, "vendaRef": 139, "vendaMesAtual": 52, "risco": "critico", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS ULTRASSUAVE 100ML", "lojas": 92, "total": 466, "pct": 19.7, "estoque": 211, "estoqueCD": 4, "lojasDemanda": 41, "vendaRef": 72, "vendaMesAtual": 21, "risco": "critico", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE GLICERINA ICARIDINA AGUA PURIFICADA 100ML", "lojas": 78, "total": 466, "pct": 16.7, "estoque": 171, "estoqueCD": 5, "lojasDemanda": 41, "vendaRef": 74, "vendaMesAtual": 43, "risco": "critico", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS ICARIDINA SPRAY INFANTIL 100ML", "lojas": 50, "total": 466, "pct": 10.7, "estoque": 95, "estoqueCD": 0, "lojasDemanda": 46, "vendaRef": 29, "vendaMesAtual": 12, "risco": "critico", "marca": "EXPOSIS"},
-  {"sku": "DESINFETANTE AERO LYSOFORM ORIGINAL 55ML", "lojas": 79, "total": 466, "pct": 17.0, "estoque": 165, "estoqueCD": 0, "lojasDemanda": 26, "vendaRef": 71, "vendaMesAtual": 38, "risco": "critico", "marca": "LYSOFORM"},
-  {"sku": "REPELENTE OFF AERO 165ML", "lojas": 376, "total": 466, "pct": 80.7, "estoque": 668, "estoqueCD": 11371, "lojasDemanda": 419, "vendaRef": 383, "vendaMesAtual": 268, "risco": "ok", "marca": "OFF"},
-  {"sku": "REPELENTE OFF GEL HIDRAT TOQUE LEVE 100G", "lojas": 244, "total": 466, "pct": 52.4, "estoque": 669, "estoqueCD": 0, "lojasDemanda": 41, "vendaRef": 529, "vendaMesAtual": 160, "risco": "atencao", "marca": "OFF"},
-  {"sku": "REPELENTE OFF GEL BABY 117G", "lojas": 285, "total": 466, "pct": 61.2, "estoque": 406, "estoqueCD": 6123, "lojasDemanda": 367, "vendaRef": 298, "vendaMesAtual": 132, "risco": "atencao", "marca": "OFF"},
-  {"sku": "REPELENTE OFF LOCAO LONGA DURACAO 100ML", "lojas": 54, "total": 466, "pct": 11.6, "estoque": 160, "estoqueCD": 0, "lojasDemanda": 94, "vendaRef": 163, "vendaMesAtual": 56, "risco": "critico", "marca": "OFF"},
-  {"sku": "REPELENTE OFF KIDS LV200ML PG117ML", "lojas": 330, "total": 466, "pct": 70.8, "estoque": 473, "estoqueCD": 10311, "lojasDemanda": 414, "vendaRef": 350, "vendaMesAtual": 93, "risco": "atencao", "marca": "OFF"},
-  {"sku": "REPELENTE OFF LOCAO FAMILY 200ML", "lojas": 351, "total": 466, "pct": 75.3, "estoque": 556, "estoqueCD": 16315, "lojasDemanda": 432, "vendaRef": 319, "vendaMesAtual": 52, "risco": "atencao", "marca": "OFF"},
-  {"sku": "INSETICIDA RAID MULTI BASE DAGUA LV420ML PG300ML", "lojas": 362, "total": 466, "pct": 77.7, "estoque": 763, "estoqueCD": 345, "lojasDemanda": 246, "vendaRef": 558, "vendaMesAtual": 205, "risco": "atencao", "marca": "RAID"},
-  {"sku": "REPELENTE RAID ELETRICO 45 NOITES 2UN 32,9ML CADA", "lojas": 307, "total": 466, "pct": 65.9, "estoque": 438, "estoqueCD": 143, "lojasDemanda": 118, "vendaRef": 151, "vendaMesAtual": 68, "risco": "atencao", "marca": "RAID"},
-  {"sku": "REPELENTE RAID ELETRICO FAMILY 45 NOITES 2UN 32,9ML CADA", "lojas": 217, "total": 466, "pct": 46.6, "estoque": 273, "estoqueCD": 2, "lojasDemanda": 72, "vendaRef": 42, "vendaMesAtual": 17, "risco": "critico", "marca": "RAID"},
-  {"sku": "INSETICIDA  MULTI INSETOS RAID 420ML", "lojas": 189, "total": 466, "pct": 40.6, "estoque": 293, "estoqueCD": 0, "lojasDemanda": 110, "vendaRef": 83, "vendaMesAtual": 31, "risco": "critico", "marca": "RAID"},
-  {"sku": "REPELENTE RAID LIQ ELET REFIL 45 NOITES 32,9ML", "lojas": 79, "total": 466, "pct": 17.0, "estoque": 150, "estoqueCD": 0, "lojasDemanda": 57, "vendaRef": 49, "vendaMesAtual": 25, "risco": "critico", "marca": "RAID"},
-  {"sku": "INSETICIDA RAID MULTI INSETOS OLEO CITRONELA 420ML", "lojas": 130, "total": 466, "pct": 27.9, "estoque": 471, "estoqueCD": 0, "lojasDemanda": 0, "vendaRef": 235, "vendaMesAtual": 117, "risco": "critico", "marca": "RAID"}
+  {"sku": "KIT REPELENTE EXPOSIS EXTREME ICARIDINA 100ML+BEBE 117GR", "lojas": 245, "total": 445, "pct": 55.1, "estoque": 934, "estoqueCD": 0, "giro30": 191, "risco": "atencao", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS AERO EXTREME 100ML", "lojas": 222, "total": 445, "pct": 49.9, "estoque": 928, "estoqueCD": 4, "giro30": 265, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS GEL 100ML (ESP)", "lojas": 214, "total": 445, "pct": 48.1, "estoque": 760, "estoqueCD": 0, "giro30": 199, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS INFANTIL GEL SEM PERFUME 100ML", "lojas": 199, "total": 445, "pct": 44.7, "estoque": 610, "estoqueCD": 0, "giro30": 178, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "KIT REPELENTE EXPOSIS GLICERINA ICARIDINA 100ML+INFANT 52ML", "lojas": 174, "total": 445, "pct": 39.1, "estoque": 429, "estoqueCD": 0, "giro30": 193, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS ICARIDINA SPRAY 150ML", "lojas": 147, "total": 445, "pct": 33.0, "estoque": 392, "estoqueCD": 0, "giro30": 150, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS SPRAY EXTREME 100ML", "lojas": 131, "total": 445, "pct": 29.4, "estoque": 502, "estoqueCD": 0, "giro30": 349, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "KIT REPELENTE EXPOSIS EXTREME 100ML+INFANT 52ML", "lojas": 110, "total": 445, "pct": 24.7, "estoque": 255, "estoqueCD": 0, "giro30": 80, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS BEBE GEL SEM PERFUME 117GR", "lojas": 68, "total": 445, "pct": 15.3, "estoque": 154, "estoqueCD": 2, "giro30": 45, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS ULTRASSUAVE 100ML", "lojas": 60, "total": 445, "pct": 13.5, "estoque": 121, "estoqueCD": 0, "giro30": 31, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS ICARIDINA SPRAY INFANTIL 100ML", "lojas": 29, "total": 445, "pct": 6.5, "estoque": 52, "estoqueCD": 0, "giro30": 12, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "DESINFETANTE AERO LYSOFORM ORIGINAL 55ML", "lojas": 57, "total": 445, "pct": 12.8, "estoque": 106, "estoqueCD": 1, "giro30": 37, "risco": "critico", "marca": "LYSOFORM"},
+  {"sku": "REPELENTE OFF AERO 165ML", "lojas": 381, "total": 445, "pct": 85.6, "estoque": 3690, "estoqueCD": 644, "giro30": 7118, "risco": "ok", "marca": "OFF"},
+  {"sku": "REPELENTE OFF KIDS LV200ML PG117ML", "lojas": 372, "total": 445, "pct": 83.6, "estoque": 4062, "estoqueCD": 0, "giro30": 5462, "risco": "ok", "marca": "OFF"},
+  {"sku": "REPELENTE OFF GEL BABY 117G", "lojas": 367, "total": 445, "pct": 82.5, "estoque": 1242, "estoqueCD": 2122, "giro30": 2479, "risco": "ok", "marca": "OFF"},
+  {"sku": "REPELENTE OFF LOCAO FAMILY 200ML", "lojas": 278, "total": 445, "pct": 62.5, "estoque": 3394, "estoqueCD": 0, "giro30": 11201, "risco": "atencao", "marca": "OFF"},
+  {"sku": "REPELENTE OFF GEL HIDRAT TOQUE LEVE 100G", "lojas": 130, "total": 445, "pct": 29.2, "estoque": 301, "estoqueCD": 0, "giro30": 123, "risco": "critico", "marca": "OFF"},
+  {"sku": "REPELENTE OFF SPRAY TOQUE LEVE 100ML", "lojas": 49, "total": 445, "pct": 11.0, "estoque": 97, "estoqueCD": 5, "giro30": 26, "risco": "critico", "marca": "OFF"},
+  {"sku": "REPELENTE OFF LOCAO LONGA DURACAO 100ML", "lojas": 27, "total": 445, "pct": 6.1, "estoque": 108, "estoqueCD": 0, "giro30": 26, "risco": "critico", "marca": "OFF"},
+  {"sku": "INSETICIDA RAID MULTI BASE DAGUA LV420ML PG300ML", "lojas": 170, "total": 445, "pct": 38.2, "estoque": 312, "estoqueCD": 1, "giro30": 519, "risco": "critico", "marca": "RAID"},
+  {"sku": "REPELENTE RAID ELETRICO 45 NOITES 2UN 32,9ML CADA", "lojas": 160, "total": 445, "pct": 36.0, "estoque": 224, "estoqueCD": 0, "giro30": 258, "risco": "critico", "marca": "RAID"},
+  {"sku": "REPELENTE RAID ELETRICO FAMILY 45 NOITES 2UN 32,9ML CADA", "lojas": 127, "total": 445, "pct": 28.5, "estoque": 155, "estoqueCD": 1, "giro30": 85, "risco": "critico", "marca": "RAID"},
+  {"sku": "INSETICIDA RAID MULTI INSETOS OLEO CITRONELA 420ML", "lojas": 119, "total": 445, "pct": 26.7, "estoque": 384, "estoqueCD": 0, "giro30": 195, "risco": "critico", "marca": "RAID"},
+  {"sku": "INSETICIDA  MULTI INSETOS RAID 420ML", "lojas": 100, "total": 445, "pct": 22.5, "estoque": 165, "estoqueCD": 0, "giro30": 92, "risco": "critico", "marca": "RAID"},
+  {"sku": "REPELENTE RAID LIQ ELET REFIL 45 NOITES 32,9ML", "lojas": 55, "total": 445, "pct": 12.4, "estoque": 91, "estoqueCD": 0, "giro30": 36, "risco": "critico", "marca": "RAID"}
 ];
 
 /* ── Dados de Cobertura por SKU — PANVEL (usa lojas/totalLojas reais) ── */
 const PV_COBERTURA = [
-  {"sku": "REPELENTE EXPOSIS GEL INFANTIL 100 ML", "lojas": 655, "total": 673, "mix": 670, "pct": 97.3, "estoque": 2520, "cdEDS": 391, "cdPRN": 0, "diasSemVendaMed": 102.0, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS INFANTIL SPRAY 100ML", "lojas": 654, "total": 673, "mix": 659, "pct": 97.2, "estoque": 2611, "cdEDS": 471, "cdPRN": 568, "diasSemVendaMed": 59.0, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS ICARIDINA AERO 100ML", "lojas": 650, "total": 673, "mix": 654, "pct": 96.6, "estoque": 2595, "cdEDS": 302, "cdPRN": 287, "diasSemVendaMed": 158.0, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS EXTREME SPRAY 100ML", "lojas": 572, "total": 673, "mix": 580, "pct": 85.0, "estoque": 2390, "cdEDS": 372, "cdPRN": 269, "diasSemVendaMed": 49.0, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS GEL 100ML", "lojas": 564, "total": 673, "mix": 568, "pct": 83.8, "estoque": 2321, "cdEDS": 137, "cdPRN": 88, "diasSemVendaMed": 143.0, "risco": "ok", "marca": "EXPOSIS"},
-  {"sku": "REPELENTE EXPOSIS GEL BEBÊ 117 ML", "lojas": 520, "total": 673, "mix": 527, "pct": 77.3, "estoque": 1007, "cdEDS": 284, "cdPRN": 236, "diasSemVendaMed": 91.0, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REPEL ELETR EXPOSIS AP + REF 32,9ML", "lojas": 450, "total": 673, "mix": 455, "pct": 66.9, "estoque": 1266, "cdEDS": 83, "cdPRN": 122, "diasSemVendaMed": 196.0, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REP EXPOSIS ULTRA SUAVE SPRAY 100ML", "lojas": 445, "total": 673, "mix": 450, "pct": 66.1, "estoque": 1182, "cdEDS": 71, "cdPRN": 80, "diasSemVendaMed": 114.0, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REPE ELET EXPOSIS REF 32,9ML", "lojas": 366, "total": 673, "mix": 369, "pct": 54.4, "estoque": 1039, "cdEDS": 0, "cdPRN": 5, "diasSemVendaMed": 208.0, "risco": "atencao", "marca": "EXPOSIS"},
-  {"sku": "REPEL EXPOS SPRAY 150ML", "lojas": 118, "total": 673, "mix": 121, "pct": 17.5, "estoque": 477, "cdEDS": 57, "cdPRN": 44, "diasSemVendaMed": 84.0, "risco": "critico", "marca": "EXPOSIS"},
-  {"sku": "REP OFF FAMILY LOÇÃO 200ML OFERTA ESP", "lojas": 665, "total": 673, "mix": 669, "pct": 98.8, "estoque": 3215, "cdEDS": 1270, "cdPRN": 399, "diasSemVendaMed": 29.0, "risco": "ok", "marca": "OFF"},
-  {"sku": "REPELENTE OFF SPRAY OFERTA ESP 170 ML", "lojas": 665, "total": 673, "mix": 669, "pct": 98.8, "estoque": 3728, "cdEDS": 3191, "cdPRN": 2122, "diasSemVendaMed": 20.0, "risco": "ok", "marca": "OFF"},
-  {"sku": "REP OFF GEL TOQUE LEVE 100G", "lojas": 661, "total": 673, "mix": 664, "pct": 98.2, "estoque": 4202, "cdEDS": 616, "cdPRN": 306, "diasSemVendaMed": 185.0, "risco": "ok", "marca": "OFF"},
-  {"sku": "REP OFF TOQUE LEVE SPRAY 100ML", "lojas": 661, "total": 673, "mix": 665, "pct": 98.2, "estoque": 2251, "cdEDS": 368, "cdPRN": 255, "diasSemVendaMed": 186.0, "risco": "ok", "marca": "OFF"},
-  {"sku": "OFF KIDS LOCAO 200ML", "lojas": 660, "total": 673, "mix": 666, "pct": 98.1, "estoque": 3345, "cdEDS": 1522, "cdPRN": 860, "diasSemVendaMed": 25.0, "risco": "ok", "marca": "OFF"},
-  {"sku": "REPELENTE OFF BABY LOÇÃO 117ML", "lojas": 645, "total": 673, "mix": 659, "pct": 95.8, "estoque": 1404, "cdEDS": 910, "cdPRN": 422, "diasSemVendaMed": 28.0, "risco": "ok", "marca": "OFF"},
-  {"sku": "OFF AEROSOL 165ML", "lojas": 602, "total": 673, "mix": 618, "pct": 89.5, "estoque": 2468, "cdEDS": 682, "cdPRN": 617, "diasSemVendaMed": 28.0, "risco": "ok", "marca": "OFF"},
-  {"sku": "REP LC OFF ACTIVE LOTION 100ML", "lojas": 236, "total": 673, "mix": 237, "pct": 35.1, "estoque": 810, "cdEDS": 496, "cdPRN": 32, "diasSemVendaMed": 188.0, "risco": "critico", "marca": "OFF"},
-  {"sku": "REFIL REP ELET RAID FAMILY 2UN 32,9ML", "lojas": 589, "total": 673, "mix": 592, "pct": 87.5, "estoque": 1436, "cdEDS": 185, "cdPRN": 119, "diasSemVendaMed": 156.0, "risco": "ok", "marca": "RAID"},
-  {"sku": "REPELENTE ELETRICO RAID REFIL 32,9ML", "lojas": 583, "total": 673, "mix": 586, "pct": 86.6, "estoque": 1675, "cdEDS": 121, "cdPRN": 79, "diasSemVendaMed": 198.0, "risco": "ok", "marca": "RAID"},
-  {"sku": "REPELENTE ELETRI RAID FAMILY APARELHO", "lojas": 582, "total": 673, "mix": 584, "pct": 86.5, "estoque": 1615, "cdEDS": 428, "cdPRN": 246, "diasSemVendaMed": 175.0, "risco": "ok", "marca": "RAID"},
-  {"sku": "REPELENTE ELETRI RAID APAR+RF 32,9ML", "lojas": 580, "total": 673, "mix": 584, "pct": 86.2, "estoque": 1811, "cdEDS": 354, "cdPRN": 180, "diasSemVendaMed": 172.0, "risco": "ok", "marca": "RAID"}
+  {"sku": "REPELENTE EXPOSIS GEL INFANTIL 100 ML", "lojas": 657, "total": 684, "pct": 96.1, "estoque": 2102, "estoqueCD": 642, "giro30": 673, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS ICARIDINA AERO 100ML", "lojas": 637, "total": 684, "pct": 93.1, "estoque": 2194, "estoqueCD": 87, "giro30": 599, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS INFANTIL SPRAY 100ML", "lojas": 597, "total": 684, "pct": 87.3, "estoque": 1783, "estoqueCD": 954, "giro30": 969, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS EXTREME SPRAY 100ML", "lojas": 560, "total": 684, "pct": 81.9, "estoque": 1897, "estoqueCD": 696, "giro30": 888, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS GEL 100ML", "lojas": 554, "total": 684, "pct": 81.0, "estoque": 2055, "estoqueCD": 180, "giro30": 401, "risco": "ok", "marca": "EXPOSIS"},
+  {"sku": "REPEL ELETR EXPOSIS AP + REF 32,9ML", "lojas": 455, "total": 684, "pct": 66.5, "estoque": 1158, "estoqueCD": 108, "giro30": 224, "risco": "atencao", "marca": "EXPOSIS"},
+  {"sku": "REP EXPOSIS ULTRA SUAVE SPRAY 100ML", "lojas": 433, "total": 684, "pct": 63.3, "estoque": 1036, "estoqueCD": 200, "giro30": 370, "risco": "atencao", "marca": "EXPOSIS"},
+  {"sku": "REPELENTE EXPOSIS GEL BEBÊ 117 ML", "lojas": 374, "total": 684, "pct": 54.7, "estoque": 654, "estoqueCD": 96, "giro30": 560, "risco": "atencao", "marca": "EXPOSIS"},
+  {"sku": "REPE ELET EXPOSIS REF 32,9ML", "lojas": 342, "total": 684, "pct": 50.0, "estoque": 908, "estoqueCD": 1, "giro30": 98, "risco": "atencao", "marca": "EXPOSIS"},
+  {"sku": "REPEL EXPOS SPRAY 150ML", "lojas": 105, "total": 684, "pct": 15.4, "estoque": 347, "estoqueCD": 6, "giro30": 156, "risco": "critico", "marca": "EXPOSIS"},
+  {"sku": "REP OFF GEL TOQUE LEVE 100G", "lojas": 637, "total": 684, "pct": 93.1, "estoque": 3349, "estoqueCD": 288, "giro30": 736, "risco": "ok", "marca": "OFF"},
+  {"sku": "REPELENTE OFF SPRAY OFERTA ESP 170 ML", "lojas": 607, "total": 684, "pct": 88.7, "estoque": 3041, "estoqueCD": 4532, "giro30": 3145, "risco": "ok", "marca": "OFF"},
+  {"sku": "OFF KIDS LOCAO 200ML", "lojas": 584, "total": 684, "pct": 85.4, "estoque": 2448, "estoqueCD": 2418, "giro30": 1986, "risco": "ok", "marca": "OFF"},
+  {"sku": "REPELENTE OFF SPRAY TOQUE LEVE 100ML", "lojas": 568, "total": 684, "pct": 83.0, "estoque": 1647, "estoqueCD": 291, "giro30": 748, "risco": "ok", "marca": "OFF"},
+  {"sku": "REP OFF FAMILY LOÇÃO 200ML OFERTA ESP", "lojas": 546, "total": 684, "pct": 79.8, "estoque": 1879, "estoqueCD": 1290, "giro30": 2158, "risco": "atencao", "marca": "OFF"},
+  {"sku": "OFF AEROSOL 165ML", "lojas": 438, "total": 684, "pct": 64.0, "estoque": 1359, "estoqueCD": 1433, "giro30": 1831, "risco": "atencao", "marca": "OFF"},
+  {"sku": "REP LC OFF ACTIVE LOTION 100ML", "lojas": 212, "total": 684, "pct": 31.0, "estoque": 597, "estoqueCD": 241, "giro30": 307, "risco": "critico", "marca": "OFF"},
+  {"sku": "REPELENTE OFF BABY LOÇÃO 117ML", "lojas": 154, "total": 684, "pct": 22.5, "estoque": 257, "estoqueCD": 912, "giro30": 1074, "risco": "critico", "marca": "OFF"},
+  {"sku": "REFIL REP ELET RAID FAMILY 2UN 32,9ML", "lojas": 579, "total": 684, "pct": 84.6, "estoque": 1288, "estoqueCD": 308, "giro30": 376, "risco": "ok", "marca": "RAID"},
+  {"sku": "REPELENTE ELETRICO RAID REFIL 32,9ML", "lojas": 577, "total": 684, "pct": 84.4, "estoque": 1581, "estoqueCD": 101, "giro30": 223, "risco": "ok", "marca": "RAID"},
+  {"sku": "REPELENTE ELETRI RAID APAR+RF 32,9ML", "lojas": 524, "total": 684, "pct": 76.6, "estoque": 1534, "estoqueCD": 200, "giro30": 850, "risco": "atencao", "marca": "RAID"},
+  {"sku": "REPELENTE ELETRI RAID FAMILY APARELHO", "lojas": 523, "total": 684, "pct": 76.5, "estoque": 1298, "estoqueCD": 408, "giro30": 711, "risco": "atencao", "marca": "RAID"}
 ];
 /* ═══ SELL IN PASSWORD ═══ */
 // Variáveis já declaradas no início
