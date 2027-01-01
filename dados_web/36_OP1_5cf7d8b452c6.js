@@ -280,7 +280,7 @@ function iqShareMontar(){
 }
 /* share só no One Page: iqShareMontar não é mais chamado na visão detalhada */
 var OP1_COB_CLIS = ['saojoao','nissei','panvel','clamed','araujo'];
-var OP1_COB_FONTE = {saojoao:{arr:['SJ_COBERTURA'], car:['SJC_COBERTURA'], ref:'31/12/26'}, nissei:{arr:['NS_COBERTURA'], ref:'31/12/26'}, panvel:{arr:['PV_COBERTURA'], ref:'29/12/26'}, clamed:{arr:['CL_COBERTURA'], ref:'Dez/26 até 16/12'}, araujo:{arr:['ARA_COBERTURA'], ref:'29/05/26 (venda Mai/26)'}};
+var OP1_COB_FONTE = {saojoao:{arr:['SJ_COBERTURA'], car:['SJC_COBERTURA'], ref:'01/01/27'}, nissei:{arr:['NS_COBERTURA'], ref:'01/01/27'}, panvel:{arr:['PV_COBERTURA'], ref:'30/12/26'}, clamed:{arr:['CL_COBERTURA'], ref:'Dez/26 até 16/12'}, araujo:{arr:['ARA_COBERTURA'], ref:'29/05/26 (venda Mai/26)'}};
 var OP1_COB_COR = {'OFF!':'#1D4ED8', 'EXPOSIS':'#14B8A6', 'RAID':'#F59E0B', 'GLADE':'#A855F7', 'LYSOFORM':'#EC4899', 'PATO':'#84CC16'};
 function op1CobSrc(X){
   if(OP1_COB_CLIS.indexOf(X.cli)<0) return null;
@@ -448,7 +448,7 @@ function op1CobCharts(S){
 /* ═══ fim OP1 cobertura por loja ═══ */
 /* mês parcial do Sell Out: fica fora das comparações e aparece à parte. Fecha sozinho: quando a data do parcial do cliente
    (ate / SO_PARCIAL_CLI) chega ao último dia do mês, SO_PARCIAL.mes = -1 e o mês entra como fechado. Mês novo: trocar mes e ate. */
-var SO_PARCIAL = {mes:11, ate:'30/12'};
+var SO_PARCIAL = {mes:11, ate:'31/12'};
 var SO_PARCIAL_CLI = {'clamed': '16/12', 'ddgaucha': '29/12'}; /* data do parcial por cliente (valor do seletor do Sell Out) quando difere da geral */
 (function(){ if(typeof SO_PARCIAL==='undefined'||!SO_PARCIAL) return; var g=SO_PARCIAL.ate; /* SO_PARCIAL.ate = data do cliente selecionado; ateG = data geral */
   Object.defineProperty(SO_PARCIAL,'ateG',{value:g}); Object.defineProperty(SO_PARCIAL,'ate',{get:function(){ var s=document.getElementById('sellout-client-selector'), v=s&&s.value; return (v&&SO_PARCIAL_CLI[v])||g; }}); })();
