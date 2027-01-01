@@ -31,7 +31,7 @@ function op1Ctx(){
     var NSx = op1G('NS'), N = NSx && (NSx[sub]||NSx.total);
     rec = N ? N.rec : null; vol = N ? N.vol : null;
     subNome = sub==='andre' ? 'Jhonatam' : sub==='edmar' ? 'Edmar' : 'Total';
-    var keep = sub==='andre' ? ['OFF!','EXPOSIS'] : sub==='edmar' ? ['RAID'] : null;
+    var keep = sub==='andre' ? ['OFF!','EXPOSIS'] : sub==='edmar' ? ['RAID','LYSOFORM'] : null;
     if(keep && SO.nissei){ brands = SO.nissei.brands.filter(function(b){ return keep.indexOf(b.marca)>=0; }); est = SO.nissei.est.filter(function(e){ return keep.indexOf(e.marca)>=0; }); }
   } else {
     var S = (typeof opKpiSrc==='function') ? opKpiSrc() : {};
@@ -54,7 +54,8 @@ function op1Ctx(){
     var _ano = _p.reduce(function(s,v){ return s+(v||0); },0)*(1+_g), _ytd = 0; jbp = [];
     for(var _i=0;_i<10;_i++){ jbp.push(_r[_i]||0); _ytd += _r[_i]||0; }
     var _w = (_p[10]||0)+(_p[11]||0), _rest = _ano-_ytd; jbp.push(_w>0?_rest*(_p[10]||0)/_w:_rest/2); jbp.push(_w>0?_rest*(_p[11]||0)/_w:_rest/2);
-    jbpFonte = 'projeção JBP: ano +'+Math.round(_g*100)+'% vs 2025; Jan–Out = realizado, a diferença para a meta fica em Nov/Dez'; }
+    jbpFonte = 'projeção JBP: ano +'+Math.round(_g*100)+'% vs 2025; Jan–Out = realizado, a diferença para a meta fica em Nov/Dez';
+    if(_r[11] && !soParcialDe(_r)){ jbp = _p.map(function(v){ return (v||0)*(1+_g); }); jbpFonte = 'projeção JBP: ano +'+Math.round(_g*100)+'% vs 2025, mês a mês sobre 2025'; } }   /* ano fechado: meta mensal = 2025 × (1+meta) */
   if(!jbp && cli==='araujo' && sub==='total' && metric==='val' && typeof ARAUJO_JBP!=='undefined' && ARAUJO_JBP.perfumaria && ARAUJO_JBP.conveniencia){ /* jbp araujo total */
     jbp = ARAUJO_JBP.perfumaria.map(function(v,i){ return (v||0) + (ARAUJO_JBP.conveniencia[i]||0); });
     jbpFonte = 'JBP oficial Perfumaria + JBP oficial Conveniência (planilhas Template One Page JBP, aba Resultados JBP)'; }
@@ -63,7 +64,7 @@ function op1Ctx(){
   return {cli:cli, sub:sub, nome:OP1_NOME[cli]||cli, subNome:subNome, M:metric==='val'?rec:vol, metric:metric, jbp:jbp, jbpFonte:jbpFonte,
           skuMetric:so.metric||'val', brands:brands, est:est, key:cli+(sub&&sub!=='total'?'-'+sub:''),
           /* período real da quebra por marca/SKU e do estoque (14/12/2026): a planilha de sell out por SKU pode estar atrás do total do cliente */
-          bRef:(so.ref||(typeof SO_OP!=='undefined'?SO_OP.ref:null)), estRef:so.estRef||null, est25:so.est25||null, ytdLbl:(so.ytd&&/Dez/.test(so.ytd))?so.ytd:null};
+          bRef:(so.ref||(typeof SO_OP!=='undefined'?SO_OP.ref:null)), estRef:so.estRef||null, est25:so.est25||null, ytdLbl:(so.ytd&&/\d+\/Dez/.test(so.ytd))?so.ytd:null, mesLbl:so.mesLbl||null};
 }
 
 /* formatos */
@@ -84,10 +85,17 @@ function op1Chart(id,cfg){ if(OP1.charts[id]){ try{OP1.charts[id].destroy();}cat
 var op1LinePlugin = {id:'op1line', afterDatasetsDraw:function(ch){
   var o = ch.options.plugins.op1line; if(!o) return;
   var ctx = ch.ctx, meta = ch.getDatasetMeta(o.ds); ctx.save(); ctx.font = '700 10px Inter, Arial'; ctx.textAlign = 'center';
-  (o.labels||[]).forEach(function(t,i){ if(t==null || !t.t || ch.data.datasets[o.ds].data[i]==null) return; var p = meta.data[i]; if(!p || isNaN(p.y)) return; ctx.fillStyle = t.c; ctx.fillText(t.t, p.x, p.y-9); });
-  if(o.v25 && OP1.fmtK && ch.isDatasetVisible(0)){ var m0 = ch.getDatasetMeta(0); ctx.font = '600 9px Inter, Arial'; ctx.fillStyle = OP1_C.y25;   /* valores de 2025 (pedido 10/12) */
-    (ch.data.datasets[0].data||[]).forEach(function(v,i){ var p = m0.data[i]; if(v==null || !p || isNaN(p.y)) return; ctx.textAlign = i===11 ? 'right' : 'center'; ctx.fillText(OP1.fmtK(v), i===11 ? p.x+8 : p.x, Math.min(p.y+14, ch.chartArea.bottom-3)); }); }
-  if(o.parc){ var _q = o.parc.i, _a = meta.data[_q], _b = ch.getDatasetMeta(2).data[_q]; ctx.font = '700 10px Inter, Arial'; ctx.fillStyle = OP1_C.y26; ctx.textAlign = _q===11 ? 'right' : 'center'; var _dx = _q===11 ? 8 : 0;
+  /* 2025 e 2026 em lados opostos da linha; perto do eixo os dois vão para cima, empilhados (01/01/2027) */
+  var m0 = ch.getDatasetMeta(0), d0 = ch.data.datasets[0].data||[], d6 = ch.data.datasets[o.ds].data||[], see0 = o.v25 && OP1.fmtK && ch.isDatasetVisible(0), see6 = ch.isDatasetVisible(o.ds), fim = ch.chartArea.bottom-3;
+  var esc = function(s,x,y,c,f){ ctx.font=f; ctx.lineWidth=3; ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineJoin='round'; ctx.strokeText(s,x,y); ctx.fillStyle=c; ctx.fillText(s,x,y); };
+  d0.forEach(function(v0,i){ var p0 = m0.data[i], p6 = meta.data[i], t = (o.labels||[])[i];
+    var A = (see6 && t && t.t && d6[i]!=null && p6 && !isNaN(p6.y)) ? [{s:t.t, c:t.c, f:'700 10px Inter, Arial'}] : []; if(A.length && o.v26) A.push({s:OP1.fmtK(d6[i]), c:OP1_C.y26, f:'700 9.5px Inter, Arial'});
+    var B = (see0 && v0!=null && p0 && !isNaN(p0.y)) ? [{s:OP1.fmtK(v0), c:OP1_C.y25, f:'600 9px Inter, Arial'}] : []; if(!A.length && !B.length) return;
+    var y6 = A.length ? p6.y : 1e9, y0 = B.length ? p0.y : 1e9, cima = y6<=y0 ? A : B, baixo = y6<=y0 ? B : A, yc = Math.min(y6,y0), yb = Math.max(y6,y0), x = (p6||p0).x;
+    if(baixo.length && yb+3+11*baixo.length>fim){ if(yb-yc>15+11*baixo.length) baixo.forEach(function(L,k){ esc(L.s, x, yb-9-11*k, L.c, L.f); }); else cima = baixo.concat(cima); baixo = []; }
+    cima.forEach(function(L,k){ esc(L.s, x, yc-9-11*k, L.c, L.f); }); baixo.slice().reverse().forEach(function(L,k){ esc(L.s, x, yb+14+11*k, L.c, L.f); });
+  });
+  if(o.parc){ var _q = o.parc.i, _a = meta.data[_q], _b = ch.getDatasetMeta(2).data[_q]; ctx.font = '700 10px Inter, Arial'; ctx.fillStyle = OP1_C.y26; ctx.textAlign = 'center'; var _dx = 0;
     if(_a && !isNaN(_a.y) && ch.isDatasetVisible(o.ds)) ctx.fillText(o.parc.t, _a.x+_dx, _a.y+15); if(_b && !isNaN(_b.y) && ch.isDatasetVisible(2)) { var _c = o.v25 && ch.isDatasetVisible(0) && ch.getDatasetMeta(0).data[_q], _yp = _b.y-9; if(_c && !isNaN(_c.y) && Math.abs(_yp-(_c.y+14))<11) _yp = _b.y+15;   /* desvia do valor de 2025 */ ctx.fillText(o.parc.p, _b.x+_dx, _yp); } }
   ctx.restore();
 }, beforeDatasetsDraw:function(ch){
@@ -368,7 +376,7 @@ function op1CobHtml(X, S){
   var tile = function(l, v, c, s){ return '<div class="op1-mb"><div class="op1-ml">'+l+'</div><div class="op1-mv" style="color:'+c+'">'+v+'</div><div class="op1-ms">'+s+'</div></div>'; };
   h += '<div class="op1-row" style="grid-template-columns:repeat(5,1fr);">'
      + tile('Cobertura média', cobPond==null?'n/d':op1Num(cobPond,1)+'%', cobPond==null?OP1_C.mut:corPct(cobPond), 'das lojas com estoque · '+(sg>0?'ponderada pela '+S.vendaLbl:'média dos SKUs ativos'))
-     + tile('SKUs em ≥ 90% das lojas', n90+' de '+A.length, OP1_C.pos, 'SKUs ativos bem distribuídos')
+     + tile('SKUs em ≥ 90% das lojas', n90+' de '+A.length, n90>=A.length*0.7?OP1_C.pos:n90>=A.length*0.3?OP1_C.or:OP1_C.neg, n90?'SKUs ativos bem distribuídos':'nenhum SKU ativo bem distribuído')
      + tile('SKUs abaixo de 50%', String(n50.length), n50.length?OP1_C.neg:OP1_C.pos, n50.length?'precisam de positivação':'nenhum SKU mal distribuído')
      + tile('Lojas sem o SKU', op1Num(vagas), vagas?OP1_C.or:OP1_C.pos, 'vagas SKU × loja · '+(poss?op1Num(vagas/poss*100,1):'0')+'% do possível')
      + (S.modo==='doh' ? tile('Dias de estoque em loja', dohL==null?'n/d':op1Num(dohL)+' dias', OP1_C.navy, dohC==null?'':'com CD: '+op1Num(dohC)+' dias · '+S.vendaLbl+' '+op1Num(sg)+' un')
@@ -497,29 +505,35 @@ function op1Render(){
   var mesRef = OP1_MES[mRef]+'/26', ytdLbl = 'Jan–'+OP1_MES[mRef], nxt = OP1_MES[(mRef+1)%12]+'/'+(mRef===11?'27':'26');
   var jY = 0, jAno = 0; if(X.jbp){ for(var _j=0;_j<=last;_j++) jY += X.jbp[_j]||0; X.jbp.forEach(function(v){ jAno += v||0; }); } var gJ = (X.jbp && jY>0) ? ytd26/jY-1 : null, gJm = (X.jbp && X.jbp[last]>0) ? a26[last]/X.jbp[last]-1 : null;
   var jAnoP = (X.jbp && jAno>0) ? ano26/jAno-1 : null;
+  var fech = last===11, g4 = g3;   /* ano fechado: sem projeção */
   var titulo = 'One Page SC Johnson & '+X.nome+(X.subNome && X.subNome!=='Total' ? ' – '+X.subNome : '')+' – '+mesRef;
   var un = X.metric==='val' ? 'R$' : 'unidades';
 
   var h = '';
   h += '<div class="op1-hdr"><div class="op1-hdr-t">'+titulo+'</div><div class="op1-hdr-s">Sell out '+un+' · '+ytdLbl+'/26 vs '+ytdLbl+'/25 · referência '+mesRef+(parc?' · <b style="color:#F59E0B;">'+OP1_MES[parc.i]+'/26 parcial até '+SO_PARCIAL.ate+'</b> à parte':'')+'</div></div><div class="op1-stripe"></div>';
 
+  var s2_26=0, s2_25=0; for(var _s=6;_s<12;_s++){ s2_26+=a26[_s]||0; s2_25+=a25[_s]; } var gS2 = s2_25>0 ? s2_26/s2_25-1 : null;
+  var _mb = function(t,v,s){ return '<div class="op1-mb"><div class="op1-ml">'+t+'</div><div class="op1-mv" style="color:'+op1Cor(v)+'">'+op1Pct(v)+'</div><div class="op1-ms">'+s+'</div></div>'; };
   /* 2 · Sell-out Total */
-  h += op1Sec('Sell-out Total – 2026 vs 2025');
+  h += op1Sec('Sell-out Total – 2026 vs 2025'+(fech?' · ano fechado':''));
   h += '<div class="op1-row" style="grid-template-columns:3fr 1.15fr;">'
-     + '<div class="card op1-card"><div style="position:relative;height:280px;"><canvas id="op1-tot"></canvas></div></div>'
+     + '<div class="card op1-card" style="display:flex;flex-direction:column;"><div style="position:relative;flex:1 1 330px;min-height:330px;"><canvas id="op1-tot" style="position:absolute;inset:0;"></canvas></div></div>'
      + '<div class="card op1-card"><div style="position:relative;height:200px;"><canvas id="op1-ano"></canvas></div>'
-       + '<div class="op1-mini"><div class="op1-mb"><div class="op1-ml">YTD vs 2025</div><div class="op1-mv" style="color:'+op1Cor(g)+'">'+op1Pct(g)+'</div><div class="op1-ms">'+ytdLbl+'</div></div>'
+       + '<div class="op1-mini">'
+       + (fech ? _mb('Ano vs 2025', g, op1Val(X.metric,ytd26))+_mb('Dezembro vs Dez/25', gMes, op1Val(X.metric,a26[11]))+_mb('4º tri vs 4º tri/25', g3, op1Val(X.metric,q3_26))
+           + (X.jbp ? _mb('Ano vs meta JBP', gJ, 'meta '+op1Val(X.metric,jY)) : _mb('2º sem. vs 2º sem./25', gS2, op1Val(X.metric,s2_26)))
+         : '<div class="op1-mb"><div class="op1-ml">YTD vs 2025</div><div class="op1-mv" style="color:'+op1Cor(g)+'">'+op1Pct(g)+'</div><div class="op1-ms">'+ytdLbl+'</div></div>'
        + '<div class="op1-mb"><div class="op1-ml">Ano proj. vs 2025</div><div class="op1-mv" style="color:'+op1Cor(gAno)+'">'+op1Pct(gAno)+'</div><div class="op1-ms">'+pjLbl+'</div></div>'
        + (X.jbp ? '<div class="op1-mb"><div class="op1-ml">Ano proj. vs JBP</div><div class="op1-mv" style="color:'+op1Cor(jAnoP)+'">'+op1Pct(jAnoP)+'</div><div class="op1-ms">meta ano '+op1Val(X.metric,jAno)+'</div></div>' : '')
-       + (X.jbp ? '<div class="op1-mb"><div class="op1-ml">vs Meta JBP YTD</div><div class="op1-mv" style="color:'+op1Cor(gJ)+'">'+op1Pct(gJ)+'</div><div class="op1-ms">meta '+op1Val(X.metric,jY)+'</div></div>' : '')
+       + (X.jbp ? '<div class="op1-mb"><div class="op1-ml">vs Meta JBP YTD</div><div class="op1-mv" style="color:'+op1Cor(gJ)+'">'+op1Pct(gJ)+'</div><div class="op1-ms">meta '+op1Val(X.metric,jY)+'</div></div>' : ''))
        + '</div></div>'
      + '</div>';
-  var tTxt = 'No YTD '+OP1_MESX[mRef]+', '+(X.cli==='saojoao'?'a ':'a ')+'<b>'+X.nome+(X.subNome&&X.subNome!=='Total'?' ('+(X.cli==='saojoao'?'compradora ':X.cli==='araujo'?'setor ':'comprador ')+X.subNome+')':'')+'</b> registra '
-    + (g==null?'variação n/d':(g<0?'queda de <b style="color:'+OP1_C.neg+'">'+op1Pct(g)+'</b>':'crescimento de <b style="color:'+OP1_C.pos+'">'+op1Pct(g)+'</b>'))+' vs. LYTD ('+(ytd26-ytd25<0?'gap de ':'ganho de ')+'<b>'+op1Val(X.metric,ytd26-ytd25)+'</b>). '
+  var tTxt = (fech ? 'No ano de 2026, ' : 'No YTD '+OP1_MESX[mRef]+', ')+(X.cli==='saojoao'?'a ':'a ')+'<b>'+X.nome+(X.subNome&&X.subNome!=='Total'?' ('+(X.cli==='saojoao'?'compradora ':X.cli==='araujo'?'setor ':'comprador ')+X.subNome+')':'')+'</b> registra '
+    + (g==null?'variação n/d':(g<0?'queda de <b style="color:'+OP1_C.neg+'">'+op1Pct(g)+'</b>':'crescimento de <b style="color:'+OP1_C.pos+'">'+op1Pct(g)+'</b>'))+(fech?' vs. 2025 (':' vs. LYTD (')+(ytd26-ytd25<0?'gap de ':'ganho de ')+'<b>'+op1Val(X.metric,ytd26-ytd25)+'</b>). '
     + 'Em '+OP1_MESX[mRef]+', '+(gMes==null?'sem base de comparação':(gMes<0?'queda de <b style="color:'+OP1_C.neg+'">'+op1Pct(gMes,0)+'</b>':'crescimento de <b style="color:'+OP1_C.pos+'">'+op1Pct(gMes,0)+'</b>'))+' vs. '+OP1_MES[mRef]+'/25'
     + (g3!=null?'; nos últimos 3 meses, <b style="color:'+op1Cor(g3)+'">'+op1Pct(g3,0)+'</b>':'')+'. '
-    + (ritmoMes&&parc.i===11 ? 'Com Dezembro fechando no ritmo do mês (<b>'+op1Val(X.metric,proj[11])+'</b>)' : gP!==g ? 'Mantido o ritmo de '+OP1_MES[last-1].toLowerCase()+'/'+OP1_MES[last].toLowerCase()+' (<b>'+op1Pct(gP)+'</b>)' : 'Mantido o ritmo do YTD')+', o ano fecha em <b>'+op1Val(X.metric,ano26)+'</b> (<b style="color:'+op1Cor(gAno)+'">'+op1Pct(gAno)+'</b> vs. 2025, que fechou em '+op1Val(X.metric,tot25)+').';
-  if(X.jbp) tTxt += ' Frente ao <b>target JBP</b>, a variação no YTD é de <b style="color:'+op1Cor(gJ)+'">'+op1Pct(gJ)+'</b> ('+(ytd26-jY<0?'gap de ':'acima em ')+'<b>'+op1Val(X.metric,ytd26-jY)+'</b>)'+(gJm!=null?'; em '+OP1_MESX[mRef]+', <b style="color:'+op1Cor(gJm)+'">'+op1Pct(gJm,0)+'</b> vs JBP':'')+'. Projeção do ano = <b>'+op1Num(ano26/X.jbp.reduce(function(s,v){return s+(v||0);},0)*100,1)+'% do JBP</b> (meta '+op1Val(X.metric,X.jbp.reduce(function(s,v){return s+(v||0);},0))+'). <span style="color:#94A3B8;font-size:10px;">Meta: '+(X.jbpFonte||'')+'.</span>';
+    + (fech ? 'O ano fechou em <b>'+op1Val(X.metric,ano26)+'</b>, contra '+op1Val(X.metric,tot25)+' em 2025; 2º semestre <b style="color:'+op1Cor(gS2)+'">'+op1Pct(gS2,0)+'</b>.' : (ritmoMes&&parc.i===11 ? 'Com Dezembro fechando no ritmo do mês (<b>'+op1Val(X.metric,proj[11])+'</b>)' : gP!==g ? 'Mantido o ritmo de '+OP1_MES[last-1].toLowerCase()+'/'+OP1_MES[last].toLowerCase()+' (<b>'+op1Pct(gP)+'</b>)' : 'Mantido o ritmo do YTD')+', o ano fecha em <b>'+op1Val(X.metric,ano26)+'</b> (<b style="color:'+op1Cor(gAno)+'">'+op1Pct(gAno)+'</b> vs. 2025, que fechou em '+op1Val(X.metric,tot25)+').');
+  if(X.jbp) tTxt += ' Frente ao <b>target JBP</b>, a variação '+(fech?'no ano':'no YTD')+' é de <b style="color:'+op1Cor(gJ)+'">'+op1Pct(gJ)+'</b> ('+(ytd26-jY<0?'gap de ':'acima em ')+'<b>'+op1Val(X.metric,ytd26-jY)+'</b>)'+(gJm!=null?'; em '+OP1_MESX[mRef]+', <b style="color:'+op1Cor(gJm)+'">'+op1Pct(gJm,0)+'</b> vs JBP':'')+(fech?'. O ano ficou em <b>':'. Projeção do ano = <b>')+op1Num(ano26/X.jbp.reduce(function(s,v){return s+(v||0);},0)*100,1)+'% do JBP</b> (meta '+op1Val(X.metric,X.jbp.reduce(function(s,v){return s+(v||0);},0))+'). <span style="color:#94A3B8;font-size:10px;">Meta: '+(X.jbpFonte||'')+'.</span>';
   if(parc){ var _p25 = a25[parc.i]; tTxt += ' <b style="color:#B45309;">'+OP1_MESX[parc.i]+' parcial (até '+SO_PARCIAL.ate+'):</b> '+op1Val(X.metric,parc.v)+(_p25>0?' = '+op1Num(parc.v/_p25*100,0)+'% de '+OP1_MES[parc.i]+'/25 inteiro':'')+' (fica fora das comparações até o mês fechar).'; }
   h += op1Box(tTxt);
   var _semShare = (X.cli==='araujo' && X.sub==='conveniencia');   /* share IQVIA é de Repelentes: fora da visão Conveniência */
@@ -543,9 +557,10 @@ function op1Render(){
   /* 4 · Marcas */
   var brands = (X.brands||[]).filter(function(b){ return b.skus && b.skus.length; });
   /* marcas: usa o mês real dos dados por SKU (ex.: planilha até Set/26) em vez do mês do total do cliente */
-  var bM = mRef; if(X.bRef){ var _bi = OP1_MES.indexOf(String(X.bRef).split('/')[0]); if(_bi>=0 && _bi<mRef) bM = _bi; }
-  var bMesRef = OP1_MES[bM]+'/26', bYtd = X.ytdLbl || ('Jan–'+OP1_MES[bM]);
-  if(brands.length && bM!==mRef) h += op1Box('<b>Atenção:</b> a quebra por marca e SKU abaixo vai só até <b>'+bMesRef+'</b> (última planilha de sell out por SKU deste cliente). O total do cliente acima já está em '+mesRef+'.');
+  var bM = mRef; if(X.bRef){ var _bi = OP1_MES.indexOf(String(X.bRef).split('/')[0]); if(_bi>=0 && (_bi<mRef || X.mesLbl)) bM = _bi; }
+  var bMesRef = X.mesLbl || OP1_MES[bM]+'/26', bMes25 = OP1_MES[bM]+'/25'+(X.mesLbl?' no mesmo período':''), bYtd = X.ytdLbl || ('Jan–'+OP1_MES[bM]);
+  if(brands.length && bM>mRef) h += op1Box('<b>Atenção:</b> a quebra por marca e SKU abaixo já inclui <b>'+bMesRef+'</b>, comparado com o mesmo período de 2025.');
+  if(brands.length && bM<mRef) h += op1Box('<b>Atenção:</b> a quebra por marca e SKU abaixo vai só até <b>'+bMesRef+'</b> (última planilha de sell out por SKU deste cliente). O total do cliente acima já está em '+mesRef+'.');
   brands.forEach(function(b,bi){
     var sk = b.skus, t26=0,t25=0,tm26=0,tm25=0; sk.forEach(function(s){ t26+=s.a26; t25+=s.a25; tm26+=s.m26; tm25+=s.m25; });
     var mk = X.skuMetric, gb = t25>0 ? t26/t25-1 : null, gbm = tm25>0 ? tm26/tm25-1 : null;
@@ -557,14 +572,14 @@ function op1Render(){
     var rows = Math.min(sk.length+1, 13), hh = 46 + rows*22;
     h += op1Sec('Sell-out Marca '+nm+' – 2026 vs 2025');
     h += '<div class="op1-row" style="grid-template-columns:1.15fr 1fr 1fr;">'
-       + '<div class="card op1-card"><div class="op1-ct">Sell out YTD26 <span>('+(mk==='val'?'R$ mil':'un')+' · '+bYtd+')</span></div><div style="position:relative;height:'+hh+'px;"><canvas id="op1-b'+bi+'-1"></canvas></div></div>'
-       + '<div class="card op1-card"><div class="op1-ct">Variação % – 2026 vs 2025 <span>(YTD'+(X.est25?' · Out/Nov/25 estimado':'')+')</span></div><div style="position:relative;height:'+hh+'px;"><canvas id="op1-b'+bi+'-2"></canvas></div></div>'
-       + '<div class="card op1-card"><div class="op1-ct">Variação % – '+bMesRef+' vs '+OP1_MES[bM]+'/25'+(X.est25?' <span>(Nov/25 estimado)</span>':'')+'</div><div style="position:relative;height:'+hh+'px;"><canvas id="op1-b'+bi+'-3"></canvas></div></div>'
+       + '<div class="card op1-card"><div class="op1-ct">'+(bM===11&&!X.ytdLbl?'Sell out 2026':'Sell out YTD26')+' <span>('+(mk==='val'?'R$ mil':'un')+' · '+bYtd+')</span></div><div style="position:relative;height:'+hh+'px;"><canvas id="op1-b'+bi+'-1"></canvas></div></div>'
+       + '<div class="card op1-card"><div class="op1-ct">Variação % – 2026 vs 2025 <span>('+(bM===11&&!X.ytdLbl?'ano':'YTD')+(X.est25?' · Out/Nov/25 estimado':'')+')</span></div><div style="position:relative;height:'+hh+'px;"><canvas id="op1-b'+bi+'-2"></canvas></div></div>'
+       + '<div class="card op1-card"><div class="op1-ct">Variação % – '+bMesRef+' vs '+bMes25+(X.est25?' <span>(Nov/25 estimado)</span>':'')+'</div><div style="position:relative;height:'+hh+'px;"><canvas id="op1-b'+bi+'-3"></canvas></div></div>'
        + '</div>';
-    h += op1Box((X.ytdLbl?'No YTD até '+X.ytdLbl.replace('Jan–','')+' (Dez parcial)':'No YTD de '+OP1_MESX[bM])+', na '+X.nome+' a marca <b>'+nm+'</b> '+(gb==null?'não tem base em 2025':(gb<0?'apresenta queda de <b style="color:'+OP1_C.neg+'">'+op1Pct(gb)+'</b>':'cresce <b style="color:'+OP1_C.pos+'">'+op1Pct(gb)+'</b>'))+' vs. 2025 ('+op1K(mk,t26-t25)+')'
+    h += op1Box((X.ytdLbl?'No YTD até '+X.ytdLbl.replace('Jan–','')+' (Dez parcial)':bM===11?'No ano de 2026':'No YTD de '+OP1_MESX[bM])+', na '+X.nome+' a marca <b>'+nm+'</b> '+(gb==null?'não tem base em 2025':(gb<0?'apresenta queda de <b style="color:'+OP1_C.neg+'">'+op1Pct(gb)+'</b>':'cresce <b style="color:'+OP1_C.pos+'">'+op1Pct(gb)+'</b>'))+' vs. 2025 ('+op1K(mk,t26-t25)+')'
       + (pos.length?', com contribuição positiva de '+pos.map(function(x){return '<b>'+x.n+'</b> ('+op1K(mk,x.d)+')';}).join(', '):'')+'. '
       + (negs.length?'Oportunidade de recuperação em '+negs.map(function(x){return '<b>'+x.n+'</b>';}).join(', ')+'. ':'')
-      + 'No curto prazo, '+bMesRef+' vs. '+OP1_MES[bM]+'/25: '+(gbm==null?'sem base':'<b style="color:'+op1Cor(gbm)+'">'+op1Pct(gbm,0)+'</b>')
+      + 'No curto prazo, '+bMesRef+' vs. '+bMes25+': '+(gbm==null?'sem base':'<b style="color:'+op1Cor(gbm)+'">'+op1Pct(gbm,0)+'</b>')
       + (mneg.length?'; atenção a '+mneg.map(function(x){return x.n;}).join(', '):'')+'.');
   });
 
@@ -591,7 +606,7 @@ function op1Render(){
   h += op1Box('Posição de estoque da planilha de sell out ('+mesRefE+(EM.nome?' · '+EM.nome:'')+'): <b>'+op1Num(tEst)+' un</b> e DOH total de <b>'+(dohT==null?'n/d':op1Num(dohT)+' dias')+'</b>. '
     + (rupt.length?'<b style="color:'+OP1_C.neg+'">'+rupt.length+' SKUs em ruptura</b> (sem estoque e com venda nos últimos 3 meses): '+rupt.slice(0,5).map(function(e){return e.n;}).join(', ')+(rupt.length>5?'…':'')+'. ':'Nenhum SKU em ruptura. ')
     + (t3.length?'Maiores dias de estoque: '+t3.join(', ')+'. ':'')+'DOH = estoque ÷ venda média diária do mês de referência.');
-  h += '<div class="op1-fonte">Fonte: Planilha de Sell Out Clientes Farma (dados do dashboard) · referência '+mesRef+' · projeção = meses restantes de 2025 × crescimento do YTD.</div>';
+  h += '<div class="op1-fonte">Fonte: Planilha de Sell Out Clientes Farma (dados do dashboard) · referência '+mesRef+(fech?'':' · projeção = meses restantes de 2025 × crescimento do YTD')+'.</div>';
 
   }
 
@@ -614,23 +629,22 @@ function op1Render(){
   var lbls = a26.map(function(v,i){ if(v==null || !a25[i]) return null; var p=v/a25[i]-1; return {t:op1Pct(p,0), c:p<0?OP1_C.neg:OP1_C.pos}; });
   op1Chart('op1-tot', {type:'line', data:{labels:OP1_MES, datasets:[
       {label:'2025', data:a25, borderColor:OP1_C.y25, backgroundColor:OP1_C.y25, borderWidth:2.5, pointRadius:3, pointBackgroundColor:OP1_C.y25, tension:0.35},
-      {label:'2026'+(parc?' ('+OP1_MES[parc.i]+' até '+SO_PARCIAL.ate+')':''), data:a26g, borderColor:OP1_C.y26, backgroundColor:OP1_C.y26, borderWidth:3, pointRadius:4, pointBackgroundColor:OP1_C.y26, tension:0.35},
-      {label:'Projeção 2026', data:proj, borderColor:OP1_C.y26, borderDash:[6,5], borderWidth:2.5, pointRadius:function(c){return c.dataIndex>last?4:0;}, pointBackgroundColor:'#fff', pointBorderColor:OP1_C.y26, tension:0.35}
-    ].concat(X.jbp ? [{label:'JBP', data:X.jbp, borderColor:'#F59E0B', backgroundColor:'#F59E0B', borderDash:[2,3], borderWidth:2.5, pointRadius:0, tension:0.35}] : [])}, options:{responsive:true, maintainAspectRatio:false, animation:false, layout:{padding:{top:14}},
-      plugins:{legend:{position:'bottom', labels:{boxWidth:22, font:{size:10}, color:'#475569'}}, op1line:{ds:1, labels:lbls, v25:true, from:last<11?last+1:null, rotulo:'projeção ('+pjLbl+')', parc:parc?{i:parc.i, t:fmtK(parc.v), p:'proj. '+fmtK(proj[parc.i])}:null},
+      {label:'2026'+(parc?' ('+OP1_MES[parc.i]+' até '+SO_PARCIAL.ate+')':''), data:a26g, borderColor:OP1_C.y26, backgroundColor:OP1_C.y26, borderWidth:3, pointRadius:4, pointBackgroundColor:OP1_C.y26, tension:0.35}
+    ].concat(fech ? [] : [{label:'Projeção 2026', data:proj, borderColor:OP1_C.y26, borderDash:[6,5], borderWidth:2.5, pointRadius:function(c){return c.dataIndex>last?4:0;}, pointBackgroundColor:'#fff', pointBorderColor:OP1_C.y26, tension:0.35}]).concat(X.jbp ? [{label:'JBP', data:X.jbp, borderColor:'#F59E0B', backgroundColor:'#F59E0B', borderDash:[2,3], borderWidth:2.5, pointRadius:0, tension:0.35}] : [])}, options:{responsive:true, maintainAspectRatio:false, animation:false, layout:{padding:{top:10}},
+      plugins:{legend:{position:'bottom', labels:{boxWidth:22, font:{size:10}, color:'#475569'}}, op1line:{ds:1, labels:lbls, v25:true, v26:true, from:last<11?last+1:null, rotulo:'projeção ('+pjLbl+')', parc:parc?{i:parc.i, t:fmtK(parc.v), p:'proj. '+fmtK(proj[parc.i])}:null},
         tooltip:{callbacks:{label:function(c){ return c.dataset.label+': '+op1Val(X.metric,c.raw); }}}},
-      scales:{x:{grid:{display:false}, ticks:{color:'#475569', font:{size:10}}}, y:{beginAtZero:true, suggestedMax:parc?Math.max.apply(null,a26g.concat(proj,a25,X.jbp||[]).map(function(v){return v||0;}))*1.14:undefined, grid:{color:OP1_C.grid}, ticks:{color:'#64748B', font:{size:9}, callback:fmtAx}}}},
+      scales:{x:{offset:true, grid:{display:false}, ticks:{color:'#475569', font:{size:10}}}, y:{beginAtZero:true, suggestedMax:Math.max.apply(null,a26g.concat(proj,a25,X.jbp||[]).map(function(v){return v||0;}))*1.14, grid:{color:OP1_C.grid}, ticks:{color:'#64748B', font:{size:9}, callback:fmtAx}}}},
     plugins:[op1LinePlugin]});
   if(X.jbp){ var _vl={id:'op1anoV', afterDatasetsDraw:function(ch){ var c=ch.ctx, m=ch.getDatasetMeta(0); c.save(); c.font='800 10px system-ui,sans-serif'; c.fillStyle='#fff'; c.textAlign='center';
       m.data.forEach(function(b,i){ var v=ch.data.datasets[0].data[i]; c.save(); c.translate(b.x, b.base-8); c.rotate(-Math.PI/2); c.textAlign='left'; c.textBaseline='middle'; c.fillText(Math.round(v).toLocaleString('pt-BR'), 0, 0); c.restore(); }); c.restore(); }};
-    op1Chart('op1-ano', {type:'bar', data:{labels:['YTD 2025','YTD 2026','Meta YTD'], datasets:[{data:[ytd25, ytd26, jY], backgroundColor:['#2A9D7C','#2E2A6B','#F5A524'], borderRadius:3, barPercentage:0.75}]},
-      plugins:[_vl], options:{responsive:true, maintainAspectRatio:false, animation:false, plugins:{legend:{display:false}, title:{display:true, text:ytdLbl+': 2025 · 2026 · meta JBP', color:'#0D1B2E', font:{size:11, weight:'700'}},
+    op1Chart('op1-ano', {type:'bar', data:{labels:fech?['2025','2026','Meta JBP']:['YTD 2025','YTD 2026','Meta YTD'], datasets:[{data:[ytd25, ytd26, jY], backgroundColor:['#2A9D7C','#2E2A6B','#F5A524'], borderRadius:3, barPercentage:0.75}]},
+      plugins:[_vl], options:{responsive:true, maintainAspectRatio:false, animation:false, plugins:{legend:{display:false}, title:{display:true, text:(fech?'Ano':ytdLbl)+': 2025 · 2026 · meta JBP', color:'#0D1B2E', font:{size:11, weight:'700'}},
         tooltip:{callbacks:{label:function(c){ return op1Val(X.metric,c.raw); }}}}, scales:{x:{grid:{display:false}, ticks:{font:{size:10}}}, y:{beginAtZero:true, grid:{color:OP1_C.grid}, ticks:{font:{size:9}, callback:fmtAx}}}}});
   } else {
   var _vb={id:'op1anoB', afterDatasetsDraw:function(ch){ var c=ch.ctx; c.save(); c.font='800 10px Inter, Arial'; c.textAlign='center'; c.textBaseline='middle';
       ch.data.datasets.forEach(function(ds,di){ ch.getDatasetMeta(di).data.forEach(function(b,i){ var v=ds.data[i]; if(!v) return; var h=b.base-b.y; if(h<14) return;
         c.fillStyle = di===0 ? '#fff' : '#1E3A8A'; c.fillText((di===1?'proj. ':'')+fmtK(v), b.x, b.y+h/2); }); }); c.restore(); }};
-  op1Chart('op1-ano', {type:'bar', plugins:[_vb], data:{labels:['2025','2026 proj.'], datasets:[
+  op1Chart('op1-ano', {type:'bar', plugins:[_vb], data:{labels:['2025',fech?'2026':'2026 proj.'], datasets:[
       {label:'real', data:[tot25, ytd26], backgroundColor:[OP1_C.y25, OP1_C.y26], stack:'s'},
       {label:'proj.', data:[0, projRest], backgroundColor:OP1_C.proj, stack:'s'}
     ]}, options:{responsive:true, maintainAspectRatio:false, animation:false,
